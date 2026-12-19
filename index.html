@@ -1067,11 +1067,11 @@ svg[data-hl="quant"] .sw-node[data-cat="quant"]{opacity:1}
         <input type="text" id="vCurrency" value="TWD">
       </div>
     </div>
-    <p class="hint" id="vCostHint">台股預設成本 0.585%/筆（預設值，非官方費率），請依實際券商／交易所費率、稅與滑價調整；查證器會逐筆扣除，報酬率請貼未扣成本的原始值，不要重複扣。切換市場只改成本預設與幣別標示，統計引擎不變。</p>
+    <p class="hint" id="vCostHint">台股預設成本 0.585%/筆（預設值，非官方費率），請依實際券商／交易所費率、稅與滑價調整；每筆報酬率會逐筆扣除，請貼未扣成本的原始值，不要重複扣。匯入 CSV 收盤價時為買進持有每日報酬，不逐日扣成本，成本只在買進與賣出首尾扣一次。切換市場只改成本預設與幣別標示，統計引擎不變。</p>
 
     <label class="flabel" for="vReturns">資料輸入：每筆報酬率 %，或 CSV 真實數據</label>
     <textarea id="vReturns" rows="5" aria-describedby="vHint" spellcheck="false"></textarea>
-    <p class="hint" id="vHint">支援三種貼法：(1) 每筆報酬率 %（逗號／空白／換行分隔，依時間順序）；(2) CSV 兩欄 <span class="mono">date,close</span>，自動算每日報酬率；(3) CSV 統一格式 <span class="mono">date,open,high,low,close,volume</span>，取 close 算報酬。缺值與異常列會在解析結果中報告，不會默默丟棄。預載的是範例序列，不是任何真實策略或市場績效，判定上限為保留待驗。</p>
+    <p class="hint" id="vHint">支援三種貼法：(1) 每筆報酬率 %（逗號／空白／換行分隔，依時間順序）；(2) CSV 兩欄 <span class="mono">date,close</span>，自動算買進持有每日報酬率（成本不逐日扣、只在首尾扣一次）；(3) CSV 統一格式 <span class="mono">date,open,high,low,close,volume</span>，取 close 算買進持有每日報酬。日期支援民國年（114/01/02）；千分位 1,000 會自動辨識。Big5 編碼 CSV 請用下方上傳（自動辨識編碼），勿直接貼上。缺值與異常列會在解析結果中報告，不會默默丟棄。預載的是範例序列，不是任何真實策略或市場績效，判定上限為保留待驗。</p>
 
     <label class="flabel" for="vFile">或上傳 .csv 檔（本機瀏覽器解析，不上傳）</label>
     <input type="file" id="vFile" accept=".csv,text/csv">
@@ -1252,11 +1252,11 @@ svg[data-hl="quant"] .sw-node[data-cat="quant"]{opacity:1}
     <p class="using">目前用圖<span>折線圖</span><span>直條圖</span><span>直方圖</span></p>
     
     <div class="btnrow">
-      <button class="primary" id="clothFetch">抓官網資料</button>
+      <button class="primary" id="clothFetch">嘗試即時抓取官網（常被擋）</button>
       <a href="https://www.moea.gov.tw/Mns/dos/bulletin/Bulletin.aspx?kind=8&amp;html=1&amp;menu_id=6727&amp;bull_id=16952" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;min-height:48px;padding:0 6px">經濟部統計處 ↗</a>
     </div>
     <div class="err" id="clothErr" role="alert"></div>
-    <div id="clothOut"><div class="datasummary"><b>尚未抓取</b>按「抓官網資料」即時向經濟部開放資料端點查詢；抓不到會顯示失敗原因，改用下方匯入官網下載 CSV。不用假資料。</div></div>
+    <div id="clothOut"><div class="datasummary"><b>官方快照</b>經濟部官網未開放跨站抓取（CORS），瀏覽器即時抓取通常會被擋；預設顯示標日期的官方快照，也可匯入官網下載 CSV。不用假資料。</div></div>
     <details class="fold"><summary>匯入官網下載的 CSV</summary><div class="foldbody">
       <label class="flabel" for="clothCsv">貼上 CSV（本機計算，不上傳）</label>
       <textarea id="clothCsv" rows="6" spellcheck="false" placeholder="行業別,資料期(民國年),統計值(金額),計量單位"></textarea>
@@ -1280,11 +1280,11 @@ svg[data-hl="quant"] .sw-node[data-cat="quant"]{opacity:1}
     <p class="using">目前用圖<span>折線圖</span><span>直條圖</span><span>直方圖</span></p>
     <div class="subentries"><button data-panel="agri">台灣農業 →</button></div>
     <div class="btnrow">
-      <button class="primary" id="foodFetch">抓官網資料</button>
+      <button class="primary" id="foodFetch">嘗試即時抓取官網（常被擋）</button>
       <a href="https://www.dgbas.gov.tw/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;min-height:48px;padding:0 6px">主計總處 ↗</a>
     </div>
     <div class="err" id="foodErr" role="alert"></div>
-    <div id="foodOut"><div class="datasummary"><b>尚未抓取</b>按「抓官網資料」即時向主計總處查詢；抓不到會顯示失敗原因，改用下方匯入官網下載 CSV。農業價格請點上方「台灣農業」（農業部官網 API）。</div></div>
+    <div id="foodOut"><div class="datasummary"><b>官方快照</b>主計總處官網未開放跨站抓取（CORS），瀏覽器即時抓取通常會被擋；預設顯示標日期的官方快照，也可匯入官網下載 CSV。農業價格請點上方「台灣農業」（農業部官網 API 可即時抓取）。</div></div>
     <details class="fold"><summary>匯入官網下載的 CSV</summary><div class="foldbody">
       <label class="flabel" for="foodCsv">貼上 CSV（本機計算，不上傳）</label>
       <textarea id="foodCsv" rows="6" spellcheck="false" placeholder="年月,食品類物價指數"></textarea>
@@ -1308,11 +1308,11 @@ svg[data-hl="quant"] .sw-node[data-cat="quant"]{opacity:1}
     <p class="using">目前用圖<span>橫條圖</span><span>樹狀圖</span><span>直方圖</span></p>
     <div class="subentries"><button data-panel="air">空氣污染 →</button><button data-panel="noise">噪音 →</button></div>
     <div class="btnrow">
-      <button class="primary" id="homeFetch">抓官網資料</button>
+      <button class="primary" id="homeFetch">嘗試即時抓取官網（常被擋）</button>
       <a href="https://plvr.land.moi.gov.tw/DownloadOpenData" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;min-height:48px;padding:0 6px">實價登錄下載 ↗</a>
     </div>
     <div class="err" id="homeErr" role="alert"></div>
-    <div id="homeOut"><div class="datasummary"><b>尚未抓取</b>按「抓官網資料」即時向內政部實價登錄開放資料查詢；抓不到會顯示失敗原因，改到官網下載解壓後匯入縣市 CSV。不用假資料。</div></div>
+    <div id="homeOut"><div class="datasummary"><b>官方快照</b>內政部實價登錄開放資料為 ZIP 壓縮檔且未開放跨站抓取（CORS），瀏覽器無法即時抓取；預設顯示標日期的官方快照，也可到官網下載解壓後匯入縣市 CSV。不用假資料。</div></div>
     <details class="fold"><summary>匯入官網下載的 CSV</summary><div class="foldbody">
       <label class="flabel" for="homeCsv">貼上 CSV（本機計算，不上傳）</label>
       <textarea id="homeCsv" rows="6" spellcheck="false" placeholder="鄉鎮市區,交易年月日,總價元,單價元平方公尺"></textarea>
@@ -1336,11 +1336,11 @@ svg[data-hl="quant"] .sw-node[data-cat="quant"]{opacity:1}
     <p class="using">目前用圖<span>折線圖</span><span>橫條圖</span><span>樹狀圖</span></p>
     <div class="subentries"><button data-panel="vehicles">機車汽車 →</button><button data-panel="ev">電動車 →</button></div>
     <div class="btnrow">
-      <button class="primary" id="moveFetch">抓官網資料</button>
+      <button class="primary" id="moveFetch">嘗試即時抓取官網（常被擋）</button>
       <a href="https://www.motc.gov.tw/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;min-height:48px;padding:0 6px">交通部 ↗</a>
     </div>
     <div class="err" id="moveErr" role="alert"></div>
-    <div id="moveOut"><div class="datasummary"><b>尚未抓取</b>按「抓官網資料」即時向交通部統計查詢；抓不到會顯示失敗原因，改用下方匯入官網下載 CSV。車輛登記請點上方。</div></div>
+    <div id="moveOut"><div class="datasummary"><b>官方快照</b>交通部統計查詢網未開放跨站抓取（CORS），瀏覽器即時抓取通常會被擋；預設顯示標日期的官方快照，也可匯入官網下載 CSV。車輛登記請點上方。</div></div>
     <details class="fold"><summary>匯入官網下載的 CSV</summary><div class="foldbody">
       <label class="flabel" for="moveCsv">貼上 CSV（本機計算，不上傳）</label>
       <textarea id="moveCsv" rows="6" spellcheck="false" placeholder="年月,運量"></textarea>
@@ -1364,11 +1364,11 @@ svg[data-hl="quant"] .sw-node[data-cat="quant"]{opacity:1}
     <p class="using">目前用圖<span>折線圖</span><span>橫條圖</span><span>樹狀圖</span></p>
     
     <div class="btnrow">
-      <button class="primary" id="eduFetch">抓官網資料</button>
+      <button class="primary" id="eduFetch">嘗試即時抓取官網（常被擋）</button>
       <a href="https://stats.moe.gov.tw/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;min-height:48px;padding:0 6px">教育部統計處 ↗</a>
     </div>
     <div class="err" id="eduErr" role="alert"></div>
-    <div id="eduOut"><div class="datasummary"><b>尚未抓取</b>按「抓官網資料」即時向教育部統計處開放檔查詢；抓不到會顯示失敗原因，改用下方匯入官網下載 CSV。不用假資料。</div></div>
+    <div id="eduOut"><div class="datasummary"><b>官方快照</b>教育部統計處開放檔未開放跨站抓取（CORS），瀏覽器即時抓取通常會被擋；預設顯示標日期的官方快照，也可匯入官網下載 CSV。不用假資料。</div></div>
     <details class="fold"><summary>匯入官網下載的 CSV</summary><div class="foldbody">
       <label class="flabel" for="eduCsv">貼上 CSV（本機計算，不上傳）</label>
       <textarea id="eduCsv" rows="6" spellcheck="false" placeholder="學年度,縣市名稱,學校名稱,學生數7年級男,…"></textarea>
@@ -1392,11 +1392,11 @@ svg[data-hl="quant"] .sw-node[data-cat="quant"]{opacity:1}
     <p class="using">目前用圖<span>折線圖</span><span>橫條圖</span><span>樹狀圖</span></p>
     <div class="subentries"><button data-panel="dice">骰子實驗室 →</button></div>
     <div class="btnrow">
-      <button class="primary" id="funFetch">抓官網資料</button>
+      <button class="primary" id="funFetch">嘗試即時抓取官網（常被擋）</button>
       <a href="https://stat.taiwan.net.tw/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;min-height:48px;padding:0 6px">觀光統計資料庫 ↗</a>
     </div>
     <div class="err" id="funErr" role="alert"></div>
-    <div id="funOut"><div class="datasummary"><b>尚未抓取</b>按「抓官網資料」即時向觀光署統計資料庫查詢；抓不到會顯示失敗原因，改用下方匯入官網下載 CSV。</div></div>
+    <div id="funOut"><div class="datasummary"><b>官方快照</b>觀光署統計資料庫未開放跨站抓取（CORS），瀏覽器即時抓取通常會被擋；預設顯示標日期的官方快照，也可匯入官網下載 CSV。</div></div>
     <details class="fold"><summary>匯入官網下載的 CSV</summary><div class="foldbody">
       <label class="flabel" for="funCsv">貼上 CSV（本機計算，不上傳）</label>
       <textarea id="funCsv" rows="6" spellcheck="false" placeholder="年月,來臺旅客人次"></textarea>
@@ -1509,11 +1509,11 @@ svg[data-hl="quant"] .sw-node[data-cat="quant"]{opacity:1}
     <p class="using">目前用圖<span>橫條圖</span><span>樹狀圖</span><span>折線圖</span></p>
     <div class="subentries"><button data-panel="ev">電動車 →</button></div>
     <div class="btnrow">
-      <button class="primary" id="vehFetch">抓官網資料</button>
+      <button class="primary" id="vehFetch">嘗試即時抓取（官網無公開 API）</button>
       <a href="https://stat.thb.gov.tw" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;min-height:48px;padding:0 6px">公路局統計查詢網 ↗</a>
     </div>
     <div class="err" id="vehErr" role="alert"></div>
-    <div id="vehOut"><div class="datasummary"><b>尚未抓取</b>按「抓官網資料」即時向公路局統計查詢網查詢；抓不到會顯示失敗原因，改到官網下載 CSV 匯入。不用假資料。</div></div>
+    <div id="vehOut"><div class="datasummary"><b>官方快照</b>公路局未提供可直接串接的公開 API，瀏覽器即時抓取通常會被擋（CORS）；預設顯示標日期的官方快照，也可到官網下載 CSV 匯入。不用假資料。</div></div>
     <details class="fold"><summary>匯入官網下載的 CSV</summary><div class="foldbody">
       <label class="flabel" for="vehCsv">貼上 CSV（本機計算，不上傳）</label>
       <textarea id="vehCsv" rows="6" spellcheck="false" placeholder="縣市,機車登記數,汽車登記數,電動機車登記數,電動汽車登記數"></textarea>
@@ -1772,7 +1772,7 @@ svg[data-hl="quant"] .sw-node[data-cat="quant"]{opacity:1}
     <p class="sub">貼上每一筆交易的報酬率 %（正數獲利、負數虧損，依時間順序）。台股慣例：<b style="color:var(--up)">紅＝獲利</b>、<b style="color:var(--down)">綠＝虧損</b>。</p>
     <label class="flabel" for="tradeInput">每筆報酬率 %</label>
     <textarea id="tradeInput" rows="4" inputmode="decimal" aria-describedby="tradeHint"></textarea>
-    <p class="hint" id="tradeHint">預載的是模擬範例資料，不是任何真實策略或市場績效。記得先扣交易成本（手續費＋稅）再貼進來。</p>
+    <p class="hint" id="tradeHint">預載的是模擬範例資料，不是任何真實策略或市場績效。記得先扣交易成本（手續費＋稅）再貼進來。千分位寫法 1,000 會自動辨識；報酬率小於 −100% 會擋下。</p>
     <div class="two">
       <div>
         <label class="flabel" for="srcInput">資料來源（選填）</label>
@@ -1877,7 +1877,7 @@ svg[data-hl="quant"] .sw-node[data-cat="quant"]{opacity:1}
 var $ = function(id){ return document.getElementById(id); };
 function parseNums(text){
   if(!text) return [];
-  return text.split(/[\s,;，；、]+/)
+  return mergeThousands(text).split(/[\s,;，；、]+/)
     .map(function(s){ return parseFloat(String(s).replace(/%/g,"")); })
     .filter(function(x){ return isFinite(x); });
 }
@@ -1963,6 +1963,92 @@ function showErr(id,msg){
   var el=$(id);
   if(msg){ el.textContent=msg; el.classList.add("show"); }
   else{ el.textContent=""; el.classList.remove("show"); }
+}
+
+/* ---- input hardening: encoding, thousands separators, period sort, CI honesty ---- */
+function mergeThousands(text){
+  /* 1,000 / 1,234,567.89 are single numbers; a list comma is followed by a space or a short group */
+  var prev;
+  do{ prev=text; text=String(text).replace(/(\d),(\d{3})(?=$|[\s,;，；、%.])/g,"$1$2"); }while(text!==prev);
+  return text;
+}
+function mojibakeCount(text){
+  var m=String(text||"").match(/�/g);
+  return m?m.length:0;
+}
+var MOJIBAKE_MSG="內容含有亂碼（�），多半是 Big5 編碼被當成 UTF-8 讀取。請改用「上傳 .csv 檔」（會自動辨識 Big5／UTF-8），或在 Excel 另存為「CSV UTF-8」後再貼上；已停止計算，避免把日期誤讀成數字。";
+function decodeCsvBuffer(buf){
+  var bytes=new Uint8Array(buf);
+  if(bytes.length>=2&&bytes[0]===0xFF&&bytes[1]===0xFE)
+    return {text:new TextDecoder("utf-16le").decode(bytes),encoding:"UTF-16"};
+  if(bytes.length>=2&&bytes[0]===0xFE&&bytes[1]===0xFF)
+    return {text:new TextDecoder("utf-16be").decode(bytes),encoding:"UTF-16"};
+  var utf8=new TextDecoder("utf-8").decode(bytes);
+  var bad=mojibakeCount(utf8);
+  if(bad===0) return {text:utf8,encoding:"UTF-8"};
+  try{
+    var big5=new TextDecoder("big5").decode(bytes);
+    if(mojibakeCount(big5)<bad) return {text:big5,encoding:"Big5"};
+  }catch(e){}
+  return {error:"檔案編碼無法辨識（不是 UTF-8，也不是 Big5），已停止計算，避免把日期誤讀成數字。請在 Excel 另存為「CSV UTF-8」後再上傳。"};
+}
+function readCsvFile(file,onText,onError){
+  var reader=new FileReader();
+  reader.onload=function(){
+    var dec;
+    try{ dec=decodeCsvBuffer(reader.result); }
+    catch(e){ onError("檔案讀取失敗，請確認是 .csv 文字檔後再試。"); return; }
+    if(dec.error){ onError(dec.error); return; }
+    onText(dec.text,dec.encoding);
+  };
+  reader.onerror=function(){ onError("檔案讀取失敗，請確認是 .csv 文字檔後再試。"); };
+  reader.readAsArrayBuffer(file);
+}
+/* chronological key for period labels, incl. unpadded months and ROC years */
+function labelSortKey(s){
+  s=String(s||"").trim();
+  var m=s.match(/^(\d{4})(\d{2})(\d{2})$/); /* 20250102 */
+  if(m) return (+m[1])*10000+(+m[2])*100+(+m[3]);
+  m=s.match(/^(\d{3})(\d{2})(\d{2})$/); /* 1140102 */
+  if(m) return (+m[1]+1911)*10000+(+m[2])*100+(+m[3]);
+  m=s.match(/^(\d{4})(\d{2})$/); /* 202501 */
+  if(m&&+m[2]>=1&&+m[2]<=12) return (+m[1])*10000+(+m[2])*100;
+  m=s.match(/^(\d{3})(\d{2})$/); /* 11401 資料期 */
+  if(m&&+m[2]>=1&&+m[2]<=12) return (+m[1]+1911)*10000+(+m[2])*100;
+  m=s.match(/(\d{4})\s*[-/年.]\s*(\d{1,2})(?:\s*[-/月.]\s*(\d{1,2}))?/);
+  if(m&&+m[2]>=1&&+m[2]<=12) return (+m[1])*10000+(+m[2])*100+(m[3]?+m[3]:0);
+  m=s.match(/^(\d{2,3})\s*年\s*(\d{1,2})\s*月(?:\s*(\d{1,2})\s*日?)?/);
+  if(m) return (+m[1]+1911)*10000+(+m[2])*100+(m[3]?+m[3]:0);
+  m=s.match(/^(\d{2,3})[-/.](\d{1,2})(?:[-/.](\d{1,2}))?/);
+  if(m&&+m[1]<=200&&+m[2]>=1&&+m[2]<=12) return (+m[1]+1911)*10000+(+m[2])*100+(m[3]?+m[3]:0);
+  m=s.match(/(\d{4})\s*Q([1-4])/i);
+  if(m) return (+m[1])*10000+(+m[2])*300;
+  m=s.match(/^(\d{2,3})\s*Q([1-4])/i);
+  if(m) return (+m[1]+1911)*10000+(+m[2])*300;
+  m=s.match(/(\d{4})/);
+  if(m) return (+m[1])*10000;
+  m=s.match(/^(\d{2,3})\s*(?:學年度|年)/);
+  if(m) return (+m[1]+1911)*10000;
+  return null;
+}
+function cmpLabel(a,b){
+  var ka=labelSortKey(a),kb=labelSortKey(b);
+  if(ka!==null&&kb!==null&&ka!==kb) return ka-kb;
+  return a<b?-1:(a>b?1:0);
+}
+/* A 95% CI only makes sense for a sample. Census aggregates, overlapping
+   categories, legal standards and very short period lists get no CI;
+   count-like series never show a negative lower bound. */
+function ciInfo(vals,opts){
+  opts=opts||{};
+  var n=vals.length;
+  if(opts.noCI) return {ok:false,note:opts.noCIReason||"非抽樣資料，信賴區間不適用"};
+  if(n<8) return {ok:false,note:"n="+n+" 期數太少且非隨機抽樣，信賴區間不適用，僅描述"};
+  var ci=ci95(vals),lo=ci.lo,hi=ci.hi,clamped=false;
+  if(vals.every(function(v){return v>=0;})&&lo<0){ lo=0; clamped=true; }
+  if(opts.pct&&vals.every(function(v){return v>=0&&v<=100;})&&hi>100){ hi=100; clamped=true; }
+  return {ok:true,lo:lo,hi:hi,clamped:clamped,
+    note:clamped?"區間已截斷於合理範圍（數值不可能為負"+(opts.pct?"或超過 100%":"")+"）":""};
 }
 
 /* ================= charts ================= */
@@ -2306,7 +2392,25 @@ function evidenceGrade(st){
     text:"n="+st.n+"、期望值為正且信賴區間不跨 0，證據相對扎實。但市場環境會變，過去有效不代表未來有效，須以新樣本外資料重新驗證，判定才維持。"};
 }
 function analyzeTrades(){
+  function clearTrades(){
+    currentTrades=[];
+    $("tradeOut").innerHTML=""; $("ttestOut").innerHTML=""; $("oosOut").innerHTML=""; $("mcOut").innerHTML="";
+    lastReport="";
+  }
+  if(mojibakeCount($("tradeInput").value)){ showErr("tradeErr",MOJIBAKE_MSG); clearTrades(); return; }
+  var dateTok=$("tradeInput").value.split(/[\s,;，；、]+/).filter(function(t){
+    return /^\d{4}[-/]\d{1,2}[-/]\d{1,2}$/.test(t)||/^\d{2,3}\/\d{1,2}\/\d{1,2}$/.test(t);
+  })[0];
+  if(dateTok){
+    showErr("tradeErr","「"+dateTok+"」看起來是日期不是報酬率。若是 CSV 收盤價，請改用策略查證器匯入（date,close）；這裡只貼每筆報酬率 %。已清除舊結果。");
+    clearTrades(); return;
+  }
   var a=parseNums($("tradeInput").value);
+  var tooLow=a.filter(function(x){return x<-100;})[0];
+  if(tooLow!==undefined){
+    showErr("tradeErr","報酬率 "+fmt(tooLow)+"% 小於 −100% 不可能發生（最多賠光本金），請檢查輸入；已清除舊結果。");
+    clearTrades(); return;
+  }
   currentTrades=a;
   if(a.length===0){
     showErr("tradeErr","還沒有可計算的交易紀錄。貼上每筆報酬率 %，或按「載入模擬範例」。");
@@ -2316,6 +2420,8 @@ function analyzeTrades(){
   showErr("tradeErr","");
   var st=tradeStats(a), ev=evidenceGrade(st);
   var payoff=st.avgLoss!==0? Math.abs(st.avgWin/st.avgLoss):0;
+  var payoffText=st.avgLoss!==0?fmt(payoff):(st.avgWin>0?"∞":"—");
+  var payoffNote=st.avgLoss!==0?"平均獲利 ÷ 平均虧損":(st.avgWin>0?"無虧損交易，賺賠比為無限大":"無獲利也無虧損");
   var src=$("srcInput").value.trim(), period=$("periodInput").value.trim();
   var meta=[];
   if(src) meta.push("來源："+esc(src));
@@ -2331,7 +2437,7 @@ function analyzeTrades(){
              st.ci.lo>0?"不跨 0":(st.ci.hi<0?"全為負":"跨過 0，證據不足"))+
       metric("平均獲利", fmtSign(st.avgWin)+"<small>%</small>","", "up")+
       metric("平均虧損", fmt(st.avgLoss)+"<small>%</small>","", "down")+
-      metric("賺賠比", payoff?fmt(payoff):"—", "平均獲利 ÷ 平均虧損")+
+      metric("賺賠比", payoffText, payoffNote)+
       metric("最大回撤", fmt(st.mdd,1)+"<small>%</small>", "從高點跌最深的一次","down")+
     "</div>"+
     '<div class="chartbox"><p class="ct">累積報酬曲線（複利，終點 '+fmtSign(st.cum,1)+'%）</p>'+
@@ -2369,7 +2475,7 @@ function analyzeTrades(){
     "來源："+(src||"未填")+"　期間："+(period||"未填")+"\n"+
     "樣本數 n="+st.n+"　勝率 "+fmt(st.winRate,1)+"%（"+st.wins+"勝/"+st.losses+"敗）\n"+
     "期望值 "+fmtSign(st.m)+"%/筆　95%信賴區間 "+fmt(st.ci.lo)+"% ~ "+fmt(st.ci.hi)+"%\n"+
-    "平均獲利 "+fmtSign(st.avgWin)+"%　平均虧損 "+fmt(st.avgLoss)+"%　賺賠比 "+(payoff?fmt(payoff):"—")+"\n"+
+    "平均獲利 "+fmtSign(st.avgWin)+"%　平均虧損 "+fmt(st.avgLoss)+"%　賺賠比 "+payoffText+"\n"+
     "累積報酬 "+fmtSign(st.cum,1)+"%　最大回撤 "+fmt(st.mdd,1)+"%\n"+
     "證據等級："+ev.grade+"\n淘汰判定："+ev.action+"\n僅供參考、非投資建議，不保證獲利。";
 }
@@ -2484,7 +2590,15 @@ $("copyReport").addEventListener("click",function(){
 var A_EXAMPLE="1.2, -0.8, 2.0, -1.5, 0.6, 1.8, -0.4, 0.9, -2.1, 1.4, 0.3, -0.6, 2.4, -1.0, 0.8, 1.1, -0.9, 0.5, 1.6, -1.3";
 var B_EXAMPLE="0.9, -1.6, 3.1, -1.1, 1.4, 1.7, -1.2, 0.4, -2.2, 2.3, -0.5, 0.1, 2.6, -1.9, 0.5, 1.8, -0.4, -0.2, 2.4, -0.8";
 function analyzeBeta(){
+  if(mojibakeCount($("seriesA").value)||mojibakeCount($("seriesB").value)){
+    showErr("betaErr",MOJIBAKE_MSG); $("betaOut").innerHTML=""; return;
+  }
   var xs=parseNums($("seriesA").value), ys=parseNums($("seriesB").value);
+  var badRet=xs.concat(ys).filter(function(x){return x<-100;})[0];
+  if(badRet!==undefined){
+    showErr("betaErr","報酬率 "+fmt(badRet)+"% 小於 −100% 不可能發生（最多賠光本金），請檢查輸入；已清除舊結果。");
+    $("betaOut").innerHTML=""; return;
+  }
   if(xs.length===0||ys.length===0){
     showErr("betaErr","兩組都要有數字。或按「載入模擬範例」。"); $("betaOut").innerHTML=""; return;
   }
@@ -2498,27 +2612,33 @@ function analyzeBeta(){
   showErr("betaErr","");
   var n=xs.length,mx=mean(xs),my=mean(ys),cov=0,vx=0,vy=0;
   xs.forEach(function(x,i){ cov+=(x-mx)*(ys[i]-my); vx+=(x-mx)*(x-mx); vy+=(ys[i]-my)*(ys[i]-my); });
-  var beta=vx?cov/vx:0;
-  var corr=(vx&&vy)?cov/Math.sqrt(vx*vy):0;
+  var betaOk=vx>0, corrOk=vx>0&&vy>0;
+  var beta=betaOk?cov/vx:0;
+  var corr=corrOk?cov/Math.sqrt(vx*vy):0;
   var alpha=my-beta*mx;
-  var corrWord=Math.abs(corr)>=0.7?"高度相關":Math.abs(corr)>=0.4?"中度相關":Math.abs(corr)>=0.2?"低度相關":"幾乎不相關";
-  var betaWord=beta>1.15?"比市場更敏感：市場漲跌 1%，B 平均動約 "+fmt(beta)+"%（放大）"
+  var corrWord=!corrOk?(vx===0?"A（市場）完全沒有波動，相關係數無法計算":"B 完全沒有波動，相關係數無法計算")
+    :Math.abs(corr)>=0.7?"高度相關":Math.abs(corr)>=0.4?"中度相關":Math.abs(corr)>=0.2?"低度相關":"幾乎不相關";
+  var betaWord=!betaOk?"市場（A）完全沒有波動，Beta 無法計算（分母為 0），請換一段有漲跌的期間"
+    :vy===0?"B 完全沒有波動，Beta = 0"
+    :beta>1.15?"比市場更敏感：市場漲跌 1%，B 平均動約 "+fmt(beta)+"%（放大）"
     :beta>=0.85?"跟市場差不多敏感（Beta 接近 1）"
     :beta>0?"比市場鈍：市場動 1%，B 平均只動約 "+fmt(beta)+"%"
-    :"與市場反向移動（Beta 為負），先確認資料有沒有對錯時間";
+    :beta<0?"與市場反向移動（Beta 為負），先確認資料有沒有對錯時間"
+    :"與市場無線性關係（Beta = 0）";
   $("betaOut").innerHTML=
     '<div class="metrics">'+
       metric("配對樣本 n", n, n<30?"n < 30，估計不穩定":"")+
-      metric("相關係數 r", fmt(corr), corrWord+"（-1 ~ 1）")+
-      metric("Beta", fmt(beta), "B 對市場的敏感度")+
-      metric("Alpha / 期", fmtSign(alpha)+"<small>%</small>", "與市場無關的平均超額")+
+      metric("相關係數 r", corrOk?fmt(corr):"無法計算", corrOk?corrWord+"（-1 ~ 1）":corrWord)+
+      metric("Beta", betaOk?fmt(beta):"無法計算", betaOk?"B 對市場的敏感度":"A 無波動，分母為 0")+
+      metric("Alpha / 期", betaOk?fmtSign(alpha)+"<small>%</small>":"—", betaOk?"與市場無關的平均超額":"Beta 無法計算")+
       metric("A 平均", fmtSign(mx)+"<small>%</small>","",mx>=0?"up":"down")+
       metric("B 平均", fmtSign(my)+"<small>%</small>","",my>=0?"up":"down")+
       metric("A 標準差", fmt(sampleSD(xs))+"<small>%</small>")+
       metric("B 標準差", fmt(sampleSD(ys))+"<small>%</small>")+
     "</div>"+
     '<div class="chartbox"><p class="ct">散布圖（每點＝一期，黃線＝迴歸線，斜率就是 Beta）</p>'+scatterSVG(xs,ys)+"</div>"+
-    '<div class="verdict"><p class="grade">敏感度判定</p><p>B 與市場'+corrWord+"（r="+fmt(corr)+"），"+betaWord+"。"+
+    '<div class="verdict"><p class="grade">敏感度判定</p><p>'+
+      (corrOk?("B 與市場"+corrWord+"（r="+fmt(corr)+"），"+betaWord+"。"):(corrWord+"；"+betaWord+"。"))+
       (n<30?" 目前 n="+n+" 小於 30，Beta 和相關係數都還不穩定，換一段期間可能差很多。":"")+
       " 相關不代表因果，Beta 也會隨市場環境改變。</p></div>";
 }
@@ -2544,7 +2664,7 @@ var MARKETS={
 function currentMarket(){ return MARKETS[$("vMarket").value]||MARKETS.custom; }
 function updateCostHint(){
   var m=currentMarket(), cost=parseFloat($("vCost").value);
-  var tail="請依實際券商／交易所費率、稅與滑價調整；查證器會逐筆扣除，報酬率請貼未扣成本的原始值，不要重複扣。切換市場只改成本預設與幣別標示，統計引擎不變。";
+  var tail="請依實際券商／交易所費率、稅與滑價調整；每筆報酬率會逐筆扣除，請貼未扣成本的原始值，不要重複扣。匯入 CSV 收盤價時為買進持有每日報酬，不逐日扣成本，成本只在買進與賣出首尾扣一次。切換市場只改成本預設與幣別標示，統計引擎不變。";
   if(m.cost===null){
     $("vCostHint").textContent="自訂市場：每筆成本由你填寫（目前 "+(isFinite(cost)?fmt(cost,3):"—")+"%/筆），"+tail;
   }else if(isFinite(cost)&&Math.abs(cost-m.cost)<1e-9){
@@ -2572,12 +2692,19 @@ function splitCSVLine(line,delim){
 }
 function normalizeDate(s){
   s=String(s).trim().replace(/^"|"$/g,"");
-  var m=s.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
+  var m=s.match(/^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})/);
   if(m) return padDate(m[1],m[2],m[3]);
   m=s.match(/^(\d{4})(\d{2})(\d{2})$/);
   if(m) return padDate(m[1],m[2],m[3]);
   m=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
   if(m) return padDate(m[3],m[1],m[2]);
+  /* ROC dates: 114/01/02, 114-1-2, 114.01.02, 114年1月2日, 1140102 */
+  m=s.match(/^(\d{2,3})[-/.](\d{1,2})[-/.](\d{1,2})/);
+  if(m&&parseInt(m[1],10)<=200) return padDate(String(parseInt(m[1],10)+1911),m[2],m[3]);
+  m=s.match(/^(\d{2,3})年(\d{1,2})月(\d{1,2})日?/);
+  if(m) return padDate(String(parseInt(m[1],10)+1911),m[2],m[3]);
+  m=s.match(/^(\d{3})(\d{2})(\d{2})$/);
+  if(m) return padDate(String(parseInt(m[1],10)+1911),m[2],m[3]);
   return null;
   function padDate(y,mo,d){
     mo=parseInt(mo,10); d=parseInt(d,10);
@@ -2589,6 +2716,7 @@ function parseVerifierInput(text){
   var res={returns:[],mode:"empty",modeLabel:"無資料",totalRows:0,validRows:0,
            abnormal:0,abnormalDetails:[],startDate:"",endDate:"",notes:[],parseError:""};
   if(!text||!text.trim()) return res;
+  text=String(text).replace(/^\uFEFF/,"");
   var rawLines=text.split(/\r?\n/);
   var lines=[];
   rawLines.forEach(function(l,i){ if(l.trim()) lines.push({text:l.trim(),no:i+1}); });
@@ -2602,12 +2730,18 @@ function parseVerifierInput(text){
   if(!looksCSV){
     /* plain per-trade returns list */
     res.mode="returns"; res.modeLabel="每筆報酬率序列";
-    var tokens=text.split(/[\s,;，；、]+/).filter(function(t){return t.length;});
+    var tokens=mergeThousands(text).split(/[\s,;，；、]+/).filter(function(t){return t.length;});
     res.totalRows=tokens.length;
     tokens.forEach(function(t,i){
+      if(/^\d{4}[-/]\d{1,2}[-/]\d{1,2}$/.test(t)||/^\d{2,3}\/\d{1,2}\/\d{1,2}$/.test(t)){
+        res.abnormal++;
+        res.abnormalDetails.push("第 "+(i+1)+" 個值「"+t+"」看起來是日期不是報酬率；若是 CSV 請含標題列 date,close，或檢查檔案編碼（Big5 請用上傳，勿直接貼上）");
+        return;
+      }
       var v=parseFloat(t.replace(/%/g,""));
-      if(isFinite(v)) res.returns.push(v);
-      else{ res.abnormal++; res.abnormalDetails.push("第 "+(i+1)+" 個值「"+t+"」不是數字"); }
+      if(!isFinite(v)){ res.abnormal++; res.abnormalDetails.push("第 "+(i+1)+" 個值「"+t+"」不是數字"); }
+      else if(v<-100){ res.abnormal++; res.abnormalDetails.push("第 "+(i+1)+" 個值 "+fmt(v)+"% 小於 −100%，不可能發生，已排除"); }
+      else res.returns.push(v);
     });
     res.validRows=res.returns.length;
     return res;
@@ -2622,10 +2756,11 @@ function parseVerifierInput(text){
     if(closeIdx<0){ res.parseError="CSV 標題列找不到 close（收盤價）欄位，請用 date,close 或 date,open,high,low,close,volume 格式。"; return res; }
     dataLines=lines.slice(1);
     res.modeLabel=(heads.indexOf("open")>=0||heads.indexOf("volume")>=0)
-      ?"CSV 統一格式 date,open,high,low,close,volume（取 close）":"CSV 兩欄 date,close";
+      ?"CSV 統一格式 date,open,high,low,close,volume（取 close）→ 買進持有每日報酬"
+      :"CSV 兩欄 date,close → 買進持有每日報酬";
   }else{
-    if(fieldCount===2){ closeIdx=1; res.modeLabel="CSV 兩欄 date,close（無標題列）"; }
-    else if(fieldCount>=5){ closeIdx=4; res.modeLabel="CSV 統一格式 date,open,high,low,close,volume（無標題列，取 close）"; }
+    if(fieldCount===2){ closeIdx=1; res.modeLabel="CSV 兩欄 date,close（無標題列）→ 買進持有每日報酬"; }
+    else if(fieldCount>=5){ closeIdx=4; res.modeLabel="CSV 統一格式 date,open,high,low,close,volume（無標題列，取 close）→ 買進持有每日報酬"; }
     else{ res.parseError="CSV 欄位數 "+fieldCount+" 無法判斷格式，請用 date,close 或 date,open,high,low,close,volume，並附標題列。"; return res; }
   }
   res.mode="csv";
@@ -2661,6 +2796,7 @@ function parseVerifierInput(text){
     res.notes.push("有 "+outOfOrder+" 列日期未依時間排序，已依日期由舊到新排序後計算報酬。");
   }
   if(res.abnormal>0) res.notes.push("異常列已排除於報酬計算並逐列報告（見下），相鄰有效收盤價之間仍計算一筆報酬，跨越異常列的期間較長，解讀時請留意。");
+  res.notes.push("價格序列換算為買進持有每日報酬：交易成本不逐日扣除，只在買進與賣出首尾扣一次（反映在累積報酬）。");
   res.validRows=entries.length;
   if(entries.length){
     res.startDate=entries[0].date; res.endDate=entries[entries.length-1].date;
@@ -2687,6 +2823,9 @@ function bootstrapMean(a){
 }
 
 function analyzeVerifier(){
+  if(mojibakeCount($("vReturns").value)){
+    showErr("vErr",MOJIBAKE_MSG); $("vOut").innerHTML=""; lastVerifierReport=""; return;
+  }
   var parsed=parseVerifierInput($("vReturns").value);
   var raw=parsed.returns;
   var oosPct=parseInt($("vOosRange").value,10);
@@ -2712,18 +2851,25 @@ function analyzeVerifier(){
   var cost=parseFloat($("vCost").value);
   var minN=parseInt($("vMinN").value,10);
   var mddLimit=parseFloat($("vMddLimit").value);
-  if(!isFinite(cost)||cost<0){ showErr("vErr","每筆交易成本 % 要填 0 以上的數字。"); return; }
-  if(!isFinite(minN)||minN<1){ showErr("vErr","最低樣本門檻要填 1 以上的整數。"); return; }
-  if(!isFinite(mddLimit)||mddLimit<=0){ showErr("vErr","最大回撤上限 % 要填大於 0 的數字。"); return; }
+  if(!isFinite(cost)||cost<0){ showErr("vErr","每筆交易成本 % 要填 0 以上的數字。"); $("vOut").innerHTML=""; lastVerifierReport=""; return; }
+  if(!isFinite(minN)||minN<1){ showErr("vErr","最低樣本門檻要填 1 以上的整數。"); $("vOut").innerHTML=""; lastVerifierReport=""; return; }
+  if(!isFinite(mddLimit)||mddLimit<=0){ showErr("vErr","最大回撤上限 % 要填大於 0 的數字。"); $("vOut").innerHTML=""; lastVerifierReport=""; return; }
   showErr("vErr","");
 
   var name=$("vName").value.trim(), source=$("vSource").value.trim(), period=$("vPeriod").value.trim();
   var market=currentMarket(), currency=$("vCurrency").value.trim()||market.currency;
   var sourceIsExample=/範例|模擬資料|模擬序列/.test(source)||/範例|模擬/.test(period);
   var isExample=verifierExampleLoaded||$("vReturns").value.trim()===VERIFIER_EXAMPLE||sourceIsExample;
-  var net=raw.map(function(x){ return x-cost; });
+  /* CSV prices are buy-and-hold daily returns: the round-trip cost is charged
+     once (entry+exit), never per day. Per-trade returns keep per-trade cost. */
+  var isCsv=parsed.mode==="csv";
+  var net=isCsv?raw.slice():raw.map(function(x){ return x-cost; });
   var st=tradeStats(net);
+  var cumNet=isCsv?((1+st.cum/100)*(1-cost/100)-1)*100:st.cum;
   var payoff=st.avgLoss!==0?Math.abs(st.avgWin/st.avgLoss):0;
+  var payoffText=st.avgLoss!==0?fmt(payoff):(st.avgWin>0?"∞":"—");
+  var expUnit=isCsv?"/日":"/筆";
+  var expLabel=isCsv?"每日報酬期望值（買進持有）":"扣成本後期望值";
 
   /* t test (two-tailed, H0: mean = 0) */
   var tVal=null,pVal=null;
@@ -2755,16 +2901,17 @@ function analyzeVerifier(){
   var checks=[
     {label:"樣本數達門檻", pass:st.n>=minN,
      detail:"n="+st.n+" 筆，門檻 "+minN+" 筆"},
-    {label:"扣成本後期望值 > 0", pass:st.m>0,
-     detail:"期望值 "+fmtSign(st.m)+"%/筆（已逐筆扣成本 "+fmt(cost,3)+"%）"},
+    {label:expLabel+" > 0", pass:st.m>0,
+     detail:isCsv?("期望值 "+fmtSign(st.m)+"%/日（買進持有每日報酬，未逐日扣成本；一買一賣成本 "+fmt(cost,3)+"% 只扣首尾一次）")
+                 :("期望值 "+fmtSign(st.m)+"%"+expUnit+"（已逐筆扣成本 "+fmt(cost,3)+"%）")},
     {label:"95% 信賴區間不跨 0", pass:st.ci.lo>0,
      detail:"區間 "+fmt(st.ci.lo)+"% ~ "+fmt(st.ci.hi)+"%" + (st.ci.lo>0?"，下限為正":"，跨過 0 或全為負")},
     {label:"t 檢定 p < 0.05", pass:pVal!==null&&pVal<0.05,
      detail:pVal===null?"樣本太少或報酬無變化，無法檢定":"p="+(pVal<0.001?"< 0.001":fmt(pVal,3))+"（雙尾，檢定平均 = 0）"},
     {label:"樣本外期望值 > 0", pass:!!(teSt&&teSt.m>0),
-     detail:teSt?"後 "+oosPct+"%（n="+test.length+"）期望值 "+fmtSign(teSt.m)+"%/筆":"沒有樣本外資料"},
+     detail:teSt?"後 "+oosPct+"%（n="+test.length+"）期望值 "+fmtSign(teSt.m)+"%"+expUnit+"":"沒有樣本外資料"},
     {label:"前後段方向一致", pass:sameDirection,
-     detail:(trSt&&teSt)?"樣本內 "+fmtSign(trSt.m)+"%/筆、樣本外 "+fmtSign(teSt.m)+"%/筆":"資料不足，無法比較"},
+     detail:(trSt&&teSt)?"樣本內 "+fmtSign(trSt.m)+"%"+expUnit+"、樣本外 "+fmtSign(teSt.m)+"%"+expUnit+"":"資料不足，無法比較"},
     {label:"最大回撤未超上限", pass:Math.abs(st.mdd)<=mddLimit,
      detail:"最大回撤 "+fmt(st.mdd,1)+"%，上限 "+fmt(mddLimit,1)+"%"},
     {label:"真實來源與期間有填寫", pass:!!(source&&period&&!sourceIsExample),
@@ -2780,11 +2927,11 @@ function analyzeVerifier(){
     reasons.push("仍須以新的樣本外資料重新判定；過去證據不保證未來獲利。");
   }else if(st.n>=minN && st.m<=0){
     level="淘汰"; cls="bad";
-    reasons.push("樣本數 n="+st.n+" 已達門檻 "+minN+"，但扣成本後期望值 "+fmtSign(st.m)+"%/筆 ≤ 0，長期數學上會虧損。");
+    reasons.push("樣本數 n="+st.n+" 已達門檻 "+minN+"，但"+expLabel+" "+fmtSign(st.m)+"%"+expUnit+" ≤ 0，長期數學上會虧損。");
   }else if(st.n>=minN && st.m>0 && ((teSt&&teSt.m<=0)||!sameDirection||Math.abs(st.mdd)>mddLimit)){
     level="不通過"; cls="bad";
-    if(teSt&&teSt.m<=0) reasons.push("樣本外期望值 "+fmtSign(teSt.m)+"%/筆 ≤ 0，後段驗證期沒有延續前段表現。");
-    if(!sameDirection) reasons.push("前後段方向不一致（樣本內 "+(trSt?fmtSign(trSt.m):"—")+"%/筆、樣本外 "+(teSt?fmtSign(teSt.m):"—")+"%/筆）。");
+    if(teSt&&teSt.m<=0) reasons.push("樣本外期望值 "+fmtSign(teSt.m)+"%"+expUnit+" ≤ 0，後段驗證期沒有延續前段表現。");
+    if(!sameDirection) reasons.push("前後段方向不一致（樣本內 "+(trSt?fmtSign(trSt.m):"—")+"%"+expUnit+"、樣本外 "+(teSt?fmtSign(teSt.m):"—")+"%"+expUnit+"）。");
     if(Math.abs(st.mdd)>mddLimit) reasons.push("最大回撤 "+fmt(st.mdd,1)+"% 超過上限 "+fmt(mddLimit,1)+"%。");
     reasons.push("先修正策略規則或風險控制，再用新的樣本外資料重新查證。");
   }else{
@@ -2824,18 +2971,25 @@ function analyzeVerifier(){
   }
   var coresHtml=
     '<div class="coreshead" id="cores"><h3>四核心真實數據對照</h3>'+
-    "<p>機率／分布／抽樣／推論全部用目前載入的同一份資料計算（扣成本 "+fmt(cost,3)+"%/筆後，另標示者除外），"+
+    "<p>機率／分布／抽樣／推論全部用目前載入的同一份資料計算（"+
+    (isCsv?("買進持有每日報酬，未逐日扣成本；一買一賣成本 "+fmt(cost,3)+"% 只扣首尾一次")
+          :("扣成本 "+fmt(cost,3)+"%"+expUnit+"後"))+"，另標示者除外），"+
     "市場："+market.label+"（"+esc(currency)+"），資料性質："+dataNature+"，報酬樣本 n="+st.n+"。"+
     (isExample?"範例數字只示範計算方式，不是真實市場證據。":"")+"</p></div>"+
     '<div class="cores">'+
-    corePanel("<span>機率</span> · 正報酬頻率",[
+    corePanel("<span>機率</span> · 正報酬頻率",isCsv?[
+      ["正報酬日比例",fmt(netPos/st.n*100,1)+"%（"+netPos+"/"+st.n+" 日）"],
+      ["負報酬日比例",fmt(netNeg/st.n*100,1)+"%（"+netNeg+"/"+st.n+" 日）"],
+      ["持平日比例",fmt((st.n-netPos-netNeg)/st.n*100,1)+"%（"+(st.n-netPos-netNeg)+"/"+st.n+" 日）"],
+      ["蒙地卡羅負報酬路徑比例",mcNeg===null?"—":fmt(mcNeg,1)+"%（模擬）"]
+    ]:[
       ["正報酬頻率（扣成本前）",fmt(rawPos/st.n*100,1)+"%（"+rawPos+"/"+st.n+"）"],
       ["勝率（扣成本後）",fmt(netPos/st.n*100,1)+"%（"+netPos+"/"+st.n+"）"],
       ["虧損頻率（扣成本後）",fmt(netNeg/st.n*100,1)+"%（"+netNeg+"/"+st.n+"）"],
       ["蒙地卡羅負報酬路徑比例",mcNeg===null?"—":fmt(mcNeg,1)+"%（模擬）"]
     ])+
     corePanel("<span>分布</span> · 報酬形狀與尾部",[
-      ["平均（期望值）",fmtSign(st.m)+"%/筆"],
+      ["平均（期望值）",fmtSign(st.m)+"%"+expUnit+""],
       ["標準差",fmt(st.sd)+"%"],
       ["中位數",fmtSign(quantile(sortedNet,0.5))+"%"],
       ["Q1 – Q3",fmt(quantile(sortedNet,0.25))+"% ~ "+fmt(quantile(sortedNet,0.75))+"%"],
@@ -2844,15 +2998,15 @@ function analyzeVerifier(){
       ["最差一筆",fmt(sortedNet[0])+"%"]
     ])+
     corePanel("<span>抽樣</span> · 樣本內外與 Bootstrap",[
-      ["樣本內（前段）","n="+train.length+"，"+(trSt?fmtSign(trSt.m):"—")+"%/筆"],
-      ["樣本外（後 "+oosPct+"%）","n="+test.length+"，"+(teSt?fmtSign(teSt.m):"—")+"%/筆"],
+      ["樣本內（前段）","n="+train.length+"，"+(trSt?fmtSign(trSt.m):"—")+"%"+expUnit+""],
+      ["樣本外（後 "+oosPct+"%）","n="+test.length+"，"+(teSt?fmtSign(teSt.m):"—")+"%"+expUnit+""],
       ["Bootstrap 重抽樣",boot?boot.iters+" 次":"—"],
       ["Bootstrap 平均標準誤",boot?fmt(boot.se)+"%":"—"],
       ["Bootstrap 95% 區間",boot?fmt(boot.lo)+"% ~ "+fmt(boot.hi)+"%":"—"],
       ["Bootstrap 平均 ≤ 0 比例",boot?fmt(boot.pNeg,1)+"%":"—"]
     ])+
     corePanel("<span>推論</span> · 信賴區間與檢定",[
-      ["期望值",fmtSign(st.m)+"%/筆"],
+      ["期望值",fmtSign(st.m)+"%"+expUnit+""],
       ["95% 信賴區間",fmt(st.ci.lo)+"% ~ "+fmt(st.ci.hi)+"%"],
       ["區間是否跨 0",st.ci.lo>0?"不跨 0（下限為正）":(st.ci.hi<0?"全為負":"跨過 0，證據不足")],
       ["t 值 / 自由度",tVal===null?"—":fmt(tVal)+" / df="+(st.n-1)],
@@ -2870,6 +3024,7 @@ function analyzeVerifier(){
       ?"　有效收盤價："+parsed.validRows+" 列　算出報酬："+st.n+" 筆　起訖日期："+esc(parsed.startDate)+" ~ "+esc(parsed.endDate)
       :"　有效報酬："+st.n+" 筆")+
     "　缺值／異常列："+parsed.abnormal+" 列"+
+    (isCsv?("<br>成本處理：買進持有每日報酬不逐日扣成本；一買一賣成本 "+fmt(cost,3)+"% 只在首尾扣一次，累積報酬 "+fmtSign(cumNet,1)+"%（毛累積 "+fmtSign(st.cum,1)+"%）。"):"")+
     (parsed.notes.length||abnormalShown.length
       ?"<ul>"+parsed.notes.map(function(n){return "<li>"+esc(n)+"</li>";}).join("")+
        abnormalShown.map(function(d){return "<li>"+esc(d)+"</li>";}).join("")+
@@ -2881,14 +3036,15 @@ function analyzeVerifier(){
   function block(title,s,count){
     if(!s) return '<div class="col"><h4>'+title+'</h4><p style="margin:0;color:var(--muted)">沒有資料</p></div>';
     return '<div class="col"><h4>'+title+"（n="+count+"）</h4><dl>"+
-      "<dt>期望值</dt><dd class=\"mono\">"+fmtSign(s.m)+"%/筆</dd>"+
+      "<dt>期望值</dt><dd class=\"mono\">"+fmtSign(s.m)+"%"+expUnit+"</dd>"+
       "<dt>勝率</dt><dd class=\"mono\">"+fmt(s.winRate,1)+"%</dd>"+
       "<dt>累積報酬</dt><dd class=\"mono\">"+fmtSign(s.cum,1)+"%</dd>"+
       "<dt>最大回撤</dt><dd class=\"mono\">"+fmt(s.mdd,1)+"%</dd></dl></div>";
   }
 
   var gaugesHtml='<div class="gauges">'+
-    gauge("機率 · 勝率",fmt(st.winRate,1)+"%",st.winRate,st.wins+" 勝 / "+st.losses+" 敗（扣成本後）")+
+    gauge(isCsv?"機率 · 正報酬日":"機率 · 勝率",fmt(st.winRate,1)+"%",st.winRate,
+          st.wins+(isCsv?" 漲日 / ":" 勝 / ")+st.losses+(isCsv?" 跌日":" 敗（扣成本後）"))+
     gauge("分布 · 期望值",fmtSign(st.m)+"%",st.m>0?Math.min(100,50+st.m*10):Math.max(0,50+st.m*10),
           "標準差 "+fmt(st.sd)+"% · 最差一筆 "+fmt(sortedNet[0])+"%",st.m>0?"var(--up)":"var(--down)")+
     gauge("抽樣 · 樣本外",teSt?fmtSign(teSt.m)+"%":"—",
@@ -2905,12 +3061,17 @@ function analyzeVerifier(){
       ' <span class="mono" style="font-size:.95rem">查證清單 '+passCount+'/8</span></p>'+
       '<ul class="reasons">'+reasons.map(function(r){return "<li>"+esc(r)+"</li>";}).join("")+"</ul></div>"+
     '<div class="metrics bigmetrics">'+
-      metric("期望值 / 筆", fmtSign(st.m)+"<small>%</small>", "已扣成本 "+fmt(cost,3)+"%/筆", st.m>0?"up":(st.m<0?"down":""))+
-      metric("勝率", fmt(st.winRate,1)+"<small>%</small>", st.wins+" 勝 / "+st.losses+" 敗")+
+      metric(isCsv?"期望值 / 日":"期望值 / 筆", fmtSign(st.m)+"<small>%</small>",
+             isCsv?"買進持有每日報酬，未逐日扣成本":"已扣成本 "+fmt(cost,3)+"%"+expUnit+"",
+             st.m>0?"up":(st.m<0?"down":""))+
+      metric(isCsv?"正報酬日比例":"勝率", fmt(st.winRate,1)+"<small>%</small>",
+             st.wins+(isCsv?" 漲日 / ":" 勝 / ")+st.losses+(isCsv?" 跌日":" 敗"))+
       metric("樣本數 n", st.n, "門檻 "+minN+" 筆")+
       metric("最大回撤", fmt(st.mdd,1)+"<small>%</small>", "上限 "+fmt(mddLimit,1)+"%","down")+
     "</div>"+
-    '<div class="chartbox"><p class="ct">累積報酬曲線（扣成本後，%）</p>'+
+    '<div class="chartbox"><p class="ct">'+(isCsv
+      ?("累積報酬曲線（買進持有，未扣成本；首尾扣一次成本後終點 "+fmtSign(cumNet,1)+"%）")
+      :"累積報酬曲線（扣成本後，%）")+'</p>'+
       lineSVG(st.curve,{color:st.cum>=0?"var(--up)":"var(--down)",splitAt:cut,label:"累積報酬曲線與樣本內外分界"})+"</div>"+
     '<div class="chartbox"><p class="ct">每筆報酬分布（%）</p>'+histogramSVG(net)+"</div>"+
     gaugesHtml+
@@ -2922,7 +3083,10 @@ function analyzeVerifier(){
         metric("95% 信賴區間", fmt(st.ci.lo)+"<small> ~ </small>"+fmt(st.ci.hi)+"<small>%</small>", st.ci.lo>0?"不跨 0":"跨過 0 或全為負")+
         metric("平均獲利", fmtSign(st.avgWin)+"<small>%</small>","","up")+
         metric("平均虧損", fmt(st.avgLoss)+"<small>%</small>","","down")+
-        metric("累積報酬", fmtSign(st.cum,1)+"<small>%</small>","複利，扣成本後",st.cum>=0?"up":"down")+
+        metric("賺賠比", payoffText, st.avgLoss!==0?"平均獲利 ÷ 平均虧損":(st.avgWin>0?"無虧損，賺賠比為無限大":"無獲利也無虧損"))+
+        metric("累積報酬", fmtSign(cumNet,1)+"<small>%</small>",
+               isCsv?("買進持有，首尾扣一次成本 "+fmt(cost,3)+"%（毛累積 "+fmtSign(st.cum,1)+"%）"):"複利，扣成本後",
+               cumNet>=0?"up":"down")+
         metric("蒙地卡羅負報酬比例", mcNeg===null?"—":fmt(mcNeg,1)+"<small>%</small>","重抽樣 "+mcPaths+" 條路徑（模擬）")+
       "</div>"+
       '<ul class="checklist" aria-label="查證清單">'+
@@ -2935,24 +3099,28 @@ function analyzeVerifier(){
   lastVerifierReport=
     "J Bot 策略查證報告\n"+
     "策略名稱："+(name||"未填")+"\n"+
-    "市場："+market.label+"（幣別 "+currency+"）　每筆成本 "+fmt(cost,3)+"%"+
+    "市場："+market.label+"（幣別 "+currency+"）　"+(isCsv?"一買一賣成本（首尾扣一次）":"每筆成本")+" "+fmt(cost,3)+"%"+
     (market.cost!==null&&Math.abs(cost-market.cost)<1e-9?"（市場預設值，非官方費率）":"（手動設定）")+"\n"+
     "資料來源："+(source||"未填")+"　期間："+(period||"未填")+"\n"+
     "資料性質："+dataNature+"　格式："+parsed.modeLabel+"\n"+
     "資料筆數：總列數 "+parsed.totalRows+"、有效 "+parsed.validRows+"、報酬 n="+st.n+"、缺值/異常 "+parsed.abnormal+" 列"+
     (parsed.mode==="csv"?"　起訖日期："+parsed.startDate+" ~ "+parsed.endDate:"")+"\n"+
-    "樣本數 n="+st.n+"（門檻 "+minN+"）　每筆成本 "+fmt(cost,3)+"%\n"+
+    "樣本數 n="+st.n+"（門檻 "+minN+"）　"+(isCsv?"一買一賣成本（首尾扣一次）":"每筆成本")+" "+fmt(cost,3)+"%\n"+
     "【四核心 · 目前載入資料】\n"+
-    "機率：正報酬頻率（扣成本前）"+fmt(rawPos/st.n*100,1)+"%（"+rawPos+"/"+st.n+"）、勝率（扣成本後）"+fmt(netPos/st.n*100,1)+"%、虧損頻率 "+fmt(netNeg/st.n*100,1)+"%\n"+
-    "分布：平均 "+fmtSign(st.m)+"%/筆、標準差 "+fmt(st.sd)+"%、中位數 "+fmtSign(quantile(sortedNet,0.5))+"%、Q1~Q3 "+fmt(quantile(sortedNet,0.25))+"%~"+fmt(quantile(sortedNet,0.75))+"%、P5~P95 "+fmt(quantile(sortedNet,0.05))+"%~"+fmt(quantile(sortedNet,0.95))+"%、最差5%平均 "+fmt(tailMean)+"%、最差一筆 "+fmt(sortedNet[0])+"%\n"+
-    "抽樣：樣本內 n="+train.length+" 期望值 "+(trSt?fmtSign(trSt.m):"—")+"%/筆、樣本外（後"+oosPct+"%）n="+test.length+" 期望值 "+(teSt?fmtSign(teSt.m):"—")+"%/筆、Bootstrap "+(boot?boot.iters+"次、標準誤 "+fmt(boot.se)+"%、95%區間 "+fmt(boot.lo)+"%~"+fmt(boot.hi)+"%、平均≤0比例 "+fmt(boot.pNeg,1)+"%":"—")+"\n"+
-    "推論：期望值 "+fmtSign(st.m)+"%/筆、95%信賴區間 "+fmt(st.ci.lo)+"%~"+fmt(st.ci.hi)+"%、t="+(tVal===null?"—":fmt(tVal))+"、p值（雙尾）"+(pVal===null?"無法檢定":(pVal<0.001?"< 0.001":fmt(pVal,3)))+"\n"+
-    "勝率 "+fmt(st.winRate,1)+"%（"+st.wins+"勝/"+st.losses+"敗）　平均獲利 "+fmtSign(st.avgWin)+"%　平均虧損 "+fmt(st.avgLoss)+"%\n"+
-    "期望值 "+fmtSign(st.m)+"%/筆　95%信賴區間 "+fmt(st.ci.lo)+"% ~ "+fmt(st.ci.hi)+"%\n"+
+    (isCsv
+      ?("機率：正報酬日比例 "+fmt(netPos/st.n*100,1)+"%（"+netPos+"/"+st.n+" 日）、負報酬日比例 "+fmt(netNeg/st.n*100,1)+"%\n")
+      :("機率：正報酬頻率（扣成本前）"+fmt(rawPos/st.n*100,1)+"%（"+rawPos+"/"+st.n+"）、勝率（扣成本後）"+fmt(netPos/st.n*100,1)+"%、虧損頻率 "+fmt(netNeg/st.n*100,1)+"%\n"))+
+    "分布：平均 "+fmtSign(st.m)+"%"+expUnit+"、標準差 "+fmt(st.sd)+"%、中位數 "+fmtSign(quantile(sortedNet,0.5))+"%、Q1~Q3 "+fmt(quantile(sortedNet,0.25))+"%~"+fmt(quantile(sortedNet,0.75))+"%、P5~P95 "+fmt(quantile(sortedNet,0.05))+"%~"+fmt(quantile(sortedNet,0.95))+"%、最差5%平均 "+fmt(tailMean)+"%、最差一筆 "+fmt(sortedNet[0])+"%\n"+
+    "抽樣：樣本內 n="+train.length+" 期望值 "+(trSt?fmtSign(trSt.m):"—")+"%"+expUnit+"、樣本外（後"+oosPct+"%）n="+test.length+" 期望值 "+(teSt?fmtSign(teSt.m):"—")+"%"+expUnit+"、Bootstrap "+(boot?boot.iters+"次、標準誤 "+fmt(boot.se)+"%、95%區間 "+fmt(boot.lo)+"%~"+fmt(boot.hi)+"%、平均≤0比例 "+fmt(boot.pNeg,1)+"%":"—")+"\n"+
+    "推論：期望值 "+fmtSign(st.m)+"%"+expUnit+"、95%信賴區間 "+fmt(st.ci.lo)+"%~"+fmt(st.ci.hi)+"%、t="+(tVal===null?"—":fmt(tVal))+"、p值（雙尾）"+(pVal===null?"無法檢定":(pVal<0.001?"< 0.001":fmt(pVal,3)))+"\n"+
+    (isCsv?("正報酬日比例 "+fmt(st.winRate,1)+"%（"+st.wins+"漲日/"+st.losses+"跌日）")
+          :("勝率 "+fmt(st.winRate,1)+"%（"+st.wins+"勝/"+st.losses+"敗）"))+
+    "　平均獲利 "+fmtSign(st.avgWin)+"%　平均虧損 "+fmt(st.avgLoss)+"%　賺賠比 "+payoffText+"\n"+
+    "期望值 "+fmtSign(st.m)+"%"+expUnit+"　95%信賴區間 "+fmt(st.ci.lo)+"% ~ "+fmt(st.ci.hi)+"%\n"+
     "t檢定 p值（雙尾）"+(pVal===null?"無法檢定":(pVal<0.001?"< 0.001":fmt(pVal,3)))+"\n"+
-    "樣本內（n="+train.length+"）期望值 "+(trSt?fmtSign(trSt.m):"—")+"%/筆、勝率 "+(trSt?fmt(trSt.winRate,1):"—")+"%\n"+
-    "樣本外（後"+oosPct+"%，n="+test.length+"）期望值 "+(teSt?fmtSign(teSt.m):"—")+"%/筆、勝率 "+(teSt?fmt(teSt.winRate,1):"—")+"%\n"+
-    "累積報酬 "+fmtSign(st.cum,1)+"%　最大回撤 "+fmt(st.mdd,1)+"%（上限 "+fmt(mddLimit,1)+"%）\n"+
+    "樣本內（n="+train.length+"）期望值 "+(trSt?fmtSign(trSt.m):"—")+"%"+expUnit+"、勝率 "+(trSt?fmt(trSt.winRate,1):"—")+"%\n"+
+    "樣本外（後"+oosPct+"%，n="+test.length+"）期望值 "+(teSt?fmtSign(teSt.m):"—")+"%"+expUnit+"、勝率 "+(teSt?fmt(teSt.winRate,1):"—")+"%\n"+
+    "累積報酬 "+fmtSign(cumNet,1)+"%"+(isCsv?("（買進持有首尾扣一次成本，毛累積 "+fmtSign(st.cum,1)+"%）"):"")+"　最大回撤 "+fmt(st.mdd,1)+"%（上限 "+fmt(mddLimit,1)+"%）\n"+
     "蒙地卡羅負報酬比例 "+(mcNeg===null?"—":fmt(mcNeg,1)+"%")+"（重抽樣 "+mcPaths+" 條路徑，模擬）\n"+
     "查證清單 "+passCount+"/8 通過\n"+
     "最終判定："+level+"\n判定理由："+reasons.join(" ")+"\n"+
@@ -2991,18 +3159,17 @@ $("vCost").addEventListener("input",updateCostHint);
 $("vFile").addEventListener("change",function(){
   var file=this.files&&this.files[0];
   if(!file) return;
-  var reader=new FileReader();
-  reader.onload=function(){
+  readCsvFile(file,function(text,encoding){
     verifierExampleLoaded=false;
-    $("vReturns").value=String(reader.result||"");
+    $("vReturns").value=text;
     if(/範例|模擬/.test($("vName").value)) $("vName").value=file.name.replace(/\.csv$/i,"");
     if(/範例|模擬/.test($("vSource").value)) $("vSource").value="";
     if(/範例|模擬/.test($("vPeriod").value)) $("vPeriod").value="";
-    $("vFileName").textContent="已載入檔案："+file.name+"（本機解析，不上傳）。請填寫真實資料來源後判定才可通過查證。";
+    $("vFileName").textContent="已載入檔案："+file.name+"（"+encoding+" 編碼自動辨識，本機解析，不上傳）。請填寫真實資料來源後判定才可通過查證。";
     analyzeVerifier();
-  };
-  reader.onerror=function(){ showErr("vErr","檔案讀取失敗，請確認是 .csv 文字檔後再試。"); };
-  reader.readAsText(file);
+  },function(msg){
+    showErr("vErr",msg); $("vOut").innerHTML=""; lastVerifierReport="";
+  });
 });
 $("vOosRange").addEventListener("input",function(){
   $("vOosVal").textContent="後 "+$("vOosRange").value+"%";
@@ -3143,7 +3310,7 @@ function renderAgri(rows,q){
   }
   /* analyse the largest crop group; disclose every group returned */
   var mainCrop=groupNames[0];
-  var series=groups[mainCrop].slice().sort(function(a,b){return a.date<b.date?-1:(a.date>b.date?1:0);});
+  var series=groups[mainCrop].slice().sort(function(a,b){return cmpLabel(a.date,b.date);});
   var dedup=[],dup=0;
   series.forEach(function(r){
     if(dedup.length&&dedup[dedup.length-1].date===r.date){ dedup[dedup.length-1]=r; dup++; }
@@ -3195,7 +3362,7 @@ function renderAgri(rows,q){
       if(byMonthVol[mk]===undefined){ byMonthVol[mk]=0; monthKeys.push(mk); }
       byMonthVol[mk]+=(r.vol===null?0:r.vol);
     });
-    monthKeys.sort();
+    monthKeys.sort(cmpLabel);
     vols=monthKeys.map(function(mk){return byMonthVol[mk];});
     dateLabels=monthKeys;
     volTitle="每月交易量加總（公斤，近 5 年）";
@@ -3357,7 +3524,7 @@ function renderWeather(data,county){
     return;
   }
   var n=periods.length;
-  var popMean=mean(pops), popCI=pops.length>=2?ci95(pops):null;
+  var popMean=mean(pops), popInfo=ciInfo(pops,{pct:true});
   var sortedPops=sorted(pops), sortedMids=sorted(mids);
   var highPop=pops.filter(function(v){return v>=50;}).length;
   var half=Math.floor(n/2);
@@ -3399,7 +3566,8 @@ function renderWeather(data,county){
       gauge("分布 · 溫度中點",fmt(mean(mids),1)+"°C",50,"標準差 "+fmt(sampleSD(mids),1)+"°C · 中位數 "+fmt(quantile(sortedMids,0.5),1)+"°C","#e07b24")+
       gauge("抽樣 · 後段降雨",avgOf(second,"pop")===null?"—":fmt(avgOf(second,"pop"),1)+"%",
             avgOf(second,"pop")||0,"前段 "+(avgOf(first,"pop")===null?"—":fmt(avgOf(first,"pop"),1)+"%"),"#2563eb")+
-      gauge("推論 · 降雨 95% CI",popCI?fmt(popCI.lo,0)+"~"+fmt(popCI.hi,0)+"%":"—",popMean,"時段 n="+n+"，樣本小僅供參考")+
+      gauge("推論 · 降雨 95% CI",popInfo.ok?fmt(popInfo.lo,0)+"~"+fmt(popInfo.hi,0)+"%":"不適用",popMean,
+            popInfo.ok?("時段 n="+n+"，樣本小僅供參考"):popInfo.note)+
     "</div>"+
     fold("詳細數字與各時段明細",
       '<div class="datasummary"><b>官網回傳結果</b>'+
@@ -3428,7 +3596,7 @@ function renderWeather(data,county){
       ])+
       panel("<span>推論</span> · 平均降雨機率",[
         ["平均降雨機率",fmt(popMean,1)+"%"],
-        ["95% 信賴區間",popCI?fmt(popCI.lo,1)+"% ~ "+fmt(popCI.hi,1)+"%":"—"],
+        ["95% 信賴區間",popInfo.ok?(fmt(popInfo.lo,1)+"% ~ "+fmt(popInfo.hi,1)+"%"):"不適用"],
         ["樣本說明","時段 n="+n+"，樣本小，僅供參考"]
       ])+
       "</div>"+
@@ -3562,7 +3730,7 @@ function renderElection(out,label,urls){
     var sp=sorted(percents);
     return {cand:cand,percents:percents,mean:mean(percents),sd:sampleSD(percents),
       q1:quantile(sp,0.25),med:quantile(sp,0.5),q3:quantile(sp,0.75),
-      min:sp[0],max:sp[sp.length-1],ci:ci95(percents),lead:leadCount(cand.cand_no),
+      min:sp[0],max:sp[sp.length-1],ci:ciInfo(percents,{pct:true}),lead:leadCount(cand.cand_no),
       firstMean:mean(cityPercents(cand.cand_no,firstCities)),
       secondMean:mean(cityPercents(cand.cand_no,secondCities))};
   });
@@ -3656,7 +3824,7 @@ function renderElection(out,label,urls){
           })))+
       panel("<span>推論</span> · 縣市得票率 95% CI",
         candStats.map(function(cs){
-          return [esc(cs.cand.cand_name),fmt(cs.ci.lo)+"% ~ "+fmt(cs.ci.hi)+"%"];
+          return [esc(cs.cand.cand_name),cs.ci.ok?(fmt(cs.ci.lo)+"% ~ "+fmt(cs.ci.hi)+"%"+(cs.ci.note?"（"+cs.ci.note+"）":"")):"不適用"];
         }).concat([["樣本說明","縣市非隨機樣本，僅描述，不作勝負預測"]]))+
       "</div>"+
       '<ul class="agrirows">'+cityRows+"</ul>"+
@@ -3671,7 +3839,7 @@ $("elSelect").addEventListener("change",fetchElection);
 function parseEvCsv(text){
   var res={rows:[],mode:"",totalRows:0,abnormal:0,details:[],error:""};
   if(!text||!text.trim()){ res.error="還沒有 CSV 資料。請到公路局統計查詢網下載 CSV 後上傳或貼上。"; return res; }
-  var lines=text.split(/\r?\n/).filter(function(l){return l.trim();});
+  var lines=text.replace(/^\uFEFF/,"").split(/\r?\n/).filter(function(l){return l.trim();});
   if(lines.length<2){ res.error="CSV 至少需要標題列加一列資料。"; return res; }
   var delim=lines[0].indexOf("\t")>=0?"\t":(lines[0].indexOf(";")>=0&&lines[0].indexOf(",")<0?";":",");
   var head=splitCSVLine(lines[0],delim).map(function(h){return h.trim().toLowerCase();});
@@ -3705,16 +3873,20 @@ function parseEvCsv(text){
     if(total!==null&&(!isFinite(total)||total<=0)) total=null;
     res.rows.push({label:label,ev:ev,total:total});
   });
+  if(res.mode==="time") res.rows.sort(function(a,b){return cmpLabel(a.label,b.label);});
   if(!res.rows.length) res.error="CSV 沒有可計算的有效列（異常 "+res.abnormal+" 列）。";
   return res;
 }
 function analyzeEv(){
+  if(mojibakeCount($("evCsv").value)){
+    showErr("evErr",MOJIBAKE_MSG); $("evOut").innerHTML=""; return;
+  }
   var parsed=parseEvCsv($("evCsv").value);
   var source=$("evSource").value.trim(), date=$("evDate").value.trim();
   if(parsed.error){ showErr("evErr",parsed.error); $("evOut").innerHTML=""; return; }
   if(!source||!date){
     showErr("evErr","資料來源與資料日期必填：請填官網來源（例如交通部公路局統計查詢網下載）與資料日期（例如 115年9月底），數字才可查證。");
-    return;
+    $("evOut").innerHTML=""; return;
   }
   showErr("evErr","");
   var isTime=parsed.mode==="time";
@@ -3725,19 +3897,19 @@ function analyzeEv(){
   }
   if(rows.length<2){
     showErr("evErr","至少需要 2 列有效資料（縣市或期間）才能算分布與四核心。");
-    return;
+    $("evOut").innerHTML=""; return;
   }
   var evExcludedOld=0;
   if(isTime){
     var beforeEv=rows.length;
     rows=rows.filter(function(r){return isRecentLabel(r.label);});
     evExcludedOld=beforeEv-rows.length;
-    if(rows.length<2){ showErr("evErr","近 5 年（2021–2026）有效期間不足 2 列，已排除舊資料 "+evExcludedOld+" 列。"); return; }
+    if(rows.length<2){ showErr("evErr","近 5 年（2021–2026）有效期間不足 2 列，已排除舊資料 "+evExcludedOld+" 列。"); $("evOut").innerHTML=""; return; }
   }
   var evs=rows.map(function(r){return r.ev;});
   var sumEv=evs.reduce(function(a,b){return a+b;},0);
   var totalEv=national?national.ev:sumEv;
-  var sortedEvs=sorted(evs), evMean=mean(evs), evCI=ci95(evs);
+  var sortedEvs=sorted(evs), evMean=mean(evs), evInfo=ciInfo(evs);
   var half=Math.floor(rows.length/2);
   var first=rows.slice(0,half), second=rows.slice(half);
   function meanEv(arr){ return mean(arr.map(function(r){return r.ev;})); }
@@ -3815,8 +3987,8 @@ function analyzeEv(){
       gauge("分布 · Q1~Q3",fmt(quantile(sortedEvs,0.25),0)+"~"+fmt(quantile(sortedEvs,0.75),0),50,
             "標準差 "+fmt(sampleSD(evs),0)+" 輛")+
       gauge("抽樣 · 後段平均",fmt(meanEv(second),0)+" 輛",50,"前段 "+fmt(meanEv(first),0)+" 輛")+
-      gauge("推論 · 平均 95% CI",fmt(evCI.lo,0)+"~"+fmt(evCI.hi,0),50,
-            (isTime?"期間":"縣市")+"非隨機樣本，僅描述")+
+      gauge("推論 · 平均 95% CI",evInfo.ok?fmt(evInfo.lo,0)+"~"+fmt(evInfo.hi,0):"不適用",50,
+            evInfo.ok?((isTime?"期間":"縣市")+"非隨機樣本，僅描述"+(evInfo.note?" · "+evInfo.note:"")):evInfo.note)+
     "</div>"+
     fold("詳細數字與明細",
       '<div class="datasummary"><b>匯入結果（官方 CSV）</b>'+
@@ -3854,8 +4026,8 @@ function analyzeEv(){
       ])+
       panel("<span>推論</span> · 平均登記數 95% CI",[
         ["平均登記數",fmt(evMean,0)+" 輛"],
-        ["95% 信賴區間",fmt(evCI.lo,0)+" ~ "+fmt(evCI.hi,0)+" 輛"],
-        ["樣本說明",(isTime?"期間":"縣市")+"非隨機樣本，僅作描述統計"]
+        ["95% 信賴區間",evInfo.ok?(fmt(evInfo.lo,0)+" ~ "+fmt(evInfo.hi,0)+" 輛"):"不適用"],
+        ["樣本說明",evInfo.ok?((isTime?"期間":"縣市")+"非隨機樣本，僅作描述統計"+(evInfo.note?"；"+evInfo.note:"")):evInfo.note]
       ])+
       "</div>"+
       '<ul class="agrirows">'+detailRows+"</ul>"+
@@ -3870,14 +4042,14 @@ $("evClear").addEventListener("click",function(){
 $("evFile").addEventListener("change",function(){
   var file=this.files&&this.files[0];
   if(!file) return;
-  var reader=new FileReader();
-  reader.onload=function(){
-    $("evCsv").value=String(reader.result||"");
-    if(!$("evSource").value.trim()) $("evSource").value="交通部公路局統計查詢網下載（"+file.name+"）";
+  readCsvFile(file,function(text,encoding){
+    $("evCsv").value=text;
+    if(!$("evSource").value.trim())
+      $("evSource").value="交通部公路局統計查詢網下載（"+file.name+(encoding!=="UTF-8"?"，"+encoding+" 編碼自動辨識":"")+"）";
     analyzeEv();
-  };
-  reader.onerror=function(){ showErr("evErr","檔案讀取失敗，請確認是 .csv 文字檔後再試。"); };
-  reader.readAsText(file);
+  },function(msg){
+    showErr("evErr",msg); $("evOut").innerHTML="";
+  });
 });
 
 
@@ -4017,7 +4189,7 @@ function parseGenericCsv(text,cfg){
     });
     res.mode="time"; res.unit="億元";
     res.note=(wanted||"全部行業")+"營業額，千元換算億元。";
-    res.rows.sort(function(a,b){return a.label<b.label?-1:1;});
+    res.rows.sort(function(a,b){return cmpLabel(a.label,b.label);});
     if(!res.rows.length) res.error="沒有近 5 年有效營業額列（異常 "+res.abnormal+"、排除舊資料 "+res.excludedOld+"）。";
     return res;
   }
@@ -4052,14 +4224,14 @@ function parseGenericCsv(text,cfg){
   });
   var timeLike=res.rows.filter(function(r){return labelYear(r.label)!==null||/^\d{3,4}[-/年]/.test(r.label);}).length;
   res.mode=(res.rows.length&&timeLike>=res.rows.length*0.6)?"time":"category";
-  if(res.mode==="time") res.rows.sort(function(a,b){return a.label<b.label?-1:(a.label>b.label?1:0);});
+  if(res.mode==="time") res.rows.sort(function(a,b){return cmpLabel(a.label,b.label);});
   if(!res.rows.length) res.error="CSV 沒有近 5 年有效列（異常 "+res.abnormal+"、排除舊資料 "+res.excludedOld+"）。";
   return res;
 }
 function fourCoresHTML(rows,opts){
   opts=opts||{};
   var vals=rows.map(function(r){return r.value;});
-  var sv=sorted(vals), m=mean(vals), ci=ci95(vals);
+  var sv=sorted(vals), m=mean(vals), info=ciInfo(vals,opts);
   var half=Math.floor(rows.length/2);
   var first=vals.slice(0,half), second=vals.slice(half);
   var growth=[];
@@ -4069,7 +4241,7 @@ function fourCoresHTML(rows,opts){
   var dec=opts.dec===undefined?1:opts.dec;
   var unit=opts.unit||"";
   return '<div class="gauges">'+
-    gauge("機率 · "+(opts.time?"正成長期":"高於平均"),
+    gauge("機率 · "+(opts.probLabel||(opts.time?"正成長期":"高於平均")),
       opts.time?(growth.length?fmt(pos/growth.length*100,0)+"%":"—"):fmt(above/rows.length*100,0)+"%",
       opts.time?(growth.length?pos/growth.length*100:0):above/rows.length*100,
       opts.time?pos+"/"+growth.length+" 期":above+"/"+rows.length+" 項")+
@@ -4078,9 +4250,11 @@ function fourCoresHTML(rows,opts){
       (Math.abs(quantile(sv,0.75))>=10000?"<br>精確 "+fmt(quantile(sv,0.25),dec)+"~<wbr>"+fmt(quantile(sv,0.75),dec)+" "+unit:""))+
     gauge("抽樣 · 後段平均",second.length?fmtBig(mean(second),dec,unit):"—",50,
       "前段 "+(first.length?fmtBig(mean(first),dec,unit):"—"))+
-    gauge("推論 · 平均 95% CI",fmtRange(ci.lo,ci.hi,dec,unit),50,
-      "平均 "+fmtBig(m,dec,unit)+" · n="+rows.length+(rows.length<30?"（n<30 保守）":"")+
-      (Math.abs(ci.hi)>=10000?"<br>精確 "+fmt(ci.lo,dec)+"~<wbr>"+fmt(ci.hi,dec)+" "+unit:""))+
+    gauge("推論 · 平均 95% CI",info.ok?fmtRange(info.lo,info.hi,dec,unit):"不適用",50,
+      info.ok?("平均 "+fmtBig(m,dec,unit)+" · n="+rows.length+(rows.length<30?"（n<30 保守）":"")+
+        (info.note?"<br>"+info.note:"")+
+        (Math.abs(info.hi)>=10000?"<br>精確 "+fmt(info.lo,dec)+"~<wbr>"+fmt(info.hi,dec)+" "+unit:""))
+      :("平均 "+fmtBig(m,dec,unit)+" · "+info.note))+
   "</div>";
 }
 function renderGeneric(cfg,parsed,source,dateLabel,fetchedAt){
@@ -4098,9 +4272,13 @@ function renderGeneric(cfg,parsed,source,dateLabel,fetchedAt){
       lineSVG(vals,{color:"var(--teal)",unit:"",zeroBase:false,xStart:rows[0].label,xEnd:latest.label,label:cfg.title+"走勢"})+"</div>";
     if(rows.length>24){
       var yg={},yo=[];
-      rows.forEach(function(r){var y=String(r.label).slice(0,3); if(!(y in yg)){yg[y]=0;yo.push(y);} yg[y]+=r.value;});
+      rows.forEach(function(r){
+        var ym=String(r.label).match(/^(\d{2,4})年/);
+        var y=ym?ym[1]+"年":(labelYear(r.label)?labelYear(r.label)+"年":String(r.label).slice(0,4));
+        if(!(y in yg)){yg[y]=0;yo.push(y);} yg[y]+=r.value;
+      });
       chart+='<div class="chartbox"><p class="ct">各年合計（'+esc(unit)+'，末年為累計至最新月）</p>'+
-        barChartSVG(yo.map(function(y){return y+"年";}),yo.map(function(y){return yg[y];}),{dec:0,showValues:true,label:cfg.title+"年比較"})+"</div>";
+        barChartSVG(yo,yo.map(function(y){return yg[y];}),{dec:0,showValues:true,label:cfg.title+"年比較"})+"</div>";
     }else{
       chart+='<div class="chartbox"><p class="ct">各期數值（'+esc(unit)+'）</p>'+
         barChartSVG(rows.map(function(r){return r.label;}),vals,{dec:dec,showValues:rows.length<=14,label:cfg.title+"長條圖"})+"</div>";
@@ -4143,7 +4321,8 @@ function renderGeneric(cfg,parsed,source,dateLabel,fetchedAt){
       metric("樣本數 n",rows.length,parsed.excludedOld?"已排除近 5 年外 "+parsed.excludedOld+" 列":"實際資料列")+
       metric("實際期間",'<span style="font-size:1.02rem">'+esc(range)+"</span>","平均 "+fmtBig(mean(vals),dec,unit))+
     "</div>"+chart+
-    fourCoresHTML(rows,{time:isTime,dec:dec,unit:unit})+
+    fourCoresHTML(rows,{time:isTime,dec:dec,unit:unit,noCI:cfg.noCI,noCIReason:cfg.noCIReason,
+      probLabel:cfg.probLabel,pct:unit==="%"})+
     fold("詳細數字與明細",
       '<div class="datasummary"><b>資料說明</b>來源：'+esc(source)+" · "+esc(dateLabel)+
       "<br>實際期間："+esc(range)+"　有效列："+rows.length+"　異常列："+parsed.abnormal+
@@ -4156,7 +4335,7 @@ function renderGeneric(cfg,parsed,source,dateLabel,fetchedAt){
       (fetchedAt?" · 抓取 "+esc(fetchedAt):"")+
       (cfg.snapshot&&cfg.snapshot.link?' · <a href="'+cfg.snapshot.link+'" target="_blank" rel="noopener">'+esc(cfg.snapshot.linkText||"官網")+" ↗</a>":"")+"</p>";
 }
-var SNAPSHOTS={"cloth": {"rows": [["110年01月", 283.3], ["110年02月", 273.4], ["110年03月", 212.0], ["110年04月", 231.9], ["110年05月", 151.4], ["110年06月", 92.2], ["110年07月", 138.6], ["110年08月", 189.3], ["110年09月", 197.4], ["110年10月", 274.7], ["110年11月", 294.6], ["110年12月", 327.1], ["111年01月", 330.2], ["111年02月", 281.9], ["111年03月", 253.1], ["111年04月", 228.2], ["111年05月", 185.3], ["111年06月", 213.0], ["111年07月", 249.4], ["111年08月", 246.9], ["111年09月", 240.6], ["111年10月", 288.2], ["111年11月", 288.7], ["111年12月", 367.4], ["112年01月", 402.9], ["112年02月", 255.5], ["112年03月", 253.3], ["112年04月", 291.9], ["112年05月", 266.3], ["112年06月", 257.3], ["112年07月", 268.5], ["112年08月", 255.8], ["112年09月", 262.1], ["112年10月", 288.5], ["112年11月", 322.2], ["112年12月", 330.0], ["113年01月", 325.2], ["113年02月", 330.9], ["113年03月", 265.3], ["113年04月", 284.2], ["113年05月", 275.5], ["113年06月", 281.9], ["113年07月", 257.5], ["113年08月", 275.2], ["113年09月", 262.0], ["113年10月", 282.4], ["113年11月", 331.3], ["113年12月", 357.7], ["114年01月", 378.1], ["114年02月", 259.6], ["114年03月", 250.4], ["114年04月", 265.9], ["114年05月", 277.6], ["114年06月", 264.1], ["114年07月", 253.1], ["114年08月", 267.1], ["114年09月", 257.1], ["114年10月", 288.3], ["114年11月", 347.1], ["114年12月", 329.8], ["115年01月", 345.0], ["115年02月", 330.4], ["115年03月", 256.0], ["115年04月", 303.4], ["115年05月", 298.2], ["115年06月", 273.5], ["115年07月", 262.6], ["115年08月", 271.4], ["115年09月", 279.1], ["115年10月", 300.7]], "mode": "time", "unit": "億元", "valueName": "布疋及服飾品零售業營業額", "source": "官方快照：經濟部統計處「批發、零售及餐飲業營業額」開放資料（布疋及服飾品零售業）", "date": "資料至 115年10月（2026-10）・快照擷取 2026-12-19", "link": "https://data.gov.tw/dataset/6842", "linkText": "政府資料開放平臺 dataset 6842", "note": "月營業額，千元換算億元。官網 CSV 無 CORS，瀏覽器即時抓取常被擋，故內嵌官方快照並保留即時抓取嘗試。"}, "food": {"rows": [["2021年", 2.45], ["2022年", 5.66], ["2023年", 4.03], ["2024年", 3.69], ["2025年", 3.02]], "mode": "time", "unit": "%", "dec": 2, "valueName": "食物類 CPI 年增率", "source": "官方快照：行政院主計總處消費者物價指數（食物類年增率）", "date": "2021–2025 全年平均・快照擷取 2026-12-19", "link": "https://www.dgbas.gov.tw/", "linkText": "主計總處", "note": "食物類 CPI 全年平均年增率（%），非食品價格本身。農業行情見「台灣農業」即時抓取。"}, "home": {"rows": [["2023Q1", 128.85], ["2023Q2", 130.8], ["2023Q3", 133.18], ["2023Q4", 136.2], ["2024Q1", 140.82], ["2024Q2", 146.48], ["2024Q3", 149.69], ["2024Q4", 150.98], ["2025Q1", 149.03], ["2025Q2", 148.65], ["2025Q3", 145.46], ["2025Q4", 145.52], ["2026Q1", 143.85], ["2026Q2", 144.68]], "mode": "time", "unit": "指數", "dec": 2, "valueName": "全國住宅價格指數（2016=100）", "source": "官方快照：內政部住宅價格指數（全國，基期 105年=100）", "date": "2023Q1–2026Q2・快照擷取 2026-12-19", "link": "https://plvr.land.moi.gov.tw/DownloadOpenData", "linkText": "實價登錄開放資料", "note": "指數不是每坪價格。空污／噪音見下方子入口。"}, "move": {"rows": [["2021年", 154927], ["2022年", 170254], ["2023年", 219308], ["2024年", 237070], ["2025年", 242773]], "mode": "time", "unit": "千人次", "dec": 0, "valueName": "臺鐵客運量", "source": "官方快照：交通部統計表 2-5 臺鐵客運量（國營臺灣鐵路股份有限公司）", "date": "2021–2025 全年・快照擷取 2026-12-19", "link": "https://www.motc.gov.tw/", "linkText": "交通部", "note": "臺鐵全年旅客人數（千人次）。機車汽車／電動車登記見下方子入口。"}, "edu": {"rows": [["110 學年度", 586914], ["111 學年度", 562216], ["112 學年度", 546299], ["113 學年度", 568800], ["114 學年度", 605348]], "mode": "time", "unit": "人", "dec": 0, "valueName": "國民中學學生數", "source": "官方快照：教育部統計處校別資料（國民中學）加總", "date": "110–114 學年度・快照擷取 2026-12-19", "link": "https://stats.moe.gov.tw/", "linkText": "教育部統計處", "note": "全國國中學生數逐學年度加總（校別檔 basej.csv）。"}, "fun": {"rows": [["2021年", 140479], ["2022年", 895962], ["2023年", 6486951], ["2024年", 7857686], ["2025年", 8574547]], "mode": "time", "unit": "人次", "dec": 0, "valueName": "來臺旅客人次", "source": "官方快照：交通部觀光署來臺旅客統計", "date": "2021–2025 全年・快照擷取 2026-12-19", "link": "https://stat.taiwan.net.tw/", "linkText": "觀光統計資料庫", "note": "2021–2022 為疫情邊境管制期，基期極低，成長率勿直接外推。骰子實驗室見下方。"}};
+var SNAPSHOTS={"cloth": {"rows": [["110年01月", 283.3], ["110年02月", 273.4], ["110年03月", 212.0], ["110年04月", 231.9], ["110年05月", 151.4], ["110年06月", 92.2], ["110年07月", 138.6], ["110年08月", 189.3], ["110年09月", 197.4], ["110年10月", 274.7], ["110年11月", 294.6], ["110年12月", 327.1], ["111年01月", 330.2], ["111年02月", 281.9], ["111年03月", 253.1], ["111年04月", 228.2], ["111年05月", 185.3], ["111年06月", 213.0], ["111年07月", 249.4], ["111年08月", 246.9], ["111年09月", 240.6], ["111年10月", 288.2], ["111年11月", 288.7], ["111年12月", 367.4], ["112年01月", 402.9], ["112年02月", 255.5], ["112年03月", 253.3], ["112年04月", 291.9], ["112年05月", 266.3], ["112年06月", 257.3], ["112年07月", 268.5], ["112年08月", 255.8], ["112年09月", 262.1], ["112年10月", 288.5], ["112年11月", 322.2], ["112年12月", 330.0], ["113年01月", 325.2], ["113年02月", 330.9], ["113年03月", 265.3], ["113年04月", 284.2], ["113年05月", 275.5], ["113年06月", 281.9], ["113年07月", 257.5], ["113年08月", 275.2], ["113年09月", 262.0], ["113年10月", 282.4], ["113年11月", 331.3], ["113年12月", 357.7], ["114年01月", 378.1], ["114年02月", 259.6], ["114年03月", 250.4], ["114年04月", 265.9], ["114年05月", 277.6], ["114年06月", 264.1], ["114年07月", 253.1], ["114年08月", 267.1], ["114年09月", 257.1], ["114年10月", 288.3], ["114年11月", 347.1], ["114年12月", 329.8], ["115年01月", 345.0], ["115年02月", 330.4], ["115年03月", 256.0], ["115年04月", 303.4], ["115年05月", 298.2], ["115年06月", 273.5], ["115年07月", 262.6], ["115年08月", 271.4], ["115年09月", 279.1], ["115年10月", 300.7]], "mode": "time", "unit": "億元", "valueName": "布疋及服飾品零售業營業額", "source": "官方快照：經濟部統計處「批發、零售及餐飲業營業額」開放資料（布疋及服飾品零售業）", "date": "資料至 115年10月（2026-10）・快照擷取 2026-12-19", "link": "https://data.gov.tw/dataset/6842", "linkText": "政府資料開放平臺 dataset 6842", "note": "月營業額，千元換算億元。官網 CSV 無 CORS，瀏覽器即時抓取常被擋，故內嵌官方快照並保留即時抓取嘗試。"}, "food": {"rows": [["2021年", 2.45], ["2022年", 5.66], ["2023年", 4.03], ["2024年", 3.69], ["2025年", 3.02]], "mode": "time", "unit": "%", "dec": 2, "valueName": "食物類 CPI 年增率", "probLabel": "年增率較上期升高", "source": "官方快照：行政院主計總處消費者物價指數（食物類年增率）", "date": "2021–2025 全年平均・快照擷取 2026-12-19", "link": "https://www.dgbas.gov.tw/", "linkText": "主計總處", "note": "食物類 CPI 全年平均年增率（%），非食品價格本身。農業行情見「台灣農業」即時抓取。"}, "home": {"rows": [["2023Q1", 128.85], ["2023Q2", 130.8], ["2023Q3", 133.18], ["2023Q4", 136.2], ["2024Q1", 140.82], ["2024Q2", 146.48], ["2024Q3", 149.69], ["2024Q4", 150.98], ["2025Q1", 149.03], ["2025Q2", 148.65], ["2025Q3", 145.46], ["2025Q4", 145.52], ["2026Q1", 143.85], ["2026Q2", 144.68]], "mode": "time", "unit": "指數", "dec": 2, "valueName": "全國住宅價格指數（2016=100）", "source": "官方快照：內政部住宅價格指數（全國，基期 105年=100）", "date": "2023Q1–2026Q2・快照擷取 2026-12-19", "link": "https://plvr.land.moi.gov.tw/DownloadOpenData", "linkText": "實價登錄開放資料", "note": "指數不是每坪價格。空污／噪音見下方子入口。"}, "move": {"rows": [["2021年", 154927000], ["2022年", 170254000], ["2023年", 219308000], ["2024年", 237070000], ["2025年", 242773000]], "mode": "time", "unit": "人次", "dec": 0, "valueName": "臺鐵客運量", "source": "官方快照：交通部統計表 2-5 臺鐵客運量（國營臺灣鐵路股份有限公司）", "date": "2021–2025 全年・快照擷取 2026-12-19", "link": "https://www.motc.gov.tw/", "linkText": "交通部", "note": "臺鐵全年旅客人數（人次；官方原表單位為千人次，已換算）。機車汽車／電動車登記見下方子入口。"}, "edu": {"rows": [["110 學年度", 586914], ["111 學年度", 562216], ["112 學年度", 546299], ["113 學年度", 568800], ["114 學年度", 605348]], "mode": "time", "unit": "人", "dec": 0, "valueName": "國民中學學生數", "source": "官方快照：教育部統計處校別資料（國民中學）加總", "date": "110–114 學年度・快照擷取 2026-12-19", "link": "https://stats.moe.gov.tw/", "linkText": "教育部統計處", "note": "全國國中學生數逐學年度加總（校別檔 basej.csv）。"}, "fun": {"rows": [["2021年", 140479], ["2022年", 895962], ["2023年", 6486951], ["2024年", 7857686], ["2025年", 8574547]], "mode": "time", "unit": "人次", "dec": 0, "valueName": "來臺旅客人次", "source": "官方快照：交通部觀光署來臺旅客統計", "date": "2021–2025 全年・快照擷取 2026-12-19", "link": "https://stat.taiwan.net.tw/", "linkText": "觀光統計資料庫", "note": "2021–2022 為疫情邊境管制期，基期極低，成長率勿直接外推。骰子實驗室見下方。"}};
 var GENERIC={
  cloth:{title:"衣 · 服飾零售",unit:"億元",valueName:"布疋及服飾品零售業營業額",industry:"布疋及服飾品",
    fetchUrl:"https://service.moea.gov.tw/EE520/opendata/ea.csv",official:"經濟部統計處",
@@ -4179,12 +4358,19 @@ var GENERIC={
 };
 Object.keys(GENERIC).forEach(function(pid){
   var cfg=GENERIC[pid]; cfg.snapshot=SNAPSHOTS[pid]||null;
+  cfg.fetchLabel="嘗試即時抓取官網（常被擋）";
   function analyze(fromFetch){
+    if(mojibakeCount($(pid+"Csv").value)){
+      showErr(pid+"Err",MOJIBAKE_MSG);
+      if(!fromFetch)$(pid+"Out").innerHTML="";
+      return false;
+    }
     var parsed=parseGenericCsv($(pid+"Csv").value,cfg);
     if(parsed.error){ showErr(pid+"Err",parsed.error); if(!fromFetch)$(pid+"Out").innerHTML=""; return false; }
     var source=$(pid+"Source").value.trim(), date=$(pid+"Date").value.trim();
     if(!source||!date){
       showErr(pid+"Err","資料來源與資料日期必填，數字才可查證。");
+      if(!fromFetch)$(pid+"Out").innerHTML="";
       return false;
     }
     showErr(pid+"Err",""); setStatus("");
@@ -4198,14 +4384,14 @@ Object.keys(GENERIC).forEach(function(pid){
   });
   $(pid+"File").addEventListener("change",function(){
     var file=this.files&&this.files[0]; if(!file) return;
-    var reader=new FileReader();
-    reader.onload=function(){
-      $(pid+"Csv").value=String(reader.result||"");
-      if(!$(pid+"Source").value.trim()) $(pid+"Source").value=cfg.official+"下載（"+file.name+"）";
+    readCsvFile(file,function(text,encoding){
+      $(pid+"Csv").value=text;
+      if(!$(pid+"Source").value.trim())
+        $(pid+"Source").value=cfg.official+"下載（"+file.name+(encoding!=="UTF-8"?"，"+encoding+" 編碼自動辨識":"")+"）";
       analyze(false);
-    };
-    reader.onerror=function(){ showErr(pid+"Err","檔案讀取失敗，請確認是 .csv 文字檔。"); };
-    reader.readAsText(file);
+    },function(msg){
+      showErr(pid+"Err",msg); $(pid+"Out").innerHTML=""; setStatus("");
+    });
   });
   var tried=false;
   var statusEl=document.createElement("div");
@@ -4216,11 +4402,14 @@ Object.keys(GENERIC).forEach(function(pid){
     var sn=cfg.snapshot; if(!sn) return false;
     var parsed={rows:sn.rows.map(function(r){return {label:r[0],value:r[1]};}),
       mode:sn.mode,unit:sn.unit,abnormal:0,excludedOld:0,details:[],note:sn.note||"",valueName:sn.valueName};
-    var oldDec=cfg.dec, oldName=cfg.valueName;
+    var oldDec=cfg.dec, oldName=cfg.valueName, oldProb=cfg.probLabel,
+        oldNoCI=cfg.noCI, oldNoCIReason=cfg.noCIReason;
     if(sn.dec!==undefined) cfg.dec=sn.dec;
     if(sn.valueName) cfg.valueName=sn.valueName;
+    cfg.probLabel=sn.probLabel; cfg.noCI=sn.noCI; cfg.noCIReason=sn.noCIReason;
     $(pid+"Out").innerHTML=renderGeneric(cfg,parsed,sn.source,sn.date,"");
-    cfg.dec=oldDec; cfg.valueName=oldName;
+    cfg.dec=oldDec; cfg.valueName=oldName; cfg.probLabel=oldProb;
+    cfg.noCI=oldNoCI; cfg.noCIReason=oldNoCIReason;
     return true;
   }
   cfg._renderSnapshot=renderSnapshot;
@@ -4234,9 +4423,12 @@ Object.keys(GENERIC).forEach(function(pid){
     setStatus("<span>即時抓取官網中…</span>");
     fetchTimeout(cfg.fetchUrl,15000).then(function(resp){
       if(!resp.ok) throw new Error("官網端點回應 HTTP "+resp.status);
-      return resp.text();
-    }).then(function(text){
-      btn.disabled=false; btn.textContent="抓官網資料";
+      return resp.arrayBuffer();
+    }).then(function(buf){
+      var dec=decodeCsvBuffer(buf);
+      if(dec.error) throw new Error(dec.error);
+      var text=dec.text;
+      btn.disabled=false; btn.textContent=cfg.fetchLabel;
       var head=text.slice(0,200).trim();
       if(/^PK/.test(head)) throw new Error("官網回傳 ZIP 壓縮檔，瀏覽器無法直接解析；請到官網下載解壓後匯入 CSV");
       if(/^</.test(head)) throw new Error("官網回傳網頁而非 CSV 資料檔；請到官網下載 CSV 後匯入");
@@ -4251,7 +4443,7 @@ Object.keys(GENERIC).forEach(function(pid){
       if(!analyze(true)) throw new Error("官網有回應，但資料無法解析");
       setStatus("<span>✓ 已更新為官網即時資料</span>");
     }).catch(function(e){
-      btn.disabled=false; btn.textContent="抓官網資料";
+      btn.disabled=false; btn.textContent=cfg.fetchLabel;
       var reason=(e&&e.name==="AbortError")?"連線逾時（15 秒）":
         (e&&e.name==="TypeError")?"網路或 CORS 阻擋，瀏覽器無法連到官網端點":
         (e&&e.message?e.message:String(e));
@@ -4270,7 +4462,8 @@ Object.keys(GENERIC).forEach(function(pid){
        jbEffective(pid==="edu"?"cat-edu":"cat-home").label!=="全國"){
       jbRegionApply(pid==="edu"?"cat-edu":"cat-home",true); return;
     }
-    renderSnapshot(); if(!tried){ tried=true; doFetch(true); }
+    renderSnapshot();
+    setStatus("<span>顯示官方快照（官網未開放瀏覽器即時抓取，CORS 阻擋）</span>");
   };
 });
 
@@ -4310,7 +4503,7 @@ function renderAir(rows,county,source,dateLabel,fetchedAt){
     .sort(function(a,b){return b.aqi-a.aqi;});
   var worst=sortedUse[0];
   var over=aqis.filter(function(v){return v>100;}).length;
-  var meanAqi=mean(aqis), ci=ci95(aqis), sa=sorted(aqis);
+  var meanAqi=mean(aqis), airInfo=ciInfo(aqis), sa=sorted(aqis);
   var allAqi=rows.map(function(r){return r.aqi;}).filter(function(v){return v!==null;});
   var publish=use.map(function(r){return r.publish;}).filter(Boolean).sort().pop()||dateLabel;
   var heatRows=sortedUse.slice(0,14);
@@ -4356,8 +4549,9 @@ function renderAir(rows,county,source,dateLabel,fetchedAt){
             "中位數 "+fmt(quantile(sa,0.5),0)+" · 標準差 "+fmt(sampleSD(aqis),0))+
       gauge("抽樣 · "+esc(county)+" vs 全台",fmt(meanAqi,0),Math.min(100,meanAqi/2),
             "全台平均 "+(allAqi.length?fmt(mean(allAqi),0):"—")+"（n="+allAqi.length+"）")+
-      gauge("推論 · 平均 AQI 95% CI",fmt(ci.lo,0)+"~"+fmt(ci.hi,0),Math.min(100,meanAqi/2),
-            "測站 n="+aqis.length+(aqis.length<30?"（n<30 保守）":""))+
+      gauge("推論 · 平均 AQI 95% CI",airInfo.ok?fmt(airInfo.lo,0)+"~"+fmt(airInfo.hi,0):"不適用",
+            Math.min(100,meanAqi/2),
+            airInfo.ok?("測站 n="+aqis.length+(aqis.length<30?"（n<30 保守）":"")+(airInfo.note?" · "+airInfo.note:"")):airInfo.note)+
     "</div>"+
     fold("詳細數字與測站明細",
       '<div class="datasummary"><b>資料說明</b>來源：'+esc(source)+" · "+esc(dateLabel)+
@@ -4428,10 +4622,11 @@ $("airClearKey").addEventListener("click",function(){
 });
 function analyzeAirCsv(){
   var text=$("airCsv").value;
+  if(mojibakeCount(text)){ showErr("airErr",MOJIBAKE_MSG); $("airOut").innerHTML=""; return; }
   var source=$("airSource").value.trim(), date=$("airDate").value.trim();
-  if(!source||!date){ showErr("airErr","資料來源與資料日期必填，數字才可查證。"); return; }
+  if(!source||!date){ showErr("airErr","資料來源與資料日期必填，數字才可查證。"); $("airOut").innerHTML=""; return; }
   var lines=text.replace(/^\uFEFF/,"").split(/\r?\n/).filter(function(l){return l.trim();});
-  if(lines.length<2){ showErr("airErr","CSV 至少需要標題列加一列資料。"); return; }
+  if(lines.length<2){ showErr("airErr","CSV 至少需要標題列加一列資料。"); $("airOut").innerHTML=""; return; }
   var head=splitCSVLine(lines[0],",");
   var raw=lines.slice(1).map(function(line){
     var f=splitCSVLine(line,","); var o={};
@@ -4439,20 +4634,21 @@ function analyzeAirCsv(){
     return o;
   });
   var rows=normalizeAirRows(raw);
-  if(!rows.length){ showErr("airErr","CSV 沒有近 5 年有效 AQI 測站列，請確認欄位含 sitename,county,aqi。"); return; }
+  if(!rows.length){ showErr("airErr","CSV 沒有近 5 年有效 AQI 測站列，請確認欄位含 sitename,county,aqi。"); $("airOut").innerHTML=""; return; }
   showErr("airErr","");
   renderAir(rows,$("airCounty").value,source,date,"");
 }
 $("airCalc").addEventListener("click",analyzeAirCsv);
 $("airFile").addEventListener("change",function(){
   var file=this.files&&this.files[0]; if(!file) return;
-  var reader=new FileReader();
-  reader.onload=function(){
-    $("airCsv").value=String(reader.result||"");
-    if(!$("airSource").value.trim()) $("airSource").value="環境部環境資料開放平臺下載（"+file.name+"）";
+  readCsvFile(file,function(text,encoding){
+    $("airCsv").value=text;
+    if(!$("airSource").value.trim())
+      $("airSource").value="環境部環境資料開放平臺下載（"+file.name+(encoding!=="UTF-8"?"，"+encoding+" 編碼自動辨識":"")+"）";
     analyzeAirCsv();
-  };
-  reader.readAsText(file);
+  },function(msg){
+    showErr("airErr",msg); $("airOut").innerHTML="";
+  });
 });
 
 /* ================= 噪音 (MOENV + 本機量測) ================= */
@@ -4489,7 +4685,7 @@ async function fetchNoiseOfficial(){
     if(!rows.length) throw new Error("官網有回應，但沒有近 5 年可計算的合格率列（回傳 "+raw.length+" 列）");
     /* latest period per county */
     var latest={};
-    rows.forEach(function(r){ if(!latest[r.label]||r.period>latest[r.label].period) latest[r.label]=r; });
+    rows.forEach(function(r){ if(!latest[r.label]||cmpLabel(r.period,latest[r.label].period)>0) latest[r.label]=r; });
     var countyRows=Object.keys(latest).map(function(k){return latest[k];})
       .sort(function(a,b){return b.value-a.value;});
     btn.disabled=false; btn.textContent="抓官網噪音統計";
@@ -4505,7 +4701,7 @@ async function fetchNoiseOfficial(){
       '<div class="chartbox"><p class="ct">各縣市環境音量監測合格率（%）</p>'+
         hBarSVG(countyRows.map(function(r){return {label:r.label,value:r.value,text:fmt(r.value,1)+"%"};}),
           {padL:110,rowH:34,max:100,label:"各縣市噪音合格率橫條圖"})+"</div>"+
-      fourCoresHTML(countyRows,{dec:1,unit:"%"});
+      fourCoresHTML(countyRows,{dec:1,unit:"%",pct:true});
   }catch(e){
     btn.disabled=false; btn.textContent="抓官網噪音統計";
     var reason=(e&&e.name==="AbortError")?"連線逾時（15 秒）":
@@ -4541,29 +4737,35 @@ function parseNoise(text){
     if(db===null||db<0||db>140){ res.abnormal++; return; }
     var date="",hour=null;
     var m=timeStr.match(/(20\d{2})[-/](\d{1,2})[-/](\d{1,2})(?:[ T](\d{1,2}):(\d{2}))?/);
-    if(m){
-      date=m[1]+"-"+String(m[2]).padStart(2,"0")+"-"+String(m[3]).padStart(2,"0");
-      if(m[4]!==undefined) hour=parseInt(m[4],10);
-      if(parseInt(m[1],10)<RECENT_FROM){ res.excludedOld++; return; }
+    var roc=m?null:timeStr.match(/^(\d{2,3})[-/](\d{1,2})[-/](\d{1,2})(?:[ T](\d{1,2}):(\d{2}))?/);
+    if(m||roc){
+      var yy=m?parseInt(m[1],10):parseInt(roc[1],10)+1911;
+      var mm=m?m[2]:roc[2], dd=m?m[3]:roc[3], hh=m?m[4]:roc[4];
+      date=yy+"-"+String(mm).padStart(2,"0")+"-"+String(dd).padStart(2,"0");
+      if(hh!==undefined) hour=parseInt(hh,10);
+      if(yy<RECENT_FROM){ res.excludedOld++; return; }
     }else{
       var hm=timeStr.match(/^(\d{1,2}):(\d{2})/);
       if(hm) hour=parseInt(hm[1],10);
     }
     res.rows.push({time:timeStr,date:date,hour:hour,db:db,freq:freq});
   });
-  res.rows.sort(function(a,b){return a.time<b.time?-1:(a.time>b.time?1:0);});
+  res.rows.sort(function(a,b){return cmpLabel(a.time,b.time);});
   if(!res.rows.length) res.error="沒有近 5 年有效分貝紀錄（異常 "+res.abnormal+"、排除舊資料 "+res.excludedOld+"）。格式：2026-12-18 23:10,52.3";
   return res;
 }
 function analyzeNoise(){
+  if(mojibakeCount($("noiseCsv").value)){
+    showErr("noiseErr",MOJIBAKE_MSG); $("noiseOut").innerHTML=""; return;
+  }
   var parsed=parseNoise($("noiseCsv").value);
   var source=$("noiseSource").value.trim(), date=$("noiseDate").value.trim();
-  if(parsed.error){ showErr("noiseErr",parsed.error); return; }
-  if(!source||!date){ showErr("noiseErr","資料來源與資料日期必填，數字才可查證。"); return; }
+  if(parsed.error){ showErr("noiseErr",parsed.error); $("noiseOut").innerHTML=""; return; }
+  if(!source||!date){ showErr("noiseErr","資料來源與資料日期必填，數字才可查證。"); $("noiseOut").innerHTML=""; return; }
   showErr("noiseErr","");
   var zoneNo=parseInt($("noiseZone").value,10), zone=NOISE_ZONES[zoneNo];
   var rows=parsed.rows, dbs=rows.map(function(r){return r.db;});
-  var sd=sorted(dbs), m=mean(dbs), ci=ci95(dbs);
+  var sd=sorted(dbs), m=mean(dbs), noiseInfo=ciInfo(dbs);
   var leq=10*Math.log10(mean(dbs.map(function(v){return Math.pow(10,v/10);})));
   var night=rows.filter(function(r){return r.hour!==null&&isNightHour(r.hour,zone);});
   var day=rows.filter(function(r){return r.hour!==null&&!isNightHour(r.hour,zone);});
@@ -4635,8 +4837,9 @@ function analyzeNoise(){
       gauge("抽樣 · 夜間 vs 日間",night.length?fmt(mean(night.map(function(r){return r.db;})),1)+" dB":"—",50,
             "日間 "+(day.length?fmt(mean(day.map(function(r){return r.db;})),1)+" dB（n="+day.length+"）":"無")+
             " · 夜間 n="+night.length)+
-      gauge("推論 · 平均 95% CI",fmt(ci.lo,1)+"~"+fmt(ci.hi,1),50,
-            "平均 "+fmt(m,1)+" dB · n="+rows.length+(freqs.length?" · 頻率中位數 "+fmt(quantile(sorted(freqs),0.5),0)+" Hz，20–200Hz 占 "+fmt(lowFreq/freqs.length*100,0)+"%":""))+
+      gauge("推論 · 平均 95% CI",noiseInfo.ok?fmt(noiseInfo.lo,1)+"~"+fmt(noiseInfo.hi,1):"不適用",50,
+            (noiseInfo.ok?("平均 "+fmt(m,1)+" dB · n="+rows.length):noiseInfo.note)+
+            (freqs.length?" · 頻率中位數 "+fmt(quantile(sorted(freqs),0.5),0)+" Hz，20–200Hz 占 "+fmt(lowFreq/freqs.length*100,0)+"%":""))+
     "</div>"+
     '<p class="hint">判定依據：「噪音管制區劃定作業準則」一般地區環境音量標準，第 '+zoneNo+" 類夜間（"+
       zone.start+"–"+zone.end+" 時）均能音量 "+zone.night+" dB(A)。實際管制區以縣市公告為準；"+
@@ -4649,13 +4852,14 @@ $("noiseClear").addEventListener("click",function(){
 });
 $("noiseFile").addEventListener("change",function(){
   var file=this.files&&this.files[0]; if(!file) return;
-  var reader=new FileReader();
-  reader.onload=function(){
-    $("noiseCsv").value=String(reader.result||"");
-    if(!$("noiseSource").value.trim()) $("noiseSource").value="本機量測匯入（"+file.name+"）";
+  readCsvFile(file,function(text,encoding){
+    $("noiseCsv").value=text;
+    if(!$("noiseSource").value.trim())
+      $("noiseSource").value="本機量測匯入（"+file.name+(encoding!=="UTF-8"?"，"+encoding+" 編碼自動辨識":"")+"）";
     analyzeNoise();
-  };
-  reader.readAsText(file);
+  },function(msg){
+    showErr("noiseErr",msg); $("noiseOut").innerHTML="";
+  });
 });
 
 /* ================= 機車汽車 (Highway Bureau) ================= */
@@ -4695,15 +4899,18 @@ function parseVehicles(text){
       eMoto:eMotoIdx>=0?(numCell(f[eMotoIdx])||0):null,
       eCar:eCarIdx>=0?(numCell(f[eCarIdx])||0):null});
   });
-  if(res.mode==="time") res.rows.sort(function(a,b){return a.label<b.label?-1:1;});
+  if(res.mode==="time") res.rows.sort(function(a,b){return cmpLabel(a.label,b.label);});
   if(res.rows.length<2) res.error="至少需要 2 列近 5 年有效資料（異常 "+res.abnormal+"、排除舊資料 "+res.excludedOld+"）。";
   return res;
 }
 function analyzeVehicles(fromFetch){
+  if(mojibakeCount($("vehCsv").value)){
+    showErr("vehErr",MOJIBAKE_MSG); $("vehOut").innerHTML=""; return false;
+  }
   var parsed=parseVehicles($("vehCsv").value);
   var source=$("vehSource").value.trim(), date=$("vehDate").value.trim();
-  if(parsed.error){ showErr("vehErr",parsed.error); return false; }
-  if(!source||!date){ showErr("vehErr","資料來源與資料日期必填，數字才可查證。"); return false; }
+  if(parsed.error){ showErr("vehErr",parsed.error); $("vehOut").innerHTML=""; return false; }
+  if(!source||!date){ showErr("vehErr","資料來源與資料日期必填，數字才可查證。"); $("vehOut").innerHTML=""; return false; }
   showErr("vehErr","");
   var rows=parsed.rows.slice(), national=null;
   if(parsed.mode==="county"){
@@ -4776,23 +4983,23 @@ $("vehClear").addEventListener("click",function(){
 });
 $("vehFile").addEventListener("change",function(){
   var file=this.files&&this.files[0]; if(!file) return;
-  var reader=new FileReader();
-  reader.onload=function(){
-    $("vehCsv").value=String(reader.result||"");
-    if(!$("vehSource").value.trim()) $("vehSource").value="交通部公路局統計查詢網下載（"+file.name+"）";
+  readCsvFile(file,function(text,encoding){
+    $("vehCsv").value=text;
+    if(!$("vehSource").value.trim())
+      $("vehSource").value="交通部公路局統計查詢網下載（"+file.name+(encoding!=="UTF-8"?"，"+encoding+" 編碼自動辨識":"")+"）";
     analyzeVehicles(false);
-  };
-  reader.readAsText(file);
+  },function(msg){
+    showErr("vehErr",msg); $("vehOut").innerHTML="";
+  });
 });
 $("vehFetch").addEventListener("click",function(){
   var btn=$("vehFetch");
-  btn.disabled=true; btn.textContent="抓取官網資料中…"; showErr("vehErr","");
-  $("vehOut").innerHTML='<div class="datasummary"><b>抓取中</b>正在向交通部公路局統計查詢網查詢機動車輛登記數…</div>';
+  btn.disabled=true; btn.textContent="嘗試抓取中…"; showErr("vehErr","");
   fetchTimeout("https://stat.thb.gov.tw",12000).then(function(resp){
     if(!resp.ok) throw new Error("官網端點回應 HTTP "+resp.status);
     return resp.text();
   }).then(function(text){
-    btn.disabled=false; btn.textContent="抓官網資料";
+    btn.disabled=false; btn.textContent="嘗試即時抓取（官網無公開 API）";
     if(/^</.test(text.trim())||text.indexOf(",")<0)
       throw new Error("官網回傳查詢網頁而非 CSV 資料檔（官方未提供可直接串接的公開 API）；請到統計查詢網下載 CSV 後匯入");
     $("vehCsv").value=text;
@@ -4800,14 +5007,11 @@ $("vehFetch").addEventListener("click",function(){
     $("vehDate").value="抓取 "+taipeiNow();
     analyzeVehicles(true);
   }).catch(function(e){
-    btn.disabled=false; btn.textContent="抓官網資料";
+    btn.disabled=false; btn.textContent="嘗試即時抓取（官網無公開 API）";
     var reason=(e&&e.name==="AbortError")?"連線逾時（12 秒）":
       (e&&e.name==="TypeError")?"網路或 CORS 阻擋，瀏覽器無法連到公路局統計查詢網":
       (e&&e.message?e.message:String(e));
-    showErr("vehErr","抓取失敗："+reason+"。");
-    $("vehOut").innerHTML='<div class="datasummary"><b>官網資料抓取失敗</b>'+esc(reason)+
-      '<br>來源：交通部公路局統計查詢網 · <a href="https://stat.thb.gov.tw" target="_blank" rel="noopener">stat.thb.gov.tw</a>'+
-      "<br>沒有顯示任何替代或假資料；請到官網下載「機動車輛登記數」CSV 後匯入。</div>";
+    showErr("vehErr","即時抓取失敗："+reason+"。下方維持官方快照（非即時資料）；要最新數字請到公路局統計查詢網下載「機動車輛登記數」CSV 匯入。");
   });
 });
 
@@ -5213,7 +5417,7 @@ function renderAirDirect(data,county){
   var now=rows[nowIdx];
   var aqis=rows.map(function(r){return r.aqi;});
   var over=aqis.filter(function(v){return v>100;}).length;
-  var ci=ci95(aqis), sa=sorted(aqis);
+  var airInfo2=ciInfo(aqis), sa=sorted(aqis);
   var half=Math.floor(rows.length/2);
   $("airOut").innerHTML=
     '<p class="srcline">'+esc(county)+" · "+esc(rows[0].t.replace("T"," "))+" ~ "+esc(rows[rows.length-1].t.replace("T"," "))+
@@ -5242,8 +5446,9 @@ function renderAirDirect(data,county){
             "中位數 "+fmt(quantile(sa,0.5),0)+" · 標準差 "+fmt(sampleSD(aqis),0))+
       gauge("抽樣 · 後段平均 AQI",fmt(mean(aqis.slice(half)),0),Math.min(100,mean(aqis.slice(half))/2),
             "前段 "+fmt(mean(aqis.slice(0,half)),0))+
-      gauge("推論 · 平均 AQI 95% CI",fmt(ci.lo,0)+"~"+fmt(ci.hi,0),Math.min(100,mean(aqis)/2),
-            "平均 "+fmt(mean(aqis),0)+" · n="+aqis.length+" 小時")+
+      gauge("推論 · 平均 AQI 95% CI",airInfo2.ok?fmt(airInfo2.lo,0)+"~"+fmt(airInfo2.hi,0):"不適用",
+            Math.min(100,mean(aqis)/2),
+            airInfo2.ok?("平均 "+fmt(mean(aqis),0)+" · n="+aqis.length+" 小時"+(airInfo2.note?" · "+airInfo2.note:"")):airInfo2.note)+
     "</div>"+
     '<p class="hint">公開資料為模式推估（US AQI），不是環境部測站實測；官方測站 AQI 用上方金鑰抓 AQX_P_432，或看 <a href="https://airtw.moenv.gov.tw/" target="_blank" rel="noopener">空氣品質監測網</a>。</p>';
 }
@@ -5288,6 +5493,7 @@ async function wfFetchData(market){
   if(market==="quant"){
     return {labels:["停損出場","滿 60 日","達 2N 目標"],values:[79,15,6],unit:"%",
       title:"量化統計 · 波段回測 v1 出場原因占比",mode:"category",dec:0,
+      noCI:true,noCIReason:"出場原因占比（合計 100%），非抽樣資料，信賴區間不適用",
       source:"量化統計快照：Yahoo Finance 公開日K（非官方）2026-12-18 全市場回測",
       range:"6,057 筆・淨期望值 −1.08%/次・負期望未證明有效",
       note:"同一套四核心：機率=勝率18.7%、分布=出場占比、抽樣=6,057筆、推論=期望值與前後半段。"};
@@ -5366,7 +5572,7 @@ async function wfFetchData(market){
       if(!byMonth3[mk]) byMonth3[mk]=[];
       byMonth3[mk].push(r.avg);
     });
-    var months3=Object.keys(byMonth3).sort();
+    var months3=Object.keys(byMonth3).sort(cmpLabel);
     return {labels:months3,values:months3.map(function(m){return mean(byMonth3[m]);}),
       unit:"元/公斤",title:main+"／"+((typeof AGRI_MARKET!=="undefined"&&AGRI_MARKET[wfCounty])||"西螺鎮")+"每月平均價",mode:"time",dec:1,
       source:"農業部農業資料開放平臺（官網 API 即時抓取）",
@@ -5389,7 +5595,7 @@ async function wfFetchData(market){
     var label=$("elSelect").options[$("elSelect").selectedIndex].text;
     return {labels:cities.map(function(r){return r.label;}),
       values:cities.map(function(r){return r.value;}),unit:"%",title:label+" 各縣市投票率",
-      mode:"category",dec:1,source:"中央選舉委員會選舉資料庫（官網 JSON 即時抓取）",
+      mode:"category",dec:1,pct:true,source:"中央選舉委員會選舉資料庫（官網 JSON 即時抓取）",
       range:label+" · 縣市 n="+cities.length,
       note:"總統大選每 4 年一次，非連續 5 年序列；中立呈現，不做勝負預測"};
   }
@@ -5404,6 +5610,7 @@ async function wfFetchData(market){
     for(var v2=2;v2<=12;v2++) vals.push(counts[v2]/200*100);
     return {labels:vals.map(function(_,i){return (i+2)+" 點";}),values:vals,
       unit:"%",title:"2 顆骰子點數機率（擲 200 次）",mode:"category",dec:1,
+      noCI:true,noCIReason:"模擬占比，非抽樣資料，信賴區間不適用",
       source:"瀏覽器隨機模擬（非真實市場資料）",range:"模擬 n=200 次",
       note:"理論：7 點 16.7%，2 與 12 點各 2.8%；擲越多越接近理論"};
   }
@@ -5411,6 +5618,7 @@ async function wfFetchData(market){
     var effV=jbEffective("vehicles"), vv=vehSum(effV.counties);
     return {labels:["機車登記","小客車登記","其中電動機車","其中純電小客車"],
       values:vv,unit:"輛",title:effV.label+"車輛登記數",mode:"category",dec:0,
+      noCI:true,noCIReason:"四類有重疊（電動為登記總數的子集），非抽樣資料，信賴區間不適用",
       source:"官方快照：交通部統計查詢網「機動車輛登記數─按縣市別及使用燃料分」（公路局）",
       range:effV.label+"・115年11月底（2026-11）· n=4 項",
       note:"電動為子集；地區為縣市加總"};
@@ -5501,7 +5709,8 @@ async function runWorkflow(){
     wfLit("wfNodeSource",false);
     $("wfResData").textContent="n="+data.values.length+" · "+data.range;
     jbStage($("wfStage"),1);
-    var vals0=data.values, sv0=sorted(vals0), m0=mean(vals0), ci0=ci95(vals0), dec0=data.dec||1;
+    var vals0=data.values, sv0=sorted(vals0), m0=mean(vals0),
+        info0=ciInfo(vals0,{noCI:data.noCI,noCIReason:data.noCIReason,pct:data.pct}), dec0=data.dec||1;
     var half0=Math.floor(vals0.length/2);
     var growth0=[];
     if(data.mode==="time") for(var gi=1;gi<vals0.length;gi++)
@@ -5514,7 +5723,7 @@ async function runWorkflow(){
         :fmt(above0/vals0.length*100,0)+"% 高於平均"],
       ["dist","wfNodeDist","wfResDist","Q1~Q3 "+fmtRange(quantile(sv0,0.25),quantile(sv0,0.75),dec0,data.unit).replace(/<wbr>/g,"")],
       ["sample","wfNodeSample","wfResSample","後段 "+fmtBig(mean(vals0.slice(half0)),dec0,data.unit)],
-      ["infer","wfNodeInfer","wfResInfer","95% CI "+fmtRange(ci0.lo,ci0.hi,dec0,data.unit).replace(/<wbr>/g,"")]
+      ["infer","wfNodeInfer","wfResInfer",info0.ok?("95% CI "+fmtRange(info0.lo,info0.hi,dec0,data.unit).replace(/<wbr>/g,"")):"CI 不適用（非抽樣）"]
     ];
     for(var cs=0;cs<coreSteps.length;cs++){
       var step=coreSteps[cs];
@@ -5541,7 +5750,8 @@ async function runWorkflow(){
     await wfSleep(pause);
     wfLit("wfNodeVerdict",false);
 
-    var vals=data.values, sv=sorted(vals), m=mean(vals), ci=ci95(vals);
+    var vals=data.values, sv=sorted(vals), m=mean(vals),
+        info=ciInfo(vals,{noCI:data.noCI,noCIReason:data.noCIReason,pct:data.pct});
     var half=Math.floor(vals.length/2);
     var first=vals.slice(0,half), second=vals.slice(half);
     var growth=[];
@@ -5562,8 +5772,10 @@ async function runWorkflow(){
       second.length?fmtBig(mean(second),dec,data.unit):"—",50,
       "前段 "+(first.length?fmtBig(mean(first),dec,data.unit):"—"));
     if(cores.infer) gauges+=gauge("推論 · 平均 95% CI",
-      fmtRange(ci.lo,ci.hi,dec,data.unit),50,
-      "平均 "+fmtBig(m,dec,data.unit)+" · n="+vals.length+(vals.length<30?"（n<30 保守）":""));
+      info.ok?fmtRange(info.lo,info.hi,dec,data.unit):"不適用",50,
+      info.ok?("平均 "+fmtBig(m,dec,data.unit)+" · n="+vals.length+(vals.length<30?"（n<30 保守）":"")+
+        (info.note?"<br>"+info.note:""))
+      :("平均 "+fmtBig(m,dec,data.unit)+" · "+info.note));
     var dirText="";
     if(data.mode==="time"&&first.length&&second.length){
       var diff=mean(second)-mean(first);
@@ -5579,13 +5791,15 @@ async function runWorkflow(){
           data.labels[vals.indexOf(Math.max.apply(null,vals))]))+
         metric("平均",fmt(m,dec)+"<small> "+esc(data.unit)+"</small>","中位數 "+fmt(quantile(sv,0.5),dec))+
         metric("筆數 n",vals.length,vals.length<30?"n<30，結論保守":"近 5 年／實際期間見上")+
-        metric("95% 信賴區間",fmt(ci.lo,dec)+"<small> ~ </small>"+fmt(ci.hi,dec),esc(data.unit))+
+        metric("95% 信賴區間",info.ok?(fmt(info.lo,dec)+"<small> ~ </small>"+fmt(info.hi,dec)):"不適用",
+               info.ok?esc(data.unit):esc(info.note))+
       "</div>"+
       chartHTML+
       (gauges?'<div class="gauges">'+gauges+"</div>"
              :'<div class="datasummary"><b>四核心全關</b>打開至少一個核心再 RUN，才有機率／分布／抽樣／推論數字。</div>')+
       '<div class="verdict'+(vals.length>=30?"":" warn")+'"><p class="grade">判定：'+verdictTitle+"</p><p>"+
-        esc(data.title)+"：平均 "+fmt(m,dec)+" "+esc(data.unit)+"，95% CI "+fmt(ci.lo,dec)+" ~ "+fmt(ci.hi,dec)+
+        esc(data.title)+"：平均 "+fmt(m,dec)+" "+esc(data.unit)+"，"+
+        (info.ok?("95% CI "+fmt(info.lo,dec)+" ~ "+fmt(info.hi,dec)):"信賴區間不適用（非抽樣資料）")+
         "，n="+vals.length+"。"+esc(dirText)+esc(data.note||"")+
         " 此判定只描述這批資料，不預測未來、不構成投資或健康建議。</p></div>";
     jbStage($("wfStage"),4);
@@ -5801,10 +6015,11 @@ document.querySelectorAll("section.panel").forEach(function(sec){
   b.addEventListener("click",goHome);
   sec.insertBefore(b,sec.firstChild);
 });
-function snapHTML(cfgLike,rows,mode,unit,dec,valueName,source,date,link,linkText,note){
+function snapHTML(cfgLike,rows,mode,unit,dec,valueName,source,date,link,linkText,note,opts){
   var parsed={rows:rows.map(function(r){return {label:r[0],value:r[1]};}),mode:mode,unit:unit,
     abnormal:0,excludedOld:0,details:[],note:note||"",valueName:valueName};
   var cfg={title:cfgLike,unit:unit,dec:dec,valueName:valueName,
+    noCI:opts&&opts.noCI,noCIReason:opts&&opts.noCIReason,probLabel:opts&&opts.probLabel,
     snapshot:{link:link,linkText:linkText}};
   return renderGeneric(cfg,parsed,source,date,"");
 }
@@ -5832,7 +6047,7 @@ function renderVehiclesSnapshot(){
     "官方快照：交通部統計查詢網「機動車輛登記數─按縣市別及使用燃料分」（資料來源：公路局）",
     eff.label+"・115年11月底（2026-11）・快照擷取 2026-12-19",
     "https://statis.motc.gov.tw/motc/Statistics/Display?Seq=102","交通部統計查詢網",
-    note);
+    note,{noCI:true,noCIReason:"四類有重疊（電動為登記總數的子集），非抽樣資料，信賴區間不適用"});
 }
 function renderEvSnapshot(){
   if($("evCsv").value.trim()) return; evSnapDone=true;
@@ -5855,7 +6070,8 @@ function renderEvSnapshot(){
     eff.label+"・115年11月底（2026-11）・快照擷取 2026-12-19",
     "https://statis.motc.gov.tw/motc/Statistics/Display?Seq=102","交通部統計查詢網",
     "純電小客車占當地小客車 "+fmt(v[3]/v[1]*100,1)+"%，電動機車占當地機車 "+fmt(v[2]/v[0]*100,1)+
-    "%；"+eff.label+"純電小客車占全國 "+fmt(v[3]/nat[3]*100,1)+"%。地區為縣市加總，占比重算。");
+    "%；"+eff.label+"純電小客車占全國 "+fmt(v[3]/nat[3]*100,1)+"%。地區為縣市加總，占比重算。",
+    {noCI:true,noCIReason:"四類有重疊（電動為登記總數的子集），非抽樣資料，信賴區間不適用"});
 }
 function renderNoiseStandards(){
   if(noiseSnapDone) return; noiseSnapDone=true;
@@ -5866,7 +6082,8 @@ function renderNoiseStandards(){
     "官方標準值：噪音管制區劃定作業準則（一般地區夜間均能音量 Leq）",
     "標準值非量測・實際管制區以縣市公告為準",
     "https://oaout.moenv.gov.tw/law/LawContent.aspx?id=FL050253","管制區準則",
-    "這是法規標準圖，不是你家量測。匯入下方量測紀錄才會算你的分貝分布；官方縣市合格率需環境部金鑰。");
+    "這是法規標準圖，不是你家量測。匯入下方量測紀錄才會算你的分貝分布；官方縣市合格率需環境部金鑰。",
+    {noCI:true,noCIReason:"法規標準值不是量測樣本，信賴區間不適用"});
 }
 
 /* ---- 量化統計 ---- */
@@ -6908,7 +7125,7 @@ var homeReplay=null;
       ["hnProb","hnResProb",fmt(above/vv.length*100,0)+"% 高於平均（"+above+"/"+vv.length+" 項）",1,"② 四核心：機率計算中…"],
       ["hnDist","hnResDist","Q1~Q3 "+fmtRange(quantile(sv,0.25),quantile(sv,0.75),0,"輛").replace(/<wbr>/g,""),1,"② 四核心：分布計算中…"],
       ["hnSample","hnResSample","後段平均 "+fmtBig(mean(vv.slice(half)),0,"輛")+"・前段 "+fmtBig(mean(vv.slice(0,half)),0,"輛"),1,"② 四核心：抽樣計算中…"],
-      ["hnInfer","hnResInfer","平均 95% CI "+fmtRange(ci.lo,ci.hi,0,"輛").replace(/<wbr>/g,""),1,"② 四核心：推論計算中…"],
+      ["hnInfer","hnResInfer","CI 不適用：四類有重疊（電動為子集），非抽樣",1,"② 四核心：推論計算中…"],
       ["hnChart","hnResChart","直條圖・機車／小客車／電動機車／純電小客車",2,"③ CHART：畫圖表中…"],
       ["hnVerdict","hnResVerdict","判定：樣本偏小，保留待驗（n=4）",3,"④ VERDICT：彙整證據…"]
     ];
