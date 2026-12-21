@@ -7337,7 +7337,15 @@ var homeReplay=null;
     age:function(){var cols=["#94a3b8","#0f766e","#d97706","#7c3aed","#475569"];
       view.innerHTML='<div class="ae-sec">2025 年齡層占比（全球，依品項）</div><div class="ae-leg" style="margin:0">&lt;18<i style="background:#94a3b8"></i>18–34<i style="background:#0f766e"></i>35–50<i style="background:#d97706"></i>51–64<i style="background:#7c3aed"></i>65+<i style="background:#475569"></i></div>'+ages.map(function(a){
         return '<div class="ae-age"><span>'+a[0]+'</span><div class="ae-stack">'+a[1].map(function(v,i){return '<div style="width:'+v+'%;background:'+cols[i]+'"></div>'}).join("")+'</div></div><div class="ae-note" style="margin:0 0 4px 76px">18–34 歲 '+a[1][1]+'% · 35–50 歲 '+a[1][2]+'%</div>';
-      }).join("")+'<div class="ae-note">年齡是全球依品項分，不是依國家分；ISAPS 只公布這幾個品項的年齡統計，其他品項不假造。</div>';},
+      }).join("")+'<div class="ae-sec">年齡占比趨勢（歷年 %，過去數據支撐）</div>'
+      +aeLine([2020,2021,2022,2023,2024,2025],[
+        {name:"隆鼻 18–34歲",color:"#0f766e",data:[67.9,63.7,null,65.8,60.1,57.0]},
+        {name:"隆乳 18–34歲",color:"#ad1457",data:[null,53.1,null,53.7,54.0,49.5]},
+        {name:"肉毒 35–50歲",color:"#d97706",data:[50.2,47.2,null,49.0,47.1,47.0]}
+      ],"%")
+      +'<div class="ae-note">隆鼻年輕占比 67.9%→57.0%（2020→2025）逐年下滑；隆乳 18–34 歲 2025 年跌破五成（49.5%）；肉毒主力 35–50 歲六年都在 47–50%，最穩。</div>'
+      +'<div class="ae-note">早期年齡帶寫 19–34 歲，2023 年起改 18–34 歲，跨年比較有統計斷點；2022 年年齡錨點未查證，留空斷線不補假數。來源：<a href="https://www.isaps.org/discover/about-isaps/global-statistics/global-survey-2020-full-report-and-press-releases-english/" target="_blank" rel="noopener">ISAPS 2020</a>、<a href="https://www.isaps.org/discover/about-isaps/global-statistics/global-survey-2021-full-report-and-press-releases/" target="_blank" rel="noopener">2021</a>、<a href="https://www.isaps.org/discover/about-isaps/global-statistics/global-survey-2023-full-report-and-press-releases" target="_blank" rel="noopener">2023</a>、2024 報告年齡表、2025 報告。</div>'
+      +'<div class="ae-note">年齡是全球依品項分，不是依國家分；ISAPS 只公布這幾個品項的年齡統計，其他品項不假造。</div>';},
     country:function(){var per=[["南韓",38.1],["台灣",23.2],["日本",16.6],["美國",16.0],["巴西",15.1],["中國",2.0]];
       view.innerHTML='<div class="ae-sec">2025 國家總量（萬人次，右欄=手術占比）</div>'+countries.map(function(c){
         return '<div class="ae-row" style="grid-template-columns:46px 1fr 92px"><span>'+c[0]+'</span><div class="ae-bar"><div class="ae-surg" style="width:'+(c[2]/546.1*100)+'%"></div><div class="ae-non" style="width:'+(c[3]/546.1*100)+'%"></div></div><b style="text-align:right">'+c[1].toFixed(1)+'萬 · '+(c[2]/c[1]*100).toFixed(1)+'%</b></div>';
