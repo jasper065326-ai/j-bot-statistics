@@ -26,10 +26,10 @@
 </div>
 <p class="desc">點選年份查看數值。下方柱狀圖以相鄰年度總量計算，紅色為增加、綠色為減少。各年調查範圍與品項會變動，與 ISAPS 只比較相同項目的年變動率可能不同。</p>
 <div class="grid">
-<article><div class="row"><strong>2025 年各地療程量分布</strong><select id="metric" aria-label="分布指標"></select></div><p id="summary" class="desc"></p><div id="bins"></div><small id="unit"></small><p id="bininfo" class="desc"></p><details><summary>查看各地數值</summary><div id="rank"></div></details></article>
+<article><div class="row"><strong>2025 年各地療程量直方圖</strong><select id="metric" aria-label="分布指標"></select></div><p id="summary" class="desc"></p><div id="bins"></div><small id="unit"></small><p id="bininfo" class="desc" style="max-height:110px;overflow:auto"></p><details><summary>查看各地數值</summary><div id="rank"></div></details></article>
 <article><div class="row"><strong>2025 年療程明細</strong><select id="area" aria-label="地區"></select></div><div id="areaStat"></div><div id="procedure"></div></article></div>
 <details class="refs"><summary>資料來源與統計口徑</summary>
-<p>全球走勢優先採用各當年版。2019、2022、2023 年取自 2023 報告，2020、2024 年取自 2024 報告，2021、2025 年取自 2025 報告。舊年度在新版可能因調整口徑而修訂。2025 年地區表採原報告第 68–78 頁的公布值，分項四捨五入後可能與總數略有差異。「—」表示未列數值，不當作零。直方圖每個地區計一次。</p>
+<p>全球走勢優先採用各當年版。2021 年的總數與分項加總相差 1 次，沿用公布總數。2019、2022、2023 年取自 2023 報告，2020、2024 年取自 2024 報告，2021、2025 年取自 2025 報告。舊年度在新版可能因調整口徑而修訂。2025 年地區表採原報告第 68–78 頁的公布值，分項四捨五入後可能與總數略有差異。「—」表示未列數值，不當作零。直方圖每個地區計一次。</p>
 <div class="actions"><a href="https://www.isaps.org/media/rxnfqibn/isaps-global-survey_2023.pdf#page=12">ISAPS 2023 ↗</a><a href="https://www.isaps.org/media/razfvmsk/isaps-global-survey-2024.pdf#page=12">ISAPS 2024 ↗</a><a href="https://www.isaps.org/media/ua4leneo/isaps-global-survey_2025.pdf#page=12">ISAPS 2025 ↗</a><a href="https://www.isaps.org/media/ua4leneo/isaps-global-survey_2025.pdf#page=68">各地完整統計表 ↗</a></div></details></section><div class="row"><h2>已公布的統計數據</h2><small id="count" aria-live="polite"></small></div>
 <div class="tabs" aria-label="主題篩選"></div><div class="grid"></div>
 <div class="more" id="sources"><h2>直接查原始資料庫</h2><div class="actions">
@@ -104,11 +104,11 @@ function hist(){let key=$('#metric').value,vals=db[key].map((v,i)=>[v,i]).filter
 let max=Math.max(...groups.map(r=>r.length)),mid=vals.length>>1,median=(vals[mid][0]+vals[vals.length-1-mid][0])/2;
 $('#summary').textContent=vals.length+' 個地區有數值，中位數 '+format(median)+' 次。每根柱子代表落在該區間的地區數。';
 $('#bins').innerHTML=groups.map((g,i)=>'<button aria-label="'+format(i*size)+' 至 '+format((i+1)*size-1)+' 次，'+g.length+' 地區">'+g.length+'<i style="height:'+g.length/max*82+'%"></i></button>').join('');
-$('#unit').textContent='左起從 0 次開始，每格 '+format(size)+' 次。點選柱子查看地區。';
+$('#unit').textContent='左起從 0 次開始，每格 '+format(size)+' 次。點選柱子查看區間與地區。';
 let btns=[...document.querySelectorAll('#bins button')];btns.forEach((b,i)=>b.onclick=()=>{btns.forEach(x=>x.classList.toggle('on',x===b));$('#bininfo').textContent=format(i*size)+'–'+format((i+1)*size-1)+' 次 ｜ '+groups[i].length+' 個地區　'+groups[i].map(j=>locationsDB[j]).join('、')});btns[0].click();
 $('#rank').innerHTML=vals.map(([v,i])=>'<div class="row"><button data-j="'+i+'">'+locationsDB[i]+'</button><b>'+format(v)+' 次</b></div>').join('');}
 $('#rank').onclick=e=>{if(e.target.dataset.j){$('#area').selectedIndex=+e.target.dataset.j;area();$('#area').scrollIntoView({block:'center'})}};$('#area').onchange=area;$('#metric').onchange=()=>{hist();if(series[$('#metric').value]){$('#series').value=$('#metric').value;plot()}};
-function showReport(q){let item=Object.keys(db).slice(3).find(k=>q.includes(k))||(q.includes('肉毒')?'肉毒桿菌':q.includes('眼瞼')?'眼瞼手術':null);
+function showReport(q){let item=Object.keys(db).slice(3).find(k=>q.includes(k))||(q.includes('肉毒')?'肉毒桿菌':q.includes('眼瞼')?'眼瞼手術':q.includes('非手術')?'非手術':q.includes('手術')?'手術':null);
 let show=cat==='醫美'||(cat==='全部'&&(!q||item||/醫美|整形|美容|isaps|微整/.test(q)));
 $('#report').hidden=!show;if(!show)return;
 let j=locationsDB.findIndex((s,i)=>i&&q.includes(s));$('#area').selectedIndex=Math.max(0,j);$('#metric').value=item||'總療程';$('#series').value=series[item]?item:'總療程';chosen=6;plot();area();hist()}
@@ -124,7 +124,7 @@ let max=Math.max(...rows.map(r=>r[1]),1);
 hits.push('<article><div class="meta">'+date+'　·　'+group+'</div><h3>'+title+'</h3><div class="num">'+format(n)+'<span>'+u+'</span></div><p class="desc">'+extra+info+'</p><div class="bars">'+rows.map(([label,v])=>'<div class="bar"><span>'+label+'</span><b>'+format(v)+' '+u+'</b><div class="track"><div style="width:'+100*v/max+'%"></div></div></div>').join('')+'</div><div class="source"><a href="'+url+'" target="_blank" rel="noopener noreferrer">'+org+' ↗</a><button data-copy="'+i+'">複製引用</button></div></article>')
 });
 $('#count').textContent='站內 '+hits.length+' 項 · 2026/12/21 整理';
-$('.grid').innerHTML=hits.join('')||(!$('#report').hidden?'<div class="empty">上方已顯示醫美專題。<button id="online">延伸搜尋網路 ↗</button></div>':'<div class="empty"><h3>站內還沒有這個主題</h3><p>可以帶著關鍵字到網路上查找已發布的報告。</p><div class="actions"><button id="online">搜尋網路 ↗</button><button id="reset">清除搜尋</button></div></div>');
+$('main > .grid').innerHTML=hits.join('')||(!$('#report').hidden?'<div class="empty">上方已顯示醫美專題。<button id="online">延伸搜尋網路 ↗</button></div>':'<div class="empty"><h3>站內還沒有這個主題</h3><p>可以帶著關鍵字到網路上查找已發布的報告。</p><div class="actions"><button id="online">搜尋網路 ↗</button><button id="reset">清除搜尋</button></div></div>');
 document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',String(cat===b.textContent)));
 }
 function choose(q,c='全部'){input.setCustomValidity('');input.value=q;cat=c;draw()}
@@ -132,7 +132,7 @@ for(let label of ['全部',...new Set(sources.map(s=>s[3]))]){let b=document.cre
 document.querySelectorAll('.hot button').forEach(b=>b.onclick=()=>choose(b.textContent));
 input.oninput=()=>{input.setCustomValidity('');cat='全部';draw()};
 $('form').onsubmit=e=>{let q=input.value.trim();if(!q){e.preventDefault();input.setCustomValidity('請輸入主題');input.reportValidity();return} if($('select').value==='local'){e.preventDefault();draw();$('main').scrollIntoView();return} $('input[name=q]').value=[q,'統計', $('select').value].filter(Boolean).join(' ')};
-$('.grid').onclick=async e=>{let b=e.target;if(b.id==='online'){window.open('https://www.google.com/search?q='+encodeURIComponent(input.value+' 統計'),'_blank','noopener');return}if(b.id==='reset')return choose('');if(!b.hasAttribute('data-copy'))return;
+$('main > .grid').onclick=async e=>{let b=e.target;if(b.id==='online'){window.open('https://www.google.com/search?q='+encodeURIComponent(input.value+' 統計'),'_blank','noopener');return}if(b.id==='reset')return choose('');if(!b.hasAttribute('data-copy'))return;
 let [s,t,n,u,rows=[],extra='']=cards[b.dataset.copy],[org,url,date,,,info]=sources[s],str=[date,t+' '+format(n)+u,rows.map(([l,v])=>l+' '+format(v)+u).join('、'),extra+info,'來源 '+org+' '+url].filter(Boolean).join('\n');
 try{await navigator.clipboard.writeText(str);$('#msg').textContent='已複製數據與來源';clearTimeout(timer);timer=setTimeout(()=>$('#msg').textContent='',2000)}catch{$('dialog p').textContent=str;$('dialog').showModal()}};
 $('dialog button').onclick=()=>$('dialog').close();document.querySelectorAll('.actions a').forEach(a=>{a.target='_blank';a.rel='noopener noreferrer'});draw()
