@@ -922,16 +922,12 @@ svg[data-hl="ae-botox"] .sw-node[data-cat="ae-botox"],svg[data-hl="ae-ha"] .sw-n
       <div id="homeStage"></div>
 
       <div id="homeRingView">
-        <div class="swarm-head"><span>● SWARM SCAN ● 全市場掃描示意圖</span><span class="grey">示意・非真實代理</span></div><div id="homeRing" aria-label="蜂群掃描示意圓環，中央 6,057 筆回測"></div><div class="swarm-cats" id="homeSwarmLegend" role="group" aria-label="圓環分類圖例"></div><p class="swarm-cats-note">節點依分類著色（示意）・點圖例高亮該類、再點取消・長按直達模組</p><button type="button" id="ringSpinBtn" hidden>▶ 讓甜甜圈轉</button><div id="homeAeTrend" hidden></div>
+        <div class="swarm-head"><span>● 全市場掃描</span><span class="grey">示意</span></div><div id="homeRing" aria-label="蜂群掃描示意圓環，中央 6,057 筆回測"></div><div class="swarm-cats" id="homeSwarmLegend" role="group" aria-label="圓環分類圖例"></div><button type="button" id="ringSpinBtn" hidden>▶ 讓甜甜圈轉</button><div id="homeAeTrend" hidden></div>
         <div class="hkpis">
-          <div class="hkpi"><div class="v green">−1.08%</div><div class="k">波段期望值</div></div>
-          <div class="hkpi"><div class="v">18.7%</div><div class="k">勝率</div></div>
-          <div class="hkpi"><div class="v">41 筆</div><div class="k">五條件訊號</div></div>
-          <div class="hkpi"><div class="v">22 縣市</div><div class="k">地區篩選</div></div>
-          <div class="hkpi"><div class="v" style="color:#ad1457">3,520萬</div><div class="k">醫美全球療程 2025</div></div>
+          <div class="hkpi"><div class="v green">−1.08%</div><div class="k">量化・波段期望值</div></div>
+          <div class="hkpi"><div class="v">41 筆</div><div class="k">量化・五條件訊號</div></div>
+          <div class="hkpi"><div class="v" style="color:#ad1457">3,520萬</div><div class="k">醫美・全球療程 2025</div></div>
         </div>
-        <button type="button" class="hrun-open" data-panel="quant">量化統計 →</button>
-        <button type="button" class="hrun-open" data-panel="aesthetic">醫美統計 →</button>
       </div>
 
       <div id="homeNodeView" hidden>
@@ -7247,6 +7243,8 @@ var homeReplay=null;
   }
   window.jbShowAestheticRing=function(){
     document.querySelectorAll("section.panel").forEach(function(sec){ sec.hidden=true; });
+    var nv=$("homeNodeView"); if(nv) nv.hidden=true;
+    var rv=$("homeRingView"); if(rv) rv.hidden=false;
     setTab(false);
     setRingMode(true);
     panel.scrollIntoView({behavior:"smooth",block:"start"});
