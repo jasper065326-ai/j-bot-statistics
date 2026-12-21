@@ -894,6 +894,7 @@ svg[data-hl="ae-botox"] .sw-node[data-cat="ae-botox"],svg[data-hl="ae-ha"] .sw-n
 .qtabs button.on{background:#111;color:#fff}
 .qkpi .v{font-size:clamp(1.55rem,7.6vw,2.6rem)}
 
+.catselect{margin-top:12px}.catselect select{width:100%;min-height:52px;font-size:1.05rem;font-weight:700;padding:0 14px;border:2px solid #111;border-radius:2px;background:#fff;color:#111}
 </style>
 </head>
 <body>
@@ -911,20 +912,22 @@ svg[data-hl="ae-botox"] .sw-node[data-cat="ae-botox"],svg[data-hl="ae-ha"] .sw-n
     </div>
     <div id="jbStage" hidden></div>
 
-    <div class="hottags" aria-label="熱門搜尋">
-      <button type="button" class="allmenu-btn" id="allMenuBtn" aria-expanded="false">全部統計 ▾</button>
-      <button data-panel="cat-cloth"><b>衣</b> 服飾</button>
-      <button data-panel="cat-food"><b>食</b> 物價</button>
-      <button data-panel="cat-home"><b>住</b> 房價</button>
-      <button data-panel="cat-move"><b>行</b> 運量</button>
-      <button data-panel="cat-edu"><b>育</b> 學生</button>
-      <button data-panel="cat-fun"><b>樂</b> 觀光</button>
-      <button data-panel="weather">天氣</button>
-      <button data-panel="election">大選</button>
-      <button data-panel="dice">骰子</button>
-      <button data-panel="quant"><b>量化統計</b></button>
-      <button data-panel="aesthetic"><b>醫美統計</b></button>
-      <button data-panel="aimodel">AI 解讀</button>
+    <div class="catselect">
+      <select id="catSelect" aria-label="選擇統計分類">
+        <option value="">全部統計 ▾ 選擇分類</option>
+        <option value="cat-cloth">衣・服飾</option>
+        <option value="cat-food">食・物價</option>
+        <option value="cat-home">住・房價</option>
+        <option value="cat-move">行・運量</option>
+        <option value="cat-edu">育・學生</option>
+        <option value="cat-fun">樂・觀光</option>
+        <option value="weather">天氣</option>
+        <option value="election">大選</option>
+        <option value="dice">骰子</option>
+        <option value="quant">量化統計</option>
+        <option value="aesthetic">醫美統計</option>
+        <option value="aimodel">AI 解讀</option>
+      </select>
     </div>
     <!-- 首頁跑動面板：圓環預設直接顯示，不用搜尋、不用打「節點」 -->
     <section class="home-run" id="homeRun" aria-label="首頁跑動面板">
@@ -7633,6 +7636,14 @@ var homeReplay=null;
     ],"萬");
   renders.years();
 })();
+</script>
+<script>
+document.getElementById("catSelect").addEventListener("change",function(){
+  var v=this.value; if(!v) return;
+  if(v==="aesthetic"&&window.jbShowAestheticRing) window.jbShowAestheticRing();
+  else if(typeof showPanel==="function") showPanel(v,true);
+  this.value="";
+});
 </script>
 </body>
 </html>
