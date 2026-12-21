@@ -940,7 +940,7 @@ svg[data-hl="ae-botox"] .sw-node[data-cat="ae-botox"],svg[data-hl="ae-ha"] .sw-n
       <div id="homeStage"></div>
 
       <div id="homeRingView">
-        <div class="swarm-head"><span>● 全市場掃描</span><span class="grey">示意</span></div><div id="homeRing" aria-label="蜂群掃描示意圓環，中央 6,057 筆回測"></div><div class="swarm-cats" id="homeSwarmLegend" role="group" aria-label="圓環分類圖例"></div><button type="button" id="ringSpinBtn" hidden>▶ 讓甜甜圈轉</button><div id="homeAeTrend" hidden></div>
+        <div class="swarm-head"><span>● 全市場掃描</span><span class="grey">示意</span></div><div id="homeRing" aria-label="蜂群掃描示意圓環，中央 6,057 筆回測"></div><button type="button" id="ringSpinBtn" hidden>▶ 讓甜甜圈轉</button><div id="homeAeTrend" hidden></div>
         <div class="hkpis">
           <div class="hkpi"><div class="v green">−1.08%</div><div class="k">量化・波段期望值</div></div>
           <div class="hkpi"><div class="v">41 筆</div><div class="k">量化・五條件訊號</div></div>
@@ -7228,7 +7228,7 @@ var homeReplay=null;
       $("homeRing").innerHTML=jbSwarmSVG({w:460,h:430,nodes:950,links:760,modules:true,weighted:true,cats:AE_CATS,
         centerCustom:["3,520萬","全球療程・手術 50.8%","ISAPS 2025"],
         label:"醫美甜甜圈，各品項占比，中央 3,520 萬全球療程"});
-      jbSwarmLegend("homeSwarmLegend","homeRing",AE_CATS);
+      if(document.getElementById("homeSwarmLegend")) jbSwarmLegend("homeSwarmLegend","homeRing",AE_CATS);
       if(head) head.textContent="● 醫美甜甜圈 ● 各品項占比（2025，ISAPS）";
       var tr=$("homeAeTrend"); tr.hidden=false; tr.innerHTML=aeTrendSVG();
       $("aeFullBtn").addEventListener("click",function(){ showPanel("aesthetic",true); });
@@ -7236,7 +7236,7 @@ var homeReplay=null;
       [0,1,2,3,4].forEach(function(i){ later(function(){ jbStage($("homeStage"),i); },i*360); });
     }else{
       $("homeRing").innerHTML=homeRingSVG();
-      jbSwarmLegend("homeSwarmLegend","homeRing",null,function(cat){
+      if(document.getElementById("homeSwarmLegend")) jbSwarmLegend("homeSwarmLegend","homeRing",null,function(cat){
         if(cat==="aesthetic"){ setRingMode(true); return true; }
         return false;
       });
