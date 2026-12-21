@@ -841,6 +841,12 @@ nav.pills a:active{background:#f4f4f4}
 @keyframes swarmspin{to{transform:rotate(360deg)}}
 .ring-paused .swarm-rotor{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){.swarm-rotor{animation:none}}
+/* 使用者親自按「讓甜甜圈轉」時，覆寫減少動態效果的停轉（2026-12-21） */
+#homeRun.spin-force .swarm-rotor{animation:swarmspin 30s linear infinite}
+#homeRun.spin-force .swarm-flow{animation:ringflow 2.4s linear infinite}
+#homeRun.ring-paused.spin-force .swarm-rotor{animation-play-state:paused}
+#ringSpinBtn{min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid #111;
+  background:#fff;color:#111;font-weight:900;font-size:.9rem;cursor:pointer;margin:2px 0 6px}
 /* 圓環分類圖例：8 類色點，點選高亮該類、其他變淡 */
 .swarm-cats{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}
 .swarm-cats button{min-height:36px;padding:0 10px;font-size:.88rem;display:inline-flex;align-items:center;gap:6px}
@@ -915,7 +921,7 @@ svg[data-hl="aesthetic"] .sw-node[data-cat="aesthetic"]{opacity:1}
       <div id="homeStage"></div>
 
       <div id="homeRingView">
-        <div class="swarm-head"><span>● SWARM SCAN ● 全市場掃描示意圖</span><span class="grey">示意・非真實代理</span></div><div id="homeRing" aria-label="蜂群掃描示意圓環，中央 6,057 筆回測"></div><div class="swarm-cats" id="homeSwarmLegend" role="group" aria-label="圓環分類圖例"></div><p class="swarm-cats-note">節點依分類著色（示意）・點圖例高亮該類、再點取消・長按直達模組</p>
+        <div class="swarm-head"><span>● SWARM SCAN ● 全市場掃描示意圖</span><span class="grey">示意・非真實代理</span></div><div id="homeRing" aria-label="蜂群掃描示意圓環，中央 6,057 筆回測"></div><div class="swarm-cats" id="homeSwarmLegend" role="group" aria-label="圓環分類圖例"></div><p class="swarm-cats-note">節點依分類著色（示意）・點圖例高亮該類、再點取消・長按直達模組</p><button type="button" id="ringSpinBtn" hidden>▶ 讓甜甜圈轉</button>
         <div class="hkpis">
           <div class="hkpi"><div class="v green">−1.08%</div><div class="k">波段期望值</div></div>
           <div class="hkpi"><div class="v">18.7%</div><div class="k">勝率</div></div>
@@ -7157,6 +7163,18 @@ var homeReplay=null;
   }
   $("homeRing").innerHTML=homeRingSVG();
   jbSwarmLegend("homeSwarmLegend","homeRing");
+  /* 手機開「減少動態效果」時甜甜圈會停：給使用者親自按的播放鈕，不用改手機設定 */
+  if(reduced){
+    var spinBtn=$("ringSpinBtn");
+    if(spinBtn){
+      spinBtn.hidden=false;
+      spinBtn.addEventListener("click",function(ev){
+        ev.stopPropagation();
+        var on=panel.classList.toggle("spin-force");
+        spinBtn.textContent=on?"⏸ 停下甜甜圈":"▶ 讓甜甜圈轉";
+      });
+    }
+  }
 
   function clearTimers(){ timers.forEach(clearTimeout); timers=[]; }
   function later(fn,ms){ timers.push(setTimeout(fn,ms)); }
