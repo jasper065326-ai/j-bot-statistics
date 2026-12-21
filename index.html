@@ -7440,10 +7440,9 @@ var homeReplay=null;
     items:function(){
       var sTot=1788.4,nTot=1732.0;
       var sTop=surg.reduce(function(a,x){return a+x[1]},0), nTop=non.reduce(function(a,x){return a+x[1]},0);
-      view.innerHTML='<div class="ae-sec">2025 各品項甜甜圈（萬人次，ISAPS）</div><div class="ae-dwrap">'
-      +aeDonut("手術品項占比",surg.concat([["其他手術",+(sTot-sTop).toFixed(1),"#e5e7eb"]]),"1,788萬","萬")
-      +aeDonut("非手術品項占比",non.concat([["其他非手術",+(nTot-nTop).toFixed(1),"#e5e7eb"]]),"1,732萬","萬")
-      +'</div><div class="ae-note">肉毒占非手術 42.3%，玻尿酸占 27.4%，兩項就占近七成；手術第一名眼瞼只占手術 13.7%，手術品項分散得多。</div>'
+      view.innerHTML='<div class="ae-sec">2025 各品項數字（萬人次，ISAPS）</div>'
+      +aeNums(surg.map(function(x){return ["手術・"+x[0],x[1].toFixed(1)+"萬・占手術 "+(x[1]/sTot*100).toFixed(1)+"%"]}).concat(non.map(function(x){return ["非手術・"+x[0],x[1].toFixed(1)+"萬・占非手術 "+(x[1]/nTot*100).toFixed(1)+"%"]})))
+      +'<div class="ae-note">肉毒占非手術 42.3%，玻尿酸占 27.4%，兩項就占近七成；手術第一名眼瞼只占手術 13.7%，手術品項分散得多。</div>'
       +'<div class="ae-sec">手術品項趨勢圖 2019–2025（萬人次，ISAPS 歷年）</div>'
       +aeLine([2019,2020,2021,2022,2023,2024,2025],[
         {name:"眼瞼",color:"#ad1457",data:[126.0,122.6,144.7,140.9,174.7,211.5,245.8]},
@@ -7466,10 +7465,9 @@ var homeReplay=null;
       +'<div class="ae-note">肉毒 2022 年高點 922.1 萬後連三年回落；玻尿酸 2025 年大減 25.2%；緊膚是唯一逆勢成長。緊膚 2021 年起才單獨分類，之前留空。</div>'
       +'<div class="ae-note">統計提醒：各年用當年報告公布值；2024 年回覆醫師與列報市場大增，跨年有統計斷點，不要只看單年漲跌。來源：ISAPS 2019–2025 歷年官方報告。</div>';},
     age:function(){var cols=["#94a3b8","#0f766e","#d97706","#7c3aed","#475569"],bands=["<18歲","18–34歲","35–50歲","51–64歲","65歲以上"];
-      view.innerHTML='<div class="ae-sec">2025 年齡層甜甜圈（全球，依品項，%）</div><div class="ae-dwrap">'
-      +ages.map(function(a){
-        return aeDonut(a[0]+"年齡占比",a[1].map(function(v,i){return [bands[i],v,cols[i]]}),a[0],"%");
-      }).join("")+'</div>'
+      view.innerHTML='<div class="ae-sec">2025 年齡層數字（全球，依品項，%）</div>'
+      +aeNums(ages.map(function(a){return [a[0],a[1].map(function(v,i){return bands[i]+" "+v+"%"}).join("・")]}))
+      +''
       +'<div class="ae-sec">年齡占比趨勢圖（歷年 %，過去數據支撐）</div>'
       +aeLine([2020,2021,2022,2023,2024,2025],[
         {name:"隆鼻 18–34歲",color:"#0f766e",data:[67.9,63.7,null,65.8,60.1,57.0]},
@@ -7481,10 +7479,9 @@ var homeReplay=null;
       +'<div class="ae-note">年齡是全球依品項分，不是依國家分；ISAPS 只公布這幾個品項的年齡統計，其他品項不假造。</div>';},
     country:function(){var per=[["南韓",38.1],["台灣",23.2],["日本",16.6],["美國",16.0],["巴西",15.1],["中國",2.0]];
       var rest=+(3520.4-countries.reduce(function(a,c){return a+c[1]},0)).toFixed(1);
-      view.innerHTML='<div class="ae-sec">2025 國家甜甜圈（萬人次，占全球）</div><div class="ae-dwrap">'
-      +aeDonut("各國療程占比",countries.map(function(c){return [c[0],c[1]]}).concat([["其他市場",rest,"#e5e7eb"]]),"3,520萬","萬")
-      +aeDonut("台灣手術 vs 非手術",[["非手術",33.0,"#d97706"],["手術",20.6,"#0f766e"]],"53.6萬","萬")
-      +'</div><div class="ae-sec">各國數字（萬人次，右欄=手術占比）</div>'
+      view.innerHTML='<div class="ae-sec">2025 國家數字（萬人次，占全球）</div>'
+      +aeNums(countries.map(function(c){return [c[0],c[1].toFixed(1)+"萬・占全球 "+(c[1]/3520.4*100).toFixed(1)+"%"]}).concat([["其他市場",rest.toFixed(1)+"萬"],["台灣結構","非手術 33.0萬（61.5%）・手術 20.6萬（38.5%）"]]))
+      +'<div class="ae-sec">各國數字（萬人次，右欄=手術占比）</div>'
       +aeNums(countries.map(function(c){return [c[0],c[1].toFixed(1)+"萬・手術 "+(c[2]/c[1]*100).toFixed(1)+"%"]}))
       +'<div class="ae-sec">每千人療程數（2025，幼幼班計算）</div>'
       +aeNums(per.map(function(c){return [c[0],c[1].toFixed(1)+" 次／千人"]}))
@@ -7500,10 +7497,9 @@ var homeReplay=null;
       +'<div class="ae-note">日本 2019–2022 年數據來自獨立調查、樣本超出整形外科醫師，與後年可比性受影響，ISAPS 報告有自註。來源：ISAPS 2019–2025 歷年官方報告。</div>';},
     gender:function(){var yrs=[2018,2019,2020,2021,2022,2023,2024,2025];
       var f=[2033,2171,2108,2634,2899,2992,3189,3000], m=[294,327,345,410,485,507,606,521];
-      view.innerHTML='<div class="ae-sec">2025 男女甜甜圈（萬人次）</div><div class="ae-dwrap">'
-      +aeDonut("女性 vs 男性",[["女性",3000,"#b45309"],["男性",521,"#0f766e"]],"3,521萬","萬")
-      +aeDonut("男性手術第一名",[["男性眼瞼手術",54.8,"#ad1457"],["男性其他手術",202.4,"#e5e7eb"]],"54.8萬","萬")
-      +'</div><div class="ae-sec">男女趨勢圖（萬人次，ISAPS 2018–2025）</div>'
+      view.innerHTML='<div class="ae-sec">2025 男女數字（萬人次）</div>'
+      +aeNums([["女性","3,000萬・85.2%"],["男性","521萬・14.8%"],["男性手術第一名","眼瞼 54.8萬"]])
+      +'<div class="ae-sec">男女趨勢圖（萬人次，ISAPS 2018–2025）</div>'
       +aeLine(yrs,[{name:"女性",color:"#b45309",data:f},{name:"男性",color:"#0f766e",data:m}],"萬")
       +'<div class="ae-sec">歷年數字</div>'+aeNums(yrs.map(function(y,i){return [y+" 年","女性 "+f[i].toLocaleString()+"萬・男性 "+m[i].toLocaleString()+"萬・男性占比 "+(m[i]/(f[i]+m[i])*100).toFixed(1)+"%"]}))
       +'<div class="ae-note">七年女性 +47.6%（2,033→3,000 萬）、男性 +77.2%（294→521 萬），男性占比 12.6%→14.8%。眼瞼手術 2025 年首度同時是男女第一名手術（男性 548,407 次）。2025 年降低：調查市場由 32 擴大到 51 個、非手術回落（玻尿酸年減 25.2%）。</div>';},
@@ -7514,9 +7510,7 @@ var homeReplay=null;
         {name:"臉部脂肪移植",color:"#b45309",data:rows[1][1]},
         {name:"減重後三項拉提",color:"#111111",data:rows[2][1]}
       ],"萬")
-      +'<div class="ae-sec">2025 三大趨勢品項甜甜圈（萬人次）</div><div class="ae-dwrap">'
-      +aeDonut("三大趨勢品項占比",rows.map(function(r){return [r[0],r[1][4]]}),"299.9萬","萬")
-      +'</div><div class="ae-sec">歷年數字</div>'
+      +'<div class="ae-sec">歷年數字</div>'
       +aeNums(rows.map(function(r){return [r[0]+"（"+r[2]+"）",r[1].map(function(v){return v.toFixed(1)}).join(" → ")+"萬"]}))
       +'<div class="ae-note">整體方向：自然修復、微創、低恢復期。減重後拉提＝手臂＋大腿＋下半身拉提合計（GLP-1 減重需求帶動）。</div>';},
     tech:function(){var yrs=[2019,2020,2021,2022,2023,2024,2025];
@@ -7530,9 +7524,7 @@ var homeReplay=null;
           {name:"除毛",color:"#6b7280",data:dev[2][1]},
           {name:"全層汽化換膚",color:"#111111",data:dev[3][1]}
         ],"萬")
-        +'<div class="ae-sec">2025 光電設備甜甜圈（萬人次）</div><div class="ae-dwrap">'
-        +aeDonut("光電設備占比",dev.map(function(r){return [r[0],r[1][6]]}),"368.6萬","萬")
-        +'</div><div class="ae-sec">歷年數字（2019 → 2025）</div>'+nums(dev)
+        +'<div class="ae-sec">歷年數字（2019 → 2025）</div>'+nums(dev)
         +'<div class="ae-note">皮膚緊緻 2021→2025 +52.3%、2025 年逆勢 +23.3%；減脂儀器 2022 年高點後 2025 年 −42.2%；除毛 2025 年較 2020 年高點 −37.4%。緊緻 2021 年起才單獨統計。</div>'
         +'<div class="ae-sec">再生醫美趨勢圖 2019–2025（萬人次，ISAPS）</div>'
         +aeLine(yrs,[
@@ -7541,22 +7533,17 @@ var homeReplay=null;
           {name:"臉部脂肪移植",color:"#111111",data:reg[3][1]}
         ],"萬")
         +'<div class="ae-note">玻尿酸量級大很多（405–634 萬），放同一張圖會壓扁其他三條，數字看下方。</div>'
-        +'<div class="ae-sec">2025 再生 vs 傳統填充甜甜圈（萬人次）</div><div class="ae-dwrap">'
-        +aeDonut("再生與填充占比",reg.map(function(r){return [r[0],r[1][6]]}),"641.9萬","萬")
-        +'</div><div class="ae-sec">歷年數字（2019 → 2025）</div>'+nums(reg)
+        +'<div class="ae-sec">歷年數字（2019 → 2025）</div>'+nums(reg)
         +'<div class="ae-note">2024 年 CaHA 為 2019 年 1.97 倍、PLLA 達 7.12 倍；2025 年同步回落：CaHA −25.7%、PLLA −33.7%、玻尿酸 −25.2%，臉部脂肪移植幾乎持平。PLLA 2021–2023 未公布，留空不補。</div>';},
     research:function(){var asps=[["18–25歲",-9],["26–35歲",-5],["46–55歲",8],["56–65歲",15],["66歲以上",24]];
       var ind=[["行銷公關",29],["科技",28],["金融",21]];
       view.innerHTML='<div class="ae-sec">美國各年齡層美容手術年增率（ASPS 2025，美國統計）</div>'
       +aeNums(asps.map(function(a){return [a[0],(a[1]>0?"+":"")+a[1]+"%"]}))+'<div class="ae-note">美國 36–55 歲佔美容手術量約 49%，是消費中堅；熟齡與男性同步成長。這是美國 ASPS 統計，不是全球 ISAPS 統計。</div>'
       +'<div class="ae-sec">瘦瘦針（GLP-1）帶動修復諮詢（ASPS 2025）</div><div class="ae-k" style="grid-template-columns:repeat(2,1fr);margin:6px 0"><div><b>82%</b><span>美國整形醫師收到 GLP-1 減重後皮膚鬆弛修復諮詢</span></div><div><b>88%</b><span>其中諮詢腹部拉皮的醫師比例（手臂拉提 84%、大腿拉提 80%）</span></div></div><div class="ae-note">快速減重後皮膚鬆弛，推升拉提手術與臉部脂肪移植（美國臉部脂肪移植年增 39%）。來源：<a href="https://www.plasticsurgery.org/news/articles/the-glp-1-effect-from-body-to-face-and-what-happens-next" target="_blank" rel="noopener">ASPS 官方</a></div>'
-      +'<div class="ae-sec">行業「職場年輕外貌壓力」甜甜圈（RealSelf × YouGov，美國 n=2,002）</div><div class="ae-dwrap">'
-      +aeDonut("行業外貌壓力",ind.concat([["整體平均",16,"#94a3b8"]]),"29%","%")
-      +'</div>'+aeNums(ind.map(function(a){return [a[0],a[1]+"%"]}))+'<div class="ae-note">整體職場平均 16%；年薪 15 萬美元以上族群 23%；千禧世代與 Z 世代各 27%，X 世代 14%。RealSelf 2023 Culture Report（YouGov 抽樣），美國職場調查，不可推論全球。來源：<a href="https://www.realself.com/news/culture-report" target="_blank" rel="noopener">RealSelf 官方</a></div>'
+      +'<div class="ae-sec">行業「職場年輕外貌壓力」（RealSelf × YouGov，美國 n=2,002）</div>'+aeNums(ind.map(function(a){return [a[0],a[1]+"%"]}))+'<div class="ae-note">整體職場平均 16%；年薪 15 萬美元以上族群 23%；千禧世代與 Z 世代各 27%，X 世代 14%。RealSelf 2023 Culture Report（YouGov 抽樣），美國職場調查，不可推論全球。來源：<a href="https://www.realself.com/news/culture-report" target="_blank" rel="noopener">RealSelf 官方</a></div>'
       +'<div class="ae-sec">高外貌敏感職業（美國勞工統計局 BLS）</div><div class="ae-k" style="grid-template-columns:repeat(2,1fr);margin:6px 0"><div><b>約 4,200</b><span>2025 年全美模特兒職位數</span></div><div><b>約 700</b><span>未來十年平均每年職缺數，競爭極激烈</span></div></div><div class="ae-note">來源：<a href="https://www.bls.gov/ooh/Sales/Models.htm" target="_blank" rel="noopener">BLS Occupational Outlook Handbook</a></div>'
-      +'<div class="ae-sec">外貌與薪資（學術研究）</div><div class="ae-k" style="grid-template-columns:repeat(2,1fr);margin:6px 0"><div><b>5%–10%</b><span>Hamermesh &amp; Biddle (AER 1994) 外貌低於平均的薪資懲罰</span></div><div><b>約 20%</b><span>Wong &amp; Penner (RSSM 2016) 整體顏值薪資溢價</span></div><div><b>約 100%</b><span>女性顏值溢價由後天儀容打理（grooming）解釋</span></div><div><b>約 50%</b><span>男性顏值溢價由後天儀容打理解釋</span></div></div><div class="ae-sec">顏值溢價三大傳導機制（Mobius &amp; Rosenblat, AER 2006）</div><div class="ae-dwrap">'
-      +aeDonut("溢價傳導路徑",[["口語溝通表現",40,"#0f766e"],["雇主視覺預期",40,"#d97706"],["自信心提升",17.5,"#ad1457"]],"80%","%")
-      +'</div><div class="ae-note">控制真實工作能力後拆解：自信 15–20%、口語溝通 40%、雇主預期 40%。自信＋第一印象合計約八成。</div>'
+      +'<div class="ae-sec">外貌與薪資（學術研究）</div><div class="ae-k" style="grid-template-columns:repeat(2,1fr);margin:6px 0"><div><b>5%–10%</b><span>Hamermesh &amp; Biddle (AER 1994) 外貌低於平均的薪資懲罰</span></div><div><b>約 20%</b><span>Wong &amp; Penner (RSSM 2016) 整體顏值薪資溢價</span></div><div><b>約 100%</b><span>女性顏值溢價由後天儀容打理（grooming）解釋</span></div><div><b>約 50%</b><span>男性顏值溢價由後天儀容打理解釋</span></div></div><div class="ae-sec">顏值溢價三大傳導機制（Mobius &amp; Rosenblat, AER 2006）</div>'
+      +aeNums([["口語溝通表現","40%"],["雇主視覺預期","40%"],["自信心提升","15–20%"]])+'<div class="ae-note">控制真實工作能力後拆解：自信 15–20%、口語溝通 40%、雇主預期 40%。自信＋第一印象合計約八成。</div>'
       +'<div class="ae-sec">療程成本基準（ASPS 2025 平均醫師費，美國）</div>'
       +aeNums([["肉毒桿菌素（維持 3–4 個月）","USD $435・約台幣 1.4 萬"],["玻尿酸填充（維持 6–12 個月）","USD $715・約台幣 2.3 萬"],["上眼瞼手術（一次性）","USD $3,359・約台幣 10.7 萬"]])
       +'<div class="ae-note">風險提醒：漂亮懲罰（Heilman 1979；Johnson et al. 2010）——外貌亮麗女性應徵男性化高階管理職可能被扣分；醫療沉沒成本與邊際報酬遞減，過度施作反損信任。維護費是經常性支出，不是買斷。</div>'
@@ -7582,15 +7569,11 @@ var homeReplay=null;
       view.innerHTML='<div class="ae-sec">新設備與新技術卡（產品與法規資訊，非 ISAPS 統計）</div>'+cards.map(function(c){
         return '<div style="border:1px solid #e5e7eb;padding:10px 12px;margin:8px 0;background:#fff"><b>'+c[0]+'</b><div class="ae-note" style="margin-top:4px">'+c[1]+'</div></div>';
       }).join("")+'<div class="ae-note">判定：設備卡是產品資訊，療程次數看「新技術」分頁的 ISAPS 統計；外泌體未獲准，不要當成已核准療程。</div>';},
-    tourism:function(){view.innerHTML='<div class="ae-sec">醫療觀光：跨境就醫甜甜圈（ISAPS 2025 海外客佔比）</div><div class="ae-dwrap">'
-      +aeDonut("海外客佔比",[["墨西哥 33.3%",33.3,"#0f766e"],["土耳其 32.4%",32.4,"#d97706"],["全球平均 15.3%",15.3,"#7c3aed"],["台灣 5.8%",5.8,"#ad1457"]],"33.3%","%")
-      +'</div>'+aeNums([["墨西哥","海外客佔比 33.3%，全球第 1，北美跨境重鎮"],["土耳其","海外客佔比 32.4%；2025 年 139.9 萬醫療觀光客、產值 30.2 億美元、人均 $2,161"],["南韓","外籍病患破 201 萬；台灣客佔 9.2% 居第 3；皮膚＋整形佔 74%"],["台灣","跨境就醫佔 5.8%，低於全球平均 15.3%，觀光外匯空間大"],["全球醫療觀光市場","2033 年看 1,262 億美元，年複合成長率 14.1%（Grand View）"]])
-      +'<div class="ae-note">來源：ISAPS Global Survey 2025、Grand View Research、韓國保健福祉部／KHIDI、土耳其 USHAŞ／TurkStat。海外客佔比是各國統計，不是同一市場的份額，甜甜圈只比高低。</div>';},
+    tourism:function(){view.innerHTML='<div class="ae-sec">醫療觀光：跨境就醫（ISAPS 2025 海外客佔比）</div>'+aeNums([["墨西哥","海外客佔比 33.3%，全球第 1，北美跨境重鎮"],["土耳其","海外客佔比 32.4%；2025 年 139.9 萬醫療觀光客、產值 30.2 億美元、人均 $2,161"],["南韓","外籍病患破 201 萬；台灣客佔 9.2% 居第 3；皮膚＋整形佔 74%"],["台灣","跨境就醫佔 5.8%，低於全球平均 15.3%，觀光外匯空間大"],["全球醫療觀光市場","2033 年看 1,262 億美元，年複合成長率 14.1%（Grand View）"]])
+      +'<div class="ae-note">來源：ISAPS Global Survey 2025、Grand View Research、韓國保健福祉部／KHIDI、土耳其 USHAŞ／TurkStat。海外客佔比是各國統計，不是同一市場的份額，只能比高低；目前只有 2025 年單年統計，沒有歷年趨勢可畫。</div>';},
     clinic:function(){view.innerHTML='<div class="ae-sec">診所供給：不假造全球診所家數</div><div class="ae-k" style="grid-template-columns:repeat(2,1fr);margin:6px 0"><div><b>60,400</b><span>全球整形外科醫師估計（2025）</span></div><div><b>833</b><span>台灣整形外科醫師估計（全球第 16）</span></div></div>'
-      +'<div class="ae-sec">療程場所甜甜圈（2025，%）</div><div class="ae-dwrap">'
-      +aeDonut("台灣療程場所",[["診所／辦公室",72.3,"#ad1457"],["醫院",27.5,"#0f766e"],["獨立手術中心",0.1,"#94a3b8"]],"台灣","%")
-      +aeDonut("全球療程場所",[["醫院",48.7,"#0f766e"],["診所／辦公室",29.8,"#ad1457"],["獨立手術中心",20.2,"#94a3b8"]],"全球","%")
-      +'</div>'
+      +'<div class="ae-sec">療程場所（2025，%）</div>'
+      +aeNums([["台灣","診所／辦公室 72.3%・醫院 27.5%・獨立手術中心 0.1%"],["全球","醫院 48.7%・診所／辦公室 29.8%・獨立手術中心 20.2%"]])
       +'<div class="ae-sec">台灣登記診所趨勢（衛福部診所科別統計，家）</div>'
       +aeLine([2012,2025],[
         {name:"皮膚科診所",color:"#0f766e",data:[463,551]},
@@ -7605,9 +7588,23 @@ var homeReplay=null;
     renders[b.getAttribute("data-ae")]();
   });
   document.getElementById("aeDonuts").innerHTML=
-    aeDonut("手術 vs 非手術",[["手術",1788.4,"#0f766e"],["非手術",1732.0,"#d97706"]],"3,520萬","萬")
-    +aeDonut("女性 vs 男性",[["女性",3000,"#b45309"],["男性",521,"#0f766e"]],"85.2%","萬")
-    +aeDonut("非手術品項",non.concat([["其他",+(1732.0-non.reduce(function(a,x){return a+x[1]},0)).toFixed(1),"#e5e7eb"]]),"肉毒42%","萬");
+    '<div class="ae-sec">手術 vs 非手術趨勢圖 2010–2025（百萬人次，ISAPS）</div>'
+    +aeLine([2010,2011,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025],[
+      {name:"手術",color:"#0f766e",data:[6.74,6.37,11.60,9.65,9.64,10.42,10.77,10.61,11.36,10.13,12.84,14.99,15.81,17.42,17.88]},
+      {name:"非手術",color:"#d97706",data:[7.37,8.34,11.87,10.59,12.06,13.21,12.62,12.66,13.62,14.40,17.60,18.86,19.18,20.54,17.32]}
+    ],"M")
+    +'<div class="ae-sec">女性 vs 男性趨勢圖 2018–2025（萬人次，ISAPS）</div>'
+    +aeLine([2018,2019,2020,2021,2022,2023,2024,2025],[
+      {name:"女性",color:"#b45309",data:[2033,2171,2108,2634,2899,2992,3189,3000]},
+      {name:"男性",color:"#0f766e",data:[294,327,345,410,485,507,606,521]}
+    ],"萬")
+    +'<div class="ae-sec">非手術品項趨勢圖 2019–2025（萬人次，ISAPS）</div>'
+    +aeLine([2019,2020,2021,2022,2023,2024,2025],[
+      {name:"肉毒",color:"#ad1457",data:[627.1,621.4,731.3,922.1,887.8,788.8,733.4]},
+      {name:"玻尿酸",color:"#7c3aed",data:[431.6,405.3,527.9,431.2,556.5,633.8,473.8]},
+      {name:"緊膚",color:"#0f766e",data:[null,null,100.4,73.4,83.2,123.9,152.9]},
+      {name:"除毛",color:"#0891b2",data:[104.3,183.7,183.6,179.8,160.8,148.7,115.0]}
+    ],"萬");
   renders.years();
 })();
 </script>
