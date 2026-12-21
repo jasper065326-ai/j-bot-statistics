@@ -1012,6 +1012,7 @@ body.v2{
 .v2 .v2-group .v2-tile{box-shadow:none;background:var(--surface2);min-height:88px;padding:13px 12px 12px}
 @media(max-width:480px){.v2 .v2-group .v2-tiles{grid-template-columns:1fr}.v2 .v2-group .v2-tile{min-height:0;flex-direction:row;align-items:baseline;gap:10px;padding:12px 34px 12px 12px}.v2 .v2-group .v2-tile:after{top:12px}}
 .v2 .v2-tile span em{font-style:normal;white-space:nowrap}
+.v2 .v2-ghead em.v2-gcount{font:700 .72rem "IBM Plex Mono",monospace;font-style:normal;color:var(--muted);background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:1px 8px}
 /* panel mode: hide homepage blocks */
 .v2.in-panel .hero>*:not(.searchbox):not(#jbStage){display:none!important}
 .v2.in-panel .hero{padding-top:20px}
@@ -1105,28 +1106,28 @@ body.v2{
 
     <div class="v2-sec"><h2>統計分類</h2><span>依主題分 4 組・點選直達圖表分析</span></div>
     <div class="v2-groups" id="homeTiles">
-      <div class="v2-group"><div class="v2-ghead"><i>01</i><b>民生消費</b><span>每天花的錢</span></div>
+      <div class="v2-group"><div class="v2-ghead"><i>01</i><b>民生消費</b><em class="v2-gcount"></em><span>每天花的錢</span></div>
         <div class="v2-tiles">
           <button type="button" class="v2-tile" data-panel="cat-food"><b>物價</b><span><em>食品物價</em>・<em>主計總處</em></span></button>
           <button type="button" class="v2-tile" data-panel="cat-home"><b>房價</b><span><em>住宅價格指數</em>・<em>內政部</em></span></button>
           <button type="button" class="v2-tile" data-panel="cat-cloth"><b>零售</b><span><em>服飾零售</em>・<em>經濟部</em></span></button>
         </div>
       </div>
-      <div class="v2-group"><div class="v2-ghead"><i>02</i><b>人口與工作</b><span>人、學校與薪資</span></div>
+      <div class="v2-group"><div class="v2-ghead"><i>02</i><b>人口與工作</b><em class="v2-gcount"></em><span>人、學校與薪資</span></div>
         <div class="v2-tiles">
           <button type="button" class="v2-tile" data-panel="population"><b>人口</b><span>人口結構與變化</span></button>
           <button type="button" class="v2-tile" data-panel="cat-edu"><b>教育</b><span><em>學校與學生數</em>・<em>教育部</em></span></button>
           <button type="button" class="v2-tile" data-panel="work"><b>工作・薪資</b><span>就業與薪資</span></button>
         </div>
       </div>
-      <div class="v2-group"><div class="v2-ghead"><i>03</i><b>經濟與移動</b><span>產業、交通與旅遊</span></div>
+      <div class="v2-group"><div class="v2-ghead"><i>03</i><b>經濟與移動</b><em class="v2-gcount"></em><span>產業、交通與旅遊</span></div>
         <div class="v2-tiles">
           <button type="button" class="v2-tile" data-panel="industry"><b>產業・經濟</b><span>產業與總體經濟</span></button>
           <button type="button" class="v2-tile" data-panel="cat-move"><b>交通</b><span><em>臺鐵客運量</em>・<em>機車汽車</em></span></button>
           <button type="button" class="v2-tile" data-panel="cat-fun"><b>觀光</b><span><em>來臺旅客</em>・<em>觀光署</em></span></button>
         </div>
       </div>
-      <div class="v2-group"><div class="v2-ghead"><i>04</i><b>健康、環境與社會</b><span>身體、天氣與選舉</span></div>
+      <div class="v2-group"><div class="v2-ghead"><i>04</i><b>健康、環境與社會</b><em class="v2-gcount"></em><span>身體、天氣與選舉</span></div>
         <div class="v2-tiles">
           <button type="button" class="v2-tile" data-panel="aesthetic"><b>健康・醫美</b><span><em>全球療程</em>・<em>ISAPS</em></span></button>
           <button type="button" class="v2-tile" data-panel="weather"><b>環境・天氣</b><span><em>溫度降雨</em>・<em>空氣品質</em></span></button>
@@ -7880,6 +7881,19 @@ document.getElementById("catSelect").addEventListener("change",function(){
   if(scrim) scrim.addEventListener("click",function(){ var m=document.getElementById("allMenu"); if(m) m.hidden=true;
     var b=document.getElementById("jbMenuBtn"); if(b){b.setAttribute("aria-expanded","false");b.textContent="▾";} });
   sync();
+})();
+</script>
+<script>
+/* 首頁分組：自動計算每組分類數與總數 */
+(function(){
+  var total=0;
+  document.querySelectorAll("#homeTiles .v2-group").forEach(function(g){
+    var n=g.querySelectorAll(".v2-tile").length; total+=n;
+    var c=g.querySelector(".v2-gcount"); if(c) c.textContent=n+" 類";
+  });
+  var groups=document.querySelectorAll("#homeTiles .v2-group").length;
+  var h=document.querySelector(".v2-sec span");
+  if(h) h.textContent="依主題分 "+groups+" 組・共 "+total+" 類・點選直達圖表分析";
 })();
 </script>
 </body>
