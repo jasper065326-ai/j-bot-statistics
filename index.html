@@ -7560,6 +7560,9 @@ var homeReplay=null;
       +'<div class="ae-sec">療程成本基準（ASPS 2025 平均醫師費，美國）</div>'
       +aeNums([["肉毒桿菌素（維持 3–4 個月）","USD $435・約台幣 1.4 萬"],["玻尿酸填充（維持 6–12 個月）","USD $715・約台幣 2.3 萬"],["上眼瞼手術（一次性）","USD $3,359・約台幣 10.7 萬"]])
       +'<div class="ae-note">風險提醒：漂亮懲罰（Heilman 1979；Johnson et al. 2010）——外貌亮麗女性應徵男性化高階管理職可能被扣分；醫療沉沒成本與邊際報酬遞減，過度施作反損信任。維護費是經常性支出，不是買斷。</div>'
+      +'<div class="ae-sec">安全統計（學術研究，非 ISAPS）</div>'
+      +aeNums([["玻尿酸血管栓塞（針頭注射）","約 1/6,410 支（Alam et al., JAMA Dermatology 2021，約 170 萬支問卷）"],["玻尿酸血管栓塞（鈍針）","約 1/40,882 支（同上）"],["美容手術重大併發症","約 1.9%（CosmetAssure 129,007 人，30 天內急診／住院／再手術）"],["腹部整形重大併發症","約 4.0%；隆鼻約 0.7%（同上）"]])
+      +'<div class="ae-note">沒有全球統一併發症率，ISAPS 不公布併發症統計；以上是單一研究、單一樣本的數字，不能寫成全球發生率。</div>'
       +'<div class="ae-note">判定：影響薪資的是後天儀容打理，不是天生顏值；研究結果不是醫美療程的報酬保證。</div>';},
     market:function(){
       view.innerHTML='<div class="ae-sec">市場規模金額趨勢圖（十億美元，商業機構預測）</div>'
@@ -7571,7 +7574,10 @@ var homeReplay=null;
       ],"B")
       +'<div class="ae-sec">數字（十億美元）</div>'
       +aeNums([["Grand View：醫美醫療全市場","2025 年 98.8 → 2033 年 240.0・年複合成長率 11.9%"],["Fortune：醫美醫療全市場","2025 年 101.76 → 2034 年 280.08・年複合成長率 11.91%"],["Fortune：醫療美容設備產品","2025 年 28.49 → 2034 年 89.59・年複合成長率 13.75%"],["Precedence：上游儀器醫材","2025 年 29.24 → 2035 年 97.17・年複合成長率 12.76%"]])
-      +'<div class="ae-note">判定：三家數字差很多，是因為統計範圍不同（全市場含療程收入 vs 只算設備產品），不是誰算錯。金額預測跟 ISAPS 療程人次是兩種統計，不能相加或直接換算。趨勢線只連 2025 與預測終點，中間年份是預測路徑不是實績。來源：<a href="https://www.giiresearch.com/report/grvi2040484-aesthetic-medicine-market-size-share-trends.html" target="_blank" rel="noopener">Grand View Research</a> · <a href="https://www.fortunebusinessinsights.com/aesthetic-medicine-market-116387" target="_blank" rel="noopener">Fortune Business Insights（全市場）</a> · <a href="https://www.fortunebusinessinsights.com/industry-reports/medical-aesthetics-market-100631" target="_blank" rel="noopener">Fortune Business Insights（設備產品）</a></div>';},
+      +'<div class="ae-note">判定：三家數字差很多，是因為統計範圍不同（全市場含療程收入 vs 只算設備產品），不是誰算錯。金額預測跟 ISAPS 療程人次是兩種統計，不能相加或直接換算。趨勢線只連 2025 與預測終點，中間年份是預測路徑不是實績。來源：<a href="https://www.giiresearch.com/report/grvi2040484-aesthetic-medicine-market-size-share-trends.html" target="_blank" rel="noopener">Grand View Research</a> · <a href="https://www.fortunebusinessinsights.com/aesthetic-medicine-market-116387" target="_blank" rel="noopener">Fortune Business Insights（全市場）</a> · <a href="https://www.fortunebusinessinsights.com/industry-reports/medical-aesthetics-market-100631" target="_blank" rel="noopener">Fortune Business Insights（設備產品）</a></div>'
+      +'<div class="ae-sec">台灣醫美市場規模（商業預測，非官方統計）</div>'
+      +aeNums([["Mobility Foresights","2026 年 16 億美元 → 2032 年 32 億美元・年複合成長率 12.2%"],["歐洲商會雜誌引述估計","2024 年約 6.5 億美元 → 2033 年約 16 億美元"],["Allied Market Research（只含儀器）","2023 年 0.07 億美元 → 2035 年 0.26 億美元・年複合成長率 10.9%"]])
+      +'<div class="ae-note">衛福部／主計總處沒有公布台灣醫美市場規模官方金額；各商業機構統計範圍差異大，同年數字可差一倍以上，只能標機構名看趨勢，不能當事實金額。</div>';},
     device:function(){var cards=[["Ultherapy PRIME（即時影像音波）","透打看皮下分層，可精準選 1.5／3.0／4.5 mm 三個深度；2026/08 經美國 FDA 核准用於膝蓋鬆弛，是首台獲准此部位的能量儀器；適應部位由臉頸擴及腹部、手臂與膝蓋。"],["Ellacor（微孔取皮 Micro-Coring）","用極細中空針取出微小皮膚組織，靠肌膚自然收緊；訴求免開刀改善臉部中度皺紋與鬆弛；2025/10/30 取得新版 FDA 510(k) 許可（K252752）。"],["家用醫療級光電","FDA 已許可多款家用 LED 光療、雷射／LED 生髮帽等居家器材；走向「診所做主療程、在家用許可器材維持效果」，診所與居家兩端的設備需求同步擴大。"],["外泌體（Exosomes）尚未獲准","截至 2026 年，美國 FDA 尚未核准任何外泌體醫美產品（含注射型），已發出安全警示與警告信；目前多用於微針後外用，須留意合規風險。"],["AI 3D 膚質檢測","診所導入 AI 影像，量化下垂、斑點、皺紋等老化指標，再依結果搭配「光電＋再生注射」的個人化複合療程，取代過去單一項目的制式做法。"]];
       view.innerHTML='<div class="ae-sec">新設備與新技術卡（產品與法規資訊，非 ISAPS 統計）</div>'+cards.map(function(c){
         return '<div style="border:1px solid #e5e7eb;padding:10px 12px;margin:8px 0;background:#fff"><b>'+c[0]+'</b><div class="ae-note" style="margin-top:4px">'+c[1]+'</div></div>';
@@ -7584,7 +7590,14 @@ var homeReplay=null;
       +'<div class="ae-sec">療程場所甜甜圈（2025，%）</div><div class="ae-dwrap">'
       +aeDonut("台灣療程場所",[["診所／辦公室",72.3,"#ad1457"],["醫院",27.5,"#0f766e"],["獨立手術中心",0.1,"#94a3b8"]],"台灣","%")
       +aeDonut("全球療程場所",[["醫院",48.7,"#0f766e"],["診所／辦公室",29.8,"#ad1457"],["獨立手術中心",20.2,"#94a3b8"]],"全球","%")
-      +'</div><div class="ae-note">台灣診所家數之後接衛福部醫事機構開放資料，標「登記整形外科／皮膚科診所」統計，不等於全部醫美診所。</div>';}
+      +'</div>'
+      +'<div class="ae-sec">台灣登記診所趨勢（衛福部診所科別統計，家）</div>'
+      +aeLine([2012,2025],[
+        {name:"皮膚科診所",color:"#0f766e",data:[463,551]},
+        {name:"整形外科診所",color:"#ad1457",data:[213,293]}
+      ],"家")
+      +aeNums([["皮膚科診所","2012 年 463 家 → 2025 年 551 家（+19.0%）"],["整形外科診所","2012 年 213 家 → 2025 年 293 家（+37.6%）"],["台灣整形外科醫師（執業登記）","2010 年 345 人 → 2015 年 476 人 → 2024 年 639 人"],["台灣皮膚科醫師（執業登記）","2015 年 1,153 人 → 2024 年 1,476 人"],["全球整形外科醫師（ISAPS 估計）","2024 年約 58,500 人 → 2025 年約 60,400 人"]])
+      +'<div class="ae-note">幼幼班自己查的：這是向衛生局登記的診療科別，一家可登記多科、不能相加；只登記一般科也能做美容醫學但不計入。政府統計沒有「醫美診所」類別，全國醫美診所總家數官方查不到，不假造。ISAPS 台灣醫師 833 人是問卷推估、執業登記 639 人是另一套統計，不可混用。來源：衛福部統計處診所科別統計、醫師公會執業登記、ISAPS 2025。</div>';}
   };
   tabs.addEventListener("click",function(e){
     var b=e.target.closest("button"); if(!b) return;
