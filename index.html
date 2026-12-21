@@ -1598,7 +1598,7 @@ svg[data-hl="quant"] .sw-node[data-cat="quant"]{opacity:1}
     </div>
     <div class="ae-leg">手術<i style="background:#0f766e"></i>非手術<i style="background:#d97706"></i>單位：百萬人次</div>
     <div class="ae-tabs" id="aeTabs" role="tablist" aria-label="醫美統計子分頁">
-      <button class="on" data-ae="years">歷年</button><button data-ae="items">品項</button><button data-ae="age">年齡層</button><button data-ae="country">國家／台灣</button><button data-ae="clinic">診所供給</button>
+      <button class="on" data-ae="years">歷年</button><button data-ae="items">品項</button><button data-ae="age">年齡層</button><button data-ae="country">國家／台灣</button><button data-ae="clinic">診所供給</button><button data-ae="gender">男女歷年</button><button data-ae="trend">趨勢品項</button><button data-ae="tech">新技術</button>
     </div>
     <div class="ae-body" id="aeView"></div>
     <p class="ae-note" style="margin:0 18px 10px"><b>判定：</b>這是抽樣推估統計，不是普查；只算整形外科醫師，不含皮膚科、護理師與醫美 SPA，非手術會低估。2012 年 ISAPS 無報告，留空不補數；2013 年方法調整、2025 年市場由 32 擴大到 51 個，跨年比較要看斷點，不能只看總量漲跌。</p>
@@ -7289,7 +7289,32 @@ var homeReplay=null;
         return '<div class="ae-row" style="grid-template-columns:46px 1fr 92px"><span>'+c[0]+'</span><div class="ae-bar"><div class="ae-surg" style="width:'+(c[2]/546.1*100)+'%"></div><div class="ae-non" style="width:'+(c[3]/546.1*100)+'%"></div></div><b style="text-align:right">'+c[1].toFixed(1)+'萬 · '+(c[2]/c[1]*100).toFixed(1)+'%</b></div>';
       }).join("")+'<div class="ae-sec">每千人療程數（2025）</div>'+per.map(function(c){
         return '<div class="ae-item"><span>'+c[0]+'</span><div class="ae-track"><div class="ae-fill" style="width:'+(c[1]/38.1*100)+'%;background:#0f766e"></div></div><b style="text-align:right">'+c[1].toFixed(1)+'</b></div>';
-      }).join("")+'<div class="ae-note">每千人是幼幼班計算，不是 ISAPS 原始排名：ISAPS 2025 療程數 ÷ 人口（世界銀行 2025 年人口，台灣用內政部戶籍人口約 2,310 萬）。台灣 535,869 人次，手術 206,251（38.5%）、非手術 329,618（61.5%）；女性占全球 85.2%、男性 14.8%。</div>';},
+      }).join("")+'<div class="ae-note">每千人是幼幼班計算，不是 ISAPS 原始排名：ISAPS 2025 療程數 ÷ 人口（世界銀行 2025 年人口，台灣用內政部戶籍人口約 2,310 萬）。台灣 535,869 人次（全球第 13），手術 206,251（38.5%）、非手術 329,618（61.5%）；台灣非手術緊膚 48,397 次居全球第 6、眼瞼手術 69,556 次居全球第 10。女性占全球 85.2%、男性 14.8%。</div>';},
+    gender:function(){var yrs=[2018,2019,2020,2021,2022,2023,2024,2025];
+      var f=[2033,2171,2108,2634,2899,2992,3189,3000], m=[294,327,345,410,485,507,606,521];
+      view.innerHTML='<div class="ae-sec">男女歷年（萬人次，ISAPS 2018–2025）</div><div class="ae-leg" style="margin:0">女性<i style="background:#b45309"></i>男性<i style="background:#0f766e"></i>右欄=男性占比</div>'+yrs.map(function(y,i){
+        var t=f[i]+m[i];
+        return '<div class="ae-row" style="grid-template-columns:40px 1fr 92px"><span>'+y+'</span><div class="ae-bar"><div style="background:#b45309;width:'+(f[i]/3795*100)+'%"></div><div style="background:#0f766e;width:'+(m[i]/3795*100)+'%"></div></div><b style="text-align:right">'+t.toLocaleString()+'萬 · '+(m[i]/t*100).toFixed(1)+'%</b></div>';
+      }).join("")+'<div class="ae-note">七年女性 +47.6%（2,033→3,000 萬）、男性 +77.2%（294→521 萬），男性占比 12.6%→14.8%。2025 年降低：調查市場由 32 擴大到 51 個、非手術回落（玻尿酸年減 25.2%）。</div>';},
+    trend:function(){var rows=[["非手術緊膚",[100.4,73.4,83.2,123.9,152.9],"+52.3%"],["臉部脂肪移植",[58.9,64.9,74.1,94.7,94.4],"+60.2%"],["減重後三項拉提",[35.0,44.1,52.0,46.8,52.6],"+50.5%"]];
+      view.innerHTML='<div class="ae-sec">三大趨勢品項 2021–2025（萬人次，ISAPS）</div>'+rows.map(function(r){
+        return '<div class="ae-sec" style="margin-top:10px">'+r[0]+' <span style="color:#0f766e">'+r[2]+'</span></div>'+r[1].map(function(v,i){
+          return '<div class="ae-row"><span>'+(2021+i)+'</span><div class="ae-bar"><div class="ae-surg" style="width:'+(v/160*100)+'%"></div></div><b style="text-align:right">'+v.toFixed(1)+'萬</b></div>';
+        }).join("");
+      }).join("")+'<div class="ae-note">整體方向：自然修復、微創、低恢復期。減重後拉提＝手臂＋大腿＋下半身拉提合計（GLP-1 減重需求帶動）。</div>';},
+    tech:function(){var yrs=[2019,2020,2021,2022,2023,2024,2025];
+      var dev=[["非手術皮膚緊緻（音波/電波）",[null,null,100.4,73.4,83.2,123.9,152.9]],["非手術減脂儀器",[46.3,56.0,73.1,77.9,63.1,70.3,40.6]],["除毛（雷射/光）",[104.3,183.7,183.6,179.8,160.8,148.7,115.0]],["全層汽化換膚",[19.1,22.5,23.2,36.8,43.8,75.3,60.1]]];
+      var reg=[["CaHA 晶亮瓷（膠原增生）",[21.3,22.3,29.0,35.1,34.5,41.8,31.1]],["PLLA 聚左旋乳酸",[9.0,12.1,null,null,null,64.3,42.6]],["玻尿酸（傳統填充）",[431.6,405.3,527.9,431.2,556.5,633.8,473.8]],["臉部自體脂肪移植",[59.9,51.6,58.9,64.9,74.1,94.7,94.4]]];
+      function block(title,data,max){return '<div class="ae-sec">'+title+'</div>'+data.map(function(r){
+        return '<div class="ae-sec" style="margin-top:10px;font-size:12px">'+r[0]+'</div>'+r[1].map(function(v,i){
+          if(v==null) return '<div class="ae-row"><span>'+yrs[i]+'</span><div class="ae-bar"><div class="ae-gap"></div></div><span>未公布</span></div>';
+          return '<div class="ae-row"><span>'+yrs[i]+'</span><div class="ae-bar"><div class="ae-surg" style="width:'+(v/max*100)+'%"></div></div><b style="text-align:right">'+v.toFixed(1)+'萬</b></div>';
+        }).join("");
+      }).join("")}
+      view.innerHTML=block("光電與非手術設備 2019–2025（萬人次，ISAPS）",dev,190)
+        +'<div class="ae-note">皮膚緊緻 2021→2025 +52.3%、2025 年逆勢 +23.3%；減脂儀器 2022 年高點後 2025 年 −42.2%；除毛 2025 年較 2020 年高點 −37.4%。緊緻 2021 年起才單獨統計。</div>'
+        +block("再生醫美 vs 傳統填充 2019–2025（萬人次，ISAPS）",reg,640)
+        +'<div class="ae-note">2024 年 CaHA 為 2019 年 1.97 倍、PLLA 達 7.12 倍；2025 年同步回落：CaHA −25.7%、PLLA −33.7%、玻尿酸 −25.2%，臉部脂肪移植幾乎持平。PLLA 2021–2023 未公布，留空不補。</div>';},
     clinic:function(){view.innerHTML='<div class="ae-sec">診所供給：不假造全球診所家數</div><div class="ae-k" style="grid-template-columns:repeat(2,1fr);margin:6px 0"><div><b>60,400</b><span>全球整形外科醫師估計（2025）</span></div><div><b>833</b><span>台灣整形外科醫師估計（全球第 16）</span></div><div><b>72.3%</b><span>台灣療程在診所／辦公室型場所</span></div><div><b>29.8%</b><span>全球療程在診所／辦公室型場所</span></div></div><div class="ae-note">全球醫院 48.7%、獨立手術中心 20.2%；台灣醫院 27.5%、獨立手術中心 0.1%。台灣診所家數之後接衛福部醫事機構開放資料，標「登記整形外科／皮膚科診所」統計，不等於全部醫美診所。</div>';}
   };
   tabs.addEventListener("click",function(e){
