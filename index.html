@@ -7404,10 +7404,12 @@ var homeReplay=null;
       view.innerHTML='<div class="ae-sec">美國各年齡層美容手術年增率（ASPS 2025，美國統計）</div>'+asps.map(function(a){
         var w=Math.abs(a[1])/24*100;
         return '<div class="ae-item"><span>'+a[0]+'</span><div class="ae-track"><div class="ae-fill" style="width:'+w+'%;background:'+(a[1]<0?"#9ca3af":"#0f766e")+'"></div></div><b style="text-align:right">'+(a[1]>0?"+":"")+a[1]+'%</b></div>';
-      }).join("")+'<div class="ae-note">熟齡與男性同步成長；這是美國 ASPS 統計，不是全球 ISAPS 統計。</div>'
+      }).join("")+'<div class="ae-note">美國 36–55 歲佔美容手術量約 49%，是消費中堅；熟齡與男性同步成長。這是美國 ASPS 統計，不是全球 ISAPS 統計。</div>'
+      +'<div class="ae-sec">瘦瘦針（GLP-1）帶動修復諮詢（ASPS 2025）</div><div class="ae-k" style="grid-template-columns:repeat(2,1fr);margin:6px 0"><div><b>82%</b><span>美國整形醫師收到 GLP-1 減重後皮膚鬆弛修復諮詢</span></div><div><b>88%</b><span>其中諮詢腹部拉皮的醫師比例（手臂拉提 84%、大腿拉提 80%）</span></div></div><div class="ae-note">快速減重後皮膚鬆弛，推升拉提手術與臉部脂肪移植（美國臉部脂肪移植年增 39%）。來源：<a href="https://www.plasticsurgery.org/news/articles/the-glp-1-effect-from-body-to-face-and-what-happens-next" target="_blank" rel="noopener">ASPS 官方</a></div>'
       +'<div class="ae-sec">行業「職場年輕外貌壓力」（RealSelf × YouGov，美國 n=2,002）</div>'+ind.map(function(a){
         return '<div class="ae-item"><span>'+a[0]+'</span><div class="ae-track"><div class="ae-fill" style="width:'+(a[1]/29*100)+'%;background:#b45309"></div></div><b style="text-align:right">'+a[1]+'%</b></div>';
-      }).join("")+'<div class="ae-note">年薪 15 萬美元以上族群外貌壓力達 23%。美國職場調查，不可推論全球。</div>'
+      }).join("")+'<div class="ae-note">整體職場平均 16%；年薪 15 萬美元以上族群 23%；千禧世代與 Z 世代各 27%，X 世代 14%。RealSelf 2023 Culture Report（YouGov 抽樣），美國職場調查，不可推論全球。來源：<a href="https://www.realself.com/news/culture-report" target="_blank" rel="noopener">RealSelf 官方</a></div>'
+      +'<div class="ae-sec">高外貌敏感職業（美國勞工統計局 BLS）</div><div class="ae-k" style="grid-template-columns:repeat(2,1fr);margin:6px 0"><div><b>約 4,200</b><span>2025 年全美模特兒職位數</span></div><div><b>約 700</b><span>未來十年平均每年職缺數，競爭極激烈</span></div></div><div class="ae-note">來源：<a href="https://www.bls.gov/ooh/Sales/Models.htm" target="_blank" rel="noopener">BLS Occupational Outlook Handbook</a></div>'
       +'<div class="ae-sec">外貌與薪資（學術研究）</div><div class="ae-k" style="grid-template-columns:repeat(2,1fr);margin:6px 0"><div><b>5%–10%</b><span>Hamermesh &amp; Biddle (AER 1994) 外貌低於平均的薪資懲罰</span></div><div><b>約 20%</b><span>Wong &amp; Penner (RSSM 2016) 整體顏值薪資溢價</span></div><div><b>約 100%</b><span>女性顏值溢價由後天儀容打理（grooming）解釋</span></div><div><b>約 50%</b><span>男性顏值溢價由後天儀容打理解釋</span></div></div><div class="ae-note">判定：影響薪資的是後天儀容打理，不是天生顏值；研究結果不是醫美療程的報酬保證。</div>';},
     market:function(){var rows=[["Grand View：醫美醫療全市場",98.8,240.0,"2033","11.9%"],["Fortune：醫美醫療全市場",101.76,280.08,"2034","11.91%"],["Fortune：醫療美容設備產品",28.49,89.59,"2034","13.75%"]];
       view.innerHTML='<div class="ae-sec">市場規模金額預測（十億美元，商業機構統計）</div>'+rows.map(function(r){
