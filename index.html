@@ -980,6 +980,7 @@ svg[data-hl="quant"] .sw-node[data-cat="quant"]{opacity:1}
       <button data-panel="election">大選</button>
       <button data-panel="dice">骰子</button>
       <button data-panel="quant"><b>量化統計</b></button>
+      <button data-panel="aesthetic"><b>醫美統計</b></button>
       <button data-panel="aimodel">AI 解讀</button>
     </div>
     <nav id="allMenu" hidden aria-label="全部統計選單">
@@ -1007,6 +1008,10 @@ svg[data-hl="quant"] .sw-node[data-cat="quant"]{opacity:1}
       <div class="mgrid">
         <button data-panel="quant"><b>量化統計</b><span>波段回測・五條件・蒙地卡羅</span></button>
         <button data-panel="verifier"><b>策略查證器</b><span>真實數據查證</span></button>
+      </div>
+      <h3>醫美統計</h3>
+      <div class="mgrid">
+        <button data-panel="aesthetic"><b>醫美統計</b><span>全球 2010–2025・ISAPS</span></button>
       </div>
       <h3>圖表庫・節點工作流</h3>
       <div class="mgrid">
@@ -1555,6 +1560,50 @@ svg[data-hl="quant"] .sw-node[data-cat="quant"]{opacity:1}
   </section>
 
 
+
+
+  <!-- ============ 醫美統計 (ISAPS 2010-2025) ============ -->
+  <section class="card panel" id="aesthetic" hidden>
+    <style>
+    #aesthetic .ae-k{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 18px 4px}
+    #aesthetic .ae-k div{border:1px solid #e5e7eb;padding:8px 6px;background:#fff}
+    #aesthetic .ae-k b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+    #aesthetic .ae-k span{font-size:11px;color:#6b7280}
+    #aesthetic .ae-tabs{display:flex;gap:4px;flex-wrap:wrap;margin:10px 18px 4px}
+    #aesthetic .ae-tabs button{border:1px solid #d1d5db;background:#fff;color:#111;padding:7px 12px;font-size:13px;cursor:pointer;border-radius:999px}
+    #aesthetic .ae-tabs button.on{background:#111;color:#fff;border-color:#111;font-weight:700}
+    #aesthetic .ae-body{padding:4px 18px 14px}
+    #aesthetic .ae-sec{font-size:13px;font-weight:800;margin:12px 0 6px}
+    #aesthetic .ae-note{font-size:12px;color:#6b7280;line-height:1.6;margin-top:8px}
+    #aesthetic .ae-row{display:grid;grid-template-columns:40px 1fr 56px;gap:6px;align-items:center;font-size:12px;margin:3px 0;font-variant-numeric:tabular-nums}
+    #aesthetic .ae-bar{display:flex;height:14px;background:#f3f4f6;overflow:hidden}
+    #aesthetic .ae-surg{background:#0f766e}#aesthetic .ae-non{background:#d97706}
+    #aesthetic .ae-gap{background:repeating-linear-gradient(45deg,#f3f4f6,#f3f4f6 4px,#d1d5db 4px,#d1d5db 5px);width:100%}
+    #aesthetic .ae-leg{font-size:12px;color:#6b7280;margin:6px 18px 0}
+    #aesthetic .ae-leg i{display:inline-block;width:9px;height:9px;margin:0 3px 0 8px}
+    #aesthetic .ae-item{display:grid;grid-template-columns:92px 1fr 68px;gap:6px;align-items:center;font-size:13px;margin:4px 0;font-variant-numeric:tabular-nums}
+    #aesthetic .ae-track{height:13px;background:#f3f4f6}#aesthetic .ae-fill{height:100%}
+    #aesthetic .ae-age{display:grid;grid-template-columns:70px 1fr;gap:6px;align-items:center;font-size:12px;margin:5px 0}
+    #aesthetic .ae-stack{display:flex;height:16px;overflow:hidden}#aesthetic .ae-stack div{height:100%}
+    #aesthetic .ae-src{font-size:12px;margin:0 18px 16px;border-top:1px solid #e5e7eb;padding-top:8px;line-height:1.8}
+    @media(max-width:560px){#aesthetic .ae-k{grid-template-columns:repeat(2,1fr)}}
+    </style>
+    <h2>醫美統計<span class="tag">全球 2010–2025 · ISAPS</span></h2>
+    <p class="srcline">診所供給・療程品項・年齡層・手術與非手術・整形外科醫師抽樣推估統計</p>
+    <div class="ae-k">
+      <div><b>3,520萬</b><span>2025 全球療程人次</span></div>
+      <div><b>50.8%</b><span>手術 1,788萬</span></div>
+      <div><b>49.2%</b><span>非手術 1,732萬</span></div>
+      <div><b>60,400</b><span>全球整形外科醫師估計</span></div>
+    </div>
+    <div class="ae-leg">手術<i style="background:#0f766e"></i>非手術<i style="background:#d97706"></i>單位：百萬人次</div>
+    <div class="ae-tabs" id="aeTabs" role="tablist" aria-label="醫美統計子分頁">
+      <button class="on" data-ae="years">歷年</button><button data-ae="items">品項</button><button data-ae="age">年齡層</button><button data-ae="country">國家／台灣</button><button data-ae="clinic">診所供給</button>
+    </div>
+    <div class="ae-body" id="aeView"></div>
+    <p class="ae-note" style="margin:0 18px 10px"><b>判定：</b>這是抽樣推估統計，不是普查；只算整形外科醫師，不含皮膚科、護理師與醫美 SPA，非手術會低估。2012 年 ISAPS 無報告，留空不補數；2013 年方法調整、2025 年市場由 32 擴大到 51 個，跨年比較要看斷點，不能只看總量漲跌。</p>
+    <div class="ae-src">來源（點得開）：<a href="https://www.isaps.org/media/ua4leneo/isaps-global-survey_2025.pdf" target="_blank" rel="noopener">ISAPS Global Survey 2025 原始 PDF</a> · <a href="https://www.isaps.org/discover/about-isaps/global-statistics/global-survey-2025-full-report-and-press-releases/" target="_blank" rel="noopener">ISAPS 2025 發布頁</a> · <a href="https://www.isaps.org/media/zu4dtawc/isaps-results-procedures-2010-1.pdf" target="_blank" rel="noopener">ISAPS 2010 修訂版</a> · <a href="https://www.isaps.org/media/5fynfz2v/global-survey-full-report-2011.pdf" target="_blank" rel="noopener">ISAPS 2011</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/39103642/" target="_blank" rel="noopener">2010–2023 十四年分析</a></div>
+  </section>
 
   <!-- ============ 量化統計 (2026-12-18 snapshot) ============ -->
   <section class="card panel" id="quant" hidden>
@@ -6298,6 +6347,7 @@ var SEARCH_INDEX=[
  {t:"台灣天氣",d:"溫度降雨＋近5年",p:"weather",k:"天氣 溫度 下雨 降雨 氣象 彰化"},
  {t:"大選",d:"中選會得票圖表",p:"election",k:"大選 投票 選舉 總統 得票 中選會"},
  {t:"量化統計",d:"波段回測・五條件・蒙地卡羅・查證",p:"quant",k:"量化統計 量化儀表板 波段回測 回測 五條件 期望值 蒙地卡羅 停損 勝率 股票"},
+ {t:"醫美統計",d:"全球 2010–2025・手術非手術・品項年齡・ISAPS",p:"aesthetic",k:"醫美 醫美統計 醫美診所 整形 整形外科 肉毒 肉毒桿菌 玻尿酸 isaps 手術 非手術 年齡層 隆鼻 隆乳 抽脂 眼瞼 雙眼皮 療程 品項 診所"},
  {t:"策略查證器",d:"量化統計・真實數據查證判定",p:"verifier",k:"策略查證 查證 回測 期望值 信賴區間 樣本外 股票 台股"},
  {t:"圖表庫",d:"10 類 58 種圖表",p:"chartlib",k:"圖表 折線圖 直條圖 橫條圖 直方圖 樹狀圖 圓餅圖 箱形圖 熱力圖 k線"},
  {t:"節點工作流",d:"資料→四核心→圖表→判定",p:"workflow",k:"節點 工作流 workflow run 四核心 機率 分布 抽樣 推論"},
@@ -7205,6 +7255,42 @@ var homeReplay=null;
     else if(!nodeRunning) nodeRun();
   };
   ringRun();
+})();
+</script>
+
+<script>
+/* ---- 醫美統計 (ISAPS 2010-2025) ---- */
+(function(){
+  var view=document.getElementById("aeView"), tabs=document.getElementById("aeTabs");
+  if(!view||!tabs) return;
+  var years=[[2010,6.74,7.37],[2011,6.37,8.34],[2012,null,null],[2013,11.60,11.87],[2014,9.65,10.59],[2015,9.64,12.06],[2016,10.42,13.21],[2017,10.77,12.62],[2018,10.61,12.66],[2019,11.36,13.62],[2020,10.13,14.40],[2021,12.84,17.60],[2022,14.99,18.86],[2023,15.81,19.18],[2024,17.42,20.54],[2025,17.88,17.32]];
+  var surg=[["眼瞼手術",245.8],["抽脂",185.0],["隆乳",162.3],["提乳",114.4],["腹部整形",104.0],["隆鼻",101.6]];
+  var non=[["肉毒桿菌",733.4],["玻尿酸",473.8],["非手術緊膚",152.9],["除毛",115.0],["化學煥膚",66.0],["全層磨皮雷射",60.1]];
+  var ages=[["隆鼻",[4.8,57.0,30.3,6.6,1.2]],["隆乳",[0.9,49.5,40.1,8.5,1.1]],["抽脂",[1.5,39.1,44.1,13.6,1.7]],["肉毒",[0.6,20.9,47.0,24.7,6.8]],["非手術減脂",[3.2,38.6,39.1,15.7,3.4]]];
+  var countries=[["美國",546.1,222.9,323.2],["巴西",321.7,236.1,85.6],["中國",284.5,140.9,143.6],["日本",204.8,42.7,162.1],["南韓",196.6,84.4,112.2],["台灣",53.6,20.6,33.0]];
+  function bars(list,color,max){return list.map(function(x){return '<div class="ae-item"><span>'+x[0]+'</span><div class="ae-track"><div class="ae-fill" style="width:'+(x[1]/max*100)+'%;background:'+color+'"></div></div><b style="text-align:right">'+x[1].toFixed(1)+'萬</b></div>'}).join("")}
+  var renders={
+    years:function(){view.innerHTML='<div class="ae-sec">全球歷年：手術 vs 非手術</div>'+years.map(function(y){
+      if(y[1]==null) return '<div class="ae-row"><span>'+y[0]+'</span><div class="ae-bar"><div class="ae-gap"></div></div><span>無報告</span></div>';
+      var t=y[1]+y[2];
+      return '<div class="ae-row"><span>'+y[0]+'</span><div class="ae-bar"><div class="ae-surg" style="width:'+(y[1]/38*100)+'%"></div><div class="ae-non" style="width:'+(y[2]/38*100)+'%"></div></div><b style="text-align:right">'+t.toFixed(1)+'M</b></div>';
+    }).join("")+'<div class="ae-note">2010 用修訂版（與 2011 年同一統計）；2013 方法調整後總量跳升；2020 手術下滑、非手術續增；2024 高點 37.95M，2025 回到 35.20M，但調查市場擴大，不能直接讀成需求崩跌。</div>';},
+    items:function(){view.innerHTML='<div class="ae-sec">2025 手術品項（萬人次）</div>'+bars(surg,"#0f766e",733.4)+'<div class="ae-sec">2025 非手術品項（萬人次）</div>'+bars(non,"#d97706",733.4)+'<div class="ae-note">肉毒占非手術 42.3%，玻尿酸占 27.4%；手術第一名眼瞼只占手術 13.7%，手術品項分散得多。</div>';},
+    age:function(){var cols=["#94a3b8","#0f766e","#d97706","#7c3aed","#475569"];
+      view.innerHTML='<div class="ae-sec">2025 年齡層占比（全球，依品項）</div><div class="ae-leg" style="margin:0">&lt;18<i style="background:#94a3b8"></i>18–34<i style="background:#0f766e"></i>35–50<i style="background:#d97706"></i>51–64<i style="background:#7c3aed"></i>65+<i style="background:#475569"></i></div>'+ages.map(function(a){
+        return '<div class="ae-age"><span>'+a[0]+'</span><div class="ae-stack">'+a[1].map(function(v,i){return '<div style="width:'+v+'%;background:'+cols[i]+'"></div>'}).join("")+'</div></div><div class="ae-note" style="margin:0 0 4px 76px">18–34 歲 '+a[1][1]+'% · 35–50 歲 '+a[1][2]+'%</div>';
+      }).join("")+'<div class="ae-note">年齡是全球依品項分，不是依國家分；ISAPS 只公布這幾個品項的年齡統計，其他品項不假造。</div>';},
+    country:function(){view.innerHTML='<div class="ae-sec">2025 國家總量（萬人次）</div>'+countries.map(function(c){
+        return '<div class="ae-row" style="grid-template-columns:46px 1fr 68px"><span>'+c[0]+'</span><div class="ae-bar"><div class="ae-surg" style="width:'+(c[2]/546.1*100)+'%"></div><div class="ae-non" style="width:'+(c[3]/546.1*100)+'%"></div></div><b style="text-align:right">'+c[1].toFixed(1)+'萬</b></div>';
+      }).join("")+'<div class="ae-note">台灣 535,869 人次，手術 206,251（38.5%）、非手術 329,618（61.5%）；全球接近一半一半。女性占全球 85.2%、男性 14.8%。</div>';},
+    clinic:function(){view.innerHTML='<div class="ae-sec">診所供給：不假造全球診所家數</div><div class="ae-k" style="grid-template-columns:repeat(2,1fr);margin:6px 0"><div><b>60,400</b><span>全球整形外科醫師估計（2025）</span></div><div><b>833</b><span>台灣整形外科醫師估計（全球第 16）</span></div><div><b>72.3%</b><span>台灣療程在診所／辦公室型場所</span></div><div><b>29.8%</b><span>全球療程在診所／辦公室型場所</span></div></div><div class="ae-note">全球醫院 48.7%、獨立手術中心 20.2%；台灣醫院 27.5%、獨立手術中心 0.1%。台灣診所家數之後接衛福部醫事機構開放資料，標「登記整形外科／皮膚科診所」統計，不等於全部醫美診所。</div>';}
+  };
+  tabs.addEventListener("click",function(e){
+    var b=e.target.closest("button"); if(!b) return;
+    tabs.querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x===b)});
+    renders[b.getAttribute("data-ae")]();
+  });
+  renders.years();
 })();
 </script>
 </body>
