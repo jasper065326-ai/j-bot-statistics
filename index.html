@@ -837,7 +837,7 @@ nav.pills a:active{background:#f4f4f4}
 @media (prefers-reduced-motion:reduce){.swarm-flow,.swarm-hot{animation:none}}
 #homeRing svg{max-height:400px}
 /* 甜甜圈真的轉：節點環帶＋弦線整組 60 秒一圈，中央數字/模組字不轉 */
-.swarm-rotor{transform-box:view-box;animation:swarmspin 60s linear infinite;will-change:transform}
+.swarm-rotor{transform-box:fill-box;transform-origin:center;animation:swarmspin 30s linear infinite;will-change:transform}
 @keyframes swarmspin{to{transform:rotate(360deg)}}
 .ring-paused .swarm-rotor{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){.swarm-rotor{animation:none}}
@@ -856,7 +856,8 @@ svg[data-hl="move"] .sw-node[data-cat="move"],
 svg[data-hl="edu"] .sw-node[data-cat="edu"],
 svg[data-hl="fun"] .sw-node[data-cat="fun"],
 svg[data-hl="civic"] .sw-node[data-cat="civic"],
-svg[data-hl="quant"] .sw-node[data-cat="quant"]{opacity:1}
+svg[data-hl="quant"] .sw-node[data-cat="quant"],
+svg[data-hl="aesthetic"] .sw-node[data-cat="aesthetic"]{opacity:1}
 /* 骰子實驗室：次數選擇、跑動計數、髮絲線表格 */
 .dice-lab{color:#888;font-size:.85rem;align-self:center}
 .dice-sep{width:1px;background:var(--line);align-self:stretch;margin:2px 0}
@@ -6169,7 +6170,7 @@ function jbSwarmSVG(opts){
   }
   var out='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+opts.label+'">';
   /* 節點環帶＋弦線整組旋轉（60 秒一圈）；模組字與中央數字在組外不轉 */
-  out+='<g class="swarm-rotor" style="transform-origin:'+cx+'px '+cy+'px">';
+  out+='<g class="swarm-rotor">';
   /* 髮絲弦線：多數靜態，少數流動，少量橘線 */
   var L=opts.links||760;
   for(i=0;i<L;i++){
