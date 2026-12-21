@@ -918,17 +918,18 @@ svg[data-hl="ae-botox"] .sw-node[data-cat="ae-botox"],svg[data-hl="ae-ha"] .sw-n
     <div class="catselect">
       <select id="catSelect" aria-label="選擇統計分類">
         <option value="">全部統計 ▾ 選擇分類</option>
-        <option value="cat-cloth">衣・服飾</option>
+        <option value="population">人口</option>
         <option value="cat-food">食・物價</option>
         <option value="cat-home">住・房價</option>
-        <option value="cat-move">行・運量</option>
-        <option value="cat-edu">育・學生</option>
+        <option value="cat-move">行・交通</option>
+        <option value="cat-edu">育・教育</option>
         <option value="cat-fun">樂・觀光</option>
-        <option value="weather">天氣</option>
-        <option value="election">大選</option>
-        <option value="dice">骰子</option>
-        <option value="aesthetic">醫美統計</option>
-        <option value="aimodel">AI 解讀</option>
+        <option value="cat-cloth">衣・零售</option>
+        <option value="work">工作・薪資</option>
+        <option value="industry">產業・經濟</option>
+        <option value="aesthetic">健康・醫美</option>
+        <option value="weather">環境・天氣</option>
+        <option value="election">社會・大選</option>
       </select>
     </div>
     <!-- 首頁跑動面板：圓環預設直接顯示，不用搜尋、不用打「節點」 -->
@@ -1606,6 +1607,21 @@ svg[data-hl="ae-botox"] .sw-node[data-cat="ae-botox"],svg[data-hl="ae-ha"] .sw-n
 
 
   <!-- ============ 醫美統計 (ISAPS 2010-2025) ============ -->
+  <section class="card panel" id="population" hidden>
+    <h2>人口</h2>
+    <p class="hpoint">資料：內政部戶政統計。查證：戶籍人口、出生死亡、老化指數。判定：先接官網月資料，再做趨勢圖。</p>
+    <p><a href="https://statis.moi.gov.tw/micst/webMain.aspx?sys=100&funid=menuc" target="_blank" rel="noopener">內政部統計查詢</a></p>
+  </section>
+  <section class="card panel" id="work" hidden>
+    <h2>工作・薪資</h2>
+    <p class="hpoint">資料：主計總處薪資與失業率。查證：受僱員工總薪資、失業率（月）。判定：先接主計總處 API 自動更新。</p>
+    <p><a href="https://nstatdb.dgbas.gov.tw/dgbasall/webMain.aspx?k=dgmain" target="_blank" rel="noopener">主計總處總體統計資料庫</a></p>
+  </section>
+  <section class="card panel" id="industry" hidden>
+    <h2>產業・經濟</h2>
+    <p class="hpoint">資料：經濟部工業生產、外銷訂單。查證：月資料、行業別。判定：先接官網快照，再做趨勢圖。</p>
+    <p><a href="https://www.moea.gov.tw/MNS/dos/home/Home.aspx" target="_blank" rel="noopener">經濟部統計處</a></p>
+  </section>
   <section class="card panel" id="aesthetic" hidden>
     <style>
     #aesthetic .ae-k{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 18px 4px}
@@ -7673,8 +7689,7 @@ var homeReplay=null;
 <script>
 document.getElementById("catSelect").addEventListener("change",function(){
   var v=this.value; if(!v) return;
-  if(v==="aesthetic"&&window.jbShowAestheticRing) window.jbShowAestheticRing();
-  else if(typeof showPanel==="function") showPanel(v,true);
+  if(typeof showPanel==="function") showPanel(v,true);
   this.value="";
 });
 </script>
