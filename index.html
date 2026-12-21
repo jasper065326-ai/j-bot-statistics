@@ -7225,6 +7225,7 @@ var homeReplay=null;
     aeMode=ae;
     var head=document.querySelector("#homeRingView .swarm-head span");
     if(ae){
+      panel.classList.add("spin-force");
       $("homeRing").innerHTML=jbSwarmSVG({w:460,h:430,nodes:950,links:760,modules:true,weighted:true,cats:AE_CATS,
         centerCustom:["3,520萬","全球療程・手術 50.8%","ISAPS 2025"],
         label:"醫美甜甜圈，各品項占比，中央 3,520 萬全球療程"});
@@ -7233,6 +7234,7 @@ var homeReplay=null;
       var tr=$("homeAeTrend"); tr.hidden=false; tr.innerHTML=aeTrendSVG();
       $("aeFullBtn").addEventListener("click",function(){ showPanel("aesthetic",true); });
       $("aeBackBtn").addEventListener("click",function(){ setRingMode(false); });
+      [0,1,2,3,4].forEach(function(i){ later(function(){ jbStage($("homeStage"),i); },i*360); });
     }else{
       $("homeRing").innerHTML=homeRingSVG();
       jbSwarmLegend("homeSwarmLegend","homeRing",null,function(cat){
