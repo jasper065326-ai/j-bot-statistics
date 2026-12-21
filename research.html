@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#063461"><title>J bot｜多維統計與機器學習</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f7fc;color:#102f4a;font:16px/1.6 -apple-system,BlinkMacSystemFont,"PingFang TC","Microsoft JhengHei",sans-serif}header{background:linear-gradient(120deg,#062a55,#07568a);color:white;padding:24px 0 30px}.wrap{width:min(1080px,92%);margin:auto}header a{color:#cdefff}nav{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:700}h1{font-size:clamp(26px,4vw,40px);margin:18px 0 8px;line-height:1.25}h2{font-size:22px;margin:0 0 12px}h3{font-size:18px;margin:8px 0}p{margin:6px 0 12px}.muted,small{color:#496880}header p{color:#d5eafa;margin:0}main{padding:20px 0 40px}.panel{background:#fff;border:1px solid #cfe1ef;border-radius:16px;padding:clamp(14px,3vw,24px);margin:0 0 16px;min-width:0}.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}label{display:block;font-weight:600}select,input,button{font:inherit}select,input[type=file]{display:block;width:100%;padding:10px;border:1px solid #c1d7e8;border-radius:9px;background:#fff;color:#102f4a;margin-top:5px}button{background:#0871ad;color:white;border:0;border-radius:9px;padding:10px 15px;cursor:pointer;font-weight:600}button.secondary{color:#075675;background:#e5f4fc}button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #d29c4b;outline-offset:3px}a{color:#08649b}.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}.msg{padding:11px 14px;background:#fff3dd;border-left:4px solid #d69a37;border-radius:7px;margin-top:12px;color:#694710}.good{background:#e6f7ee;border-color:#15854f;color:#145c3d}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.tile{background:#f0f7fc;padding:14px;border-radius:12px;min-width:0}.tile strong{display:block;font-size:clamp(19px,3vw,29px);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.tablebox{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px;white-space:nowrap}th,td{border-bottom:1px solid #dbe8f1;padding:9px;text-align:right}th:first-child,td:first-child{text-align:left}th{color:#40647b;background:#eef6fb}td{font-variant-numeric:tabular-nums}svg{display:block;width:100%;height:auto;min-height:190px;background:#f5fafe;border-radius:12px}.chartkey{display:flex;gap:15px;flex-wrap:wrap;font-size:13px}#rankings .tile{padding:12px}#rankings{grid-template-columns:repeat(2,minmax(0,1fr))}.source{font-size:13px}details{margin-top:12px}summary{cursor:pointer;color:#08649b;font-weight:600}.tag{font-size:13px;color:#08649b;font-weight:700}.error{color:#a02a28;font-weight:600}.positive{color:#087642}.negative{color:#a4342e}[hidden]{display:none!important}@media(max-width:600px){.controls,.grid,#rankings{grid-template-columns:1fr}.tile strong{font-size:24px}nav{font-size:14px}th,td{padding:7px}.panel{padding:14px}.tools button{flex:1}h2{font-size:20px}}@media print{header,.controls,.tools,#filewrap{display:none}body{background:white}.panel{break-inside:avoid}}
+</style></head>
+<body><header><div class="wrap"><nav><a href="./index.html">← J bot 統計</a><span>統計研究室</span></nav><h1>過去、現在、未來的規律</h1><p>多維統計 × 機器學習｜先找證據，再做預測。</p></div></header>
+<main class="wrap">
+<section class="panel"><h2>研究資料</h2><div class="controls"><label>資料集<select id="dataset"><option value="medical">全球醫美歷年資料（2019–2025）</option><option value="csv">我的 CSV 時間序列資料</option></select></label><label>分析目標<select id="target" aria-label="分析目標"></select></label></div>
+<div id="filewrap" hidden><label>匯入 CSV（僅在此瀏覽器處理）<input id="csv" type="file" accept=".csv,text/csv"></label><small>首欄為日期（YYYY、YYYY-MM 或 YYYY-MM-DD），其他欄為數字。按日期排序；空白保留缺值。最多 2,000 列與 50 個數值欄；建議至少 45 期，並包含目標及其他解釋變數。</small><div class="tools"><button class="secondary" id="template">下載 CSV 格式範例</button></div></div>
+<div class="tools"><button id="run">執行統計與模型訓練</button><button id="save" class="secondary" disabled>匯出研究結果 JSON</button></div><div id="dataInfo" class="muted" role="status"></div><p id="error" class="error" role="alert"></p></section>
+<div id="result" hidden>
+<section class="panel"><div class="tag">過去 · 歷史觀察</div><h2>趨勢及變動規律</h2><div class="grid" id="past"></div><div class="tablebox" style="margin-top:12px"><table><thead><tr><th>期別</th><th>實際值</th><th>較前期變動</th><th>近三期平均</th></tr></thead><tbody id="history"></tbody></table></div><details><summary>關於統計口徑</summary><p class="muted">趨勢以實際觀測值計算；缺值不補零。三期平均要求連續三個有效觀測。變動率在前期值大於零時才計算；CSV 列間間隔不等時，只代表前一筆觀測，不等於固定年度、月度增減。</p></details></section>
+<section class="panel"><div class="tag">現在 · 最新資料</div><h2>多維比較與關聯</h2><div class="grid" id="current"></div><div class="grid" id="rankings" style="margin-top:14px"><div class="tile"><h3>與目標同步變動 Top 5</h3><small>前後期差值的 Pearson 相關，不以共同上升的原始水準當作因果。</small><div class="tablebox"><table><thead><tr><th>變數</th><th>r</th><th>配對數</th></tr></thead><tbody id="corr"></tbody></table></div></div><div class="tile"><h3 id="rankTitle">最新療程排名 Top 5</h3><div class="tablebox"><table><thead><tr><th>項目</th><th id="rankHead">實際次數</th></tr></thead><tbody id="rank"></tbody></table></div><small id="rankNote"></small></div></div><p class="muted">相關性只供探索；小樣本、多重比較、分類包含或重疊以及共同外在因素皆可造成誤導，不代表因果。</p></section>
+<section class="panel"><div class="tag">未來 · 一期推估</div><h2>機器學習與時間序列回測</h2><div class="grid" id="future"></div><div id="quality" class="msg" role="status"></div><div id="plotWrap" style="margin-top:12px"><svg id="chart" viewBox="0 0 650 300" role="img" aria-label="歷史實際值與一期推估趨勢圖"></svg><div class="chartkey"><span>━ 實際觀測</span><span style="color:#b66a13">┄ 一期推估</span></div></div><p id="splitInfo" class="muted"></p><div class="tablebox"><table><thead><tr><th>候選模型</th><th>驗證 MAE</th><th>保留測試 MAE</th><th>狀態</th></tr></thead><tbody id="models"></tbody></table></div><div id="features" class="muted"></div><details><summary>模型如何學習？</summary><p>用較早期觀測訓練、接著用驗證區選擇最低平均絕對誤差（MAE）的候選模型，最後對未參與挑選的保留測試區做逐期向前回測。每次只用預測當時已知的資料重新訓練。</p><p>候選包括前值基準、線性時間回歸及 Ridge 正則化多元回歸。Ridge 用前一期目標和其他數值欄預測下一期，訓練資料內選擇最多五個特徵並標準化，調整正則化係數；每次至少 24 筆完整訓練配對。其餘模型與 Ridge 在相同驗證／保留測試日期比較。當樣本不足或測試不優於基準，顯示基準情境而非宣稱預測能力。無概率信賴區間，不將小樣本回測誤差當作風險保證。</p></details><p class="muted">這是統計推估，不是預知未來；未涵蓋新政策、設備上市等未來未知事件。訓練在網頁中執行，關閉網頁不會背景持續學習。</p></section>
+<section class="panel source"><strong>資料來源與版本</strong><p id="provenance"></p><p><a href="./index.html#compare">回原站：來源與多維療程比較</a>　<a href="https://www.isaps.org/discover/about-isaps/global-statistics/" target="_blank" rel="noopener noreferrer">ISAPS 原始調查入口</a></p></section>
+</div>
+</main>
+<script id="research-data">const JB_DATA = {"眼瞼手術":[1259839,1225540,1446890,1409103,1746946,2115360,2457677],"抽脂":[1704786,1525197,1903063,2303929,2237966,2087189,1849828],"隆乳":[1795551,1624281,1685471,2174616,1892777,1658615,1622639],"乳房拉提":[741284,594691,781404,955026,903266,772138,1143862],"腹部整形":[924031,765248,991361,1180623,1153539,1036236,1039808],"鼻整形":[821890,852554,995149,944468,1148559,1083631,1015685],"臉部補脂":[598823,515819,589494,648894,741061,947007,944410],"疤痕修整":[null,null,null,null,null,1156446,760005],"拉皮":[448485,419046,477705,541491,646482,737028,738945],"提眉":[270917,288306,290107,352324,386427,524386,647725],"豐臀":[479451,396105,523331,820762,771333,644770,645380],"縮乳":[600219,426363,507363,632860,686125,652676,642542],"唇部及口周":[null,null,717596,699264,901991,730752,618380],"二次乳房手術":[null,null,null,null,null,null,592965],"頸部拉提":[260747,251308,290844,400593,452639,477624,540449],"乳房植入物移除":[229680,206826,253594,320765,335939,341971,360594],"耳部手術":[288905,254931,272493,303906,327990,363754,347857],"男性女乳手術":[273344,210737,282997,305340,352302,383656,282954],"手臂拉提":[168289,126030,140158,204011,244977,212223,240232],"臉部削骨":[108536,106173,131656,138115,153749,237188,200868],"小陰唇整形":[164667,142119,171088,194086,189058,210633,184764],"頰脂移除":[null,null,null,null,null,229688,173562],"下半身拉提":[75895,71007,96312,123123,128998,119706,146246],"大腿拉提":[93334,73948,113206,113746,146264,136522,139854],"手部補脂":[null,null,null,null,null,100093,122314],"提臀":[54894,53299,63190,95174,110167,80610,112004],"上半身拉提":[null,null,45200,54120,70306,63074,87067],"乳頭凹陷矯正":[null,null,null,null,null,98512,78689],"陰道整形":[null,null,71018,null,null,75719,77100],"其他外生殖器手術":[null,null,null,null,null,87179,69204],"肉毒桿菌":[6271488,6213859,7312616,9221419,8877991,7887955,7333647],"玻尿酸":[4315859,4053016,5279344,4312037,5564866,6338184,4737957],"非手術緊膚":[null,null,1003731,734257,831583,1239306,1528552],"除毛":[1042951,1837052,1836111,1798253,1608447,1487130,1150365],"化學換膚":[369497,409054,534831,844616,553785,820225,659942],"全面磨皮":[190978,225141,231955,367983,437652,752717,601355],"聚左旋乳酸":[90259,121087,null,null,null,642566,426019],"非手術減脂":[462769,560464,730980,778716,631212,702836,406286],"羥基磷灰石鈣":[212762,222785,290095,350716,344624,418173,310525],"刺青移除":[null,null,null,null,null,246594,165772],"總療程":[24982304,23771987,30060352,33844293,34995494,37951364,35204030],"手術":[11363569,10129528,12840688,14986982,15813353,17415678,17883610],"非手術":[13618735,13642459,17219663,18857311,19182141,20535686,17320420]};</script>
+<script id="research-engine">
+"use strict";
+const JB=(()=>{
+const valid=Number.isFinite, avg=a=>a.reduce((s,v)=>s+v,0)/a.length;
+function corr(x,y){if(x.length<4||x.length!==y.length)return null;const a=avg(x),b=avg(y),u=x.reduce((s,v,i)=>s+(v-a)*(y[i]-b),0),v=x.reduce((s,v)=>s+(v-a)**2,0),w=y.reduce((s,v)=>s+(v-b)**2,0);return v>0&&w>0?Math.max(-1,Math.min(1,u/Math.sqrt(v*w))):null}
+function pairs(a,b){let x=[],y=[];for(let i=1;i<a.length;i++)if([a[i],a[i-1],b[i],b[i-1]].every(valid)){x.push(a[i]-a[i-1]);y.push(b[i]-b[i-1])}return {r:corr(x,y),n:x.length}}
+function lin(rows,target,end){let p=[];for(let i=0;i<end;i++)if(valid(rows[i].v[target]))p.push([i,rows[i].v[target]]);if(p.length<3)return null;const mx=avg(p.map(x=>x[0])),my=avg(p.map(x=>x[1])),xx=p.reduce((s,x)=>s+(x[0]-mx)**2,0);if(!xx)return null;return my+(end-mx)*p.reduce((s,x)=>s+(x[0]-mx)*(x[1]-my),0)/xx}
+function solve(a,b){a=a.map((r,i)=>[...r,b[i]]);let n=b.length;for(let j=0;j<n;j++){let p=j;for(let i=j+1;i<n;i++)if(Math.abs(a[i][j])>Math.abs(a[p][j]))p=i;if(Math.abs(a[p][j])<1e-12)return null;[a[j],a[p]]=[a[p],a[j]];let z=a[j][j];for(let k=j;k<=n;k++)a[j][k]/=z;for(let i=0;i<n;i++)if(i!==j){z=a[i][j];for(let k=j;k<=n;k++)a[i][k]-=z*a[j][k]}}return a.map(r=>r[n])}
+function ridge(rows,target,cols,end,lambda){
+ if(end<25)return null;
+ let train=[];for(let i=1;i<end;i++)if(valid(rows[i].v[target])&&valid(rows[i-1].v[target]))train.push([rows[i-1].v,rows[i].v[target]]);
+ if(train.length<24)return null;
+ const candidates=cols.filter(c=>c!==target).map(c=>{const p=train.filter(r=>valid(r[0][c]));return {c,r:p.length>=24?corr(p.map(r=>r[0][c]),p.map(r=>r[1])):null}}).filter(x=>x.r!==null).sort((a,b)=>Math.abs(b.r)-Math.abs(a.r));
+ const selected=[target];let complete=train;
+ for(const {c} of candidates){if(selected.length>=5)break;const subset=complete.filter(r=>valid(r[0][c]));if(subset.length>=Math.max(24,selected.length*5+5)){selected.push(c);complete=subset}}
+ if(selected.length<2)return null;
+ const last=rows[end-1].v;if(!selected.every(c=>valid(last[c])))return null;
+ const means=selected.map(c=>avg(complete.map(r=>r[0][c]))),sd=selected.map((c,j)=>Math.sqrt(avg(complete.map(r=>(r[0][c]-means[j])**2))));
+ if(sd.some(x=>!valid(x)||x===0))return null;
+ const ym=avg(complete.map(r=>r[1])),n=selected.length,A=Array.from({length:n},()=>Array(n).fill(0)),B=Array(n).fill(0);
+ for(const [r,y] of complete){const x=selected.map((c,j)=>(r[c]-means[j])/sd[j]);for(let j=0;j<n;j++){B[j]+=x[j]*(y-ym);for(let k=0;k<n;k++)A[j][k]+=x[j]*x[k]}}
+ for(let j=0;j<n;j++)A[j][j]+=lambda*complete.length;
+ const beta=solve(A,B);if(!beta)return null;
+ const prediction=ym+beta.reduce((s,b,j)=>s+b*(last[selected[j]]-means[j])/sd[j],0);
+ return valid(prediction)?{prediction,features:selected,n:complete.length}:null;
+}
+const candidates=[{id:"naive",name:"前值基準"},{id:"linear",name:"線性時間回歸"},{id:"r01",name:"Ridge λ=0.1",lambda:.1},{id:"r1",name:"Ridge λ=1",lambda:1},{id:"r10",name:"Ridge λ=10",lambda:10}];
+function predict(model,rows,target,cols,end,nonnegative){let out;if(model.id==="naive")out={prediction:rows[end-1]?.v[target]};else if(model.id==="linear")out={prediction:lin(rows,target,end)};else out=ridge(rows,target,cols,end,model.lambda);
+ if(!out||!valid(out.prediction))return null;return {...out,prediction:nonnegative?Math.max(0,out.prediction):out.prediction}}
+function research(rows,target,cols,nonnegative){const N=rows.length,latest=rows[N-1].v[target],early=Math.max(3,Math.floor(N*.6)),late=Math.max(early+1,Math.floor(N*.8));let ver=[],test=[];
+ for(let i=early;i<N;i++)if(valid(rows[i].v[target])&&valid(rows[i-1].v[target]))(i<late?ver:test).push(i);
+ ver=ver.slice(-20);test=test.slice(-20);
+ function score(model,inds){if(!inds.length)return null;const out=inds.map(i=>predict(model,rows,target,cols,i,nonnegative));if(out.some(p=>!p))return null;return avg(out.map((p,j)=>Math.abs(p.prediction-rows[inds[j]].v[target])))}
+ const board=candidates.map(m=>({...m,validation:score(m,ver),test:score(m,test)}));
+ // choose without using test values
+ const feasible=board.filter(m=>m.validation!==null).sort((a,b)=>a.validation-b.validation||candidates.findIndex(c=>c.id===a.id)-candidates.findIndex(c=>c.id===b.id));
+ const selected=ver.length>=1&&test.length>=1?feasible[0]:null;
+ const benchmark=board[0],holdout=selected&&selected.test!==null&&benchmark.test!==null&&selected.test<benchmark.test;
+ const sufficient=ver.length>=5&&test.length>=5&&N>=30;
+ const verified=Boolean(selected&&selected.id!=="naive"&&holdout&&sufficient);
+ const released=verified?selected:benchmark;
+ const estimate=valid(latest)?predict(released,rows,target,cols,N,nonnegative):null;
+ const candidateFit=selected&&valid(latest)?predict(selected,rows,target,cols,N,nonnegative):null;
+ return {board,selected,verified,released,estimate,candidateFit,validationIndices:ver,testIndices:test,early,late,sufficient};
+}
+function parseCSV(text){
+ if(text.length>1000000)throw Error("檔案超過 1 MB。");
+ let table=[],row=[],field="",quoted=false,after=false; text=text.replace(/^\uFEFF/,"");
+ const push=()=>{row.push(field);field="";after=false};const line=()=>{push();if(row.some(v=>v.trim()!==""))table.push(row);row=[]};
+ for(let i=0;i<text.length;i++){const c=text[i];if(quoted){if(c==='"'){if(text[i+1]==='"'){field+='"';i++}else{quoted=false;after=true}}else field+=c;continue}
+ if(c==='"'&&field===""&&!after){quoted=true;continue}
+ if(c===','){push();continue}
+ if(c==="\r"||c==="\n"){if(c==="\r"&&text[i+1]==="\n")i++;line();continue}
+ if(after||c==='"')throw Error("CSV 引號格式不正確。");field+=c}
+ if(quoted)throw Error("CSV 引號未關閉。");if(field||row.length)line();
+ if(table.length<5||table.length>2001)throw Error("需要 4–2,000 筆資料。");
+ const h=table.shift().map(x=>x.trim());if(h.length<2||h.length>51||h.some(x=>!x||x.length>80)||new Set(h).size!==h.length)throw Error("欄名不可重複或空白，最多 50 個數值欄。");
+ const precision=new Set();const rows=table.map((r,i)=>{if(r.length!==h.length)throw Error("第 "+(i+2)+" 列欄數不符。");const date=r[0].trim();if(!/^\d{4}(-\d{2}(-\d{2})?)?$/.test(date))throw Error("日期格式須為 YYYY、YYYY-MM 或 YYYY-MM-DD。");
+ const [y,m=1,d=1]=date.split("-").map(Number);const dt=new Date(Date.UTC(y,m-1,d));if(y<1900||y>2200||dt.getUTCFullYear()!==y||dt.getUTCMonth()+1!==m||dt.getUTCDate()!==d)throw Error("無效日期："+date);precision.add(date.length);
+ const v=Object.create(null);h.slice(1).forEach((c,j)=>{const s=r[j+1].trim();if(!s){v[c]=null;return}if(!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/.test(s)||!valid(Number(s))||Math.abs(Number(s))>1e100)throw Error("第 "+(i+2)+" 列「"+c+"」不是有效數字。");v[c]=Number(s)});return {date,v}});
+ if(precision.size>1)throw Error("請使用一致的日期精度。");rows.sort((a,b)=>a.date.localeCompare(b.date));if(new Set(rows.map(r=>r.date)).size!==rows.length)throw Error("時間不得重複；請先彙整至同一期。");return {cols:h.slice(1),rows};
+}
+return {corr,pairs,lin,ridge,predict,research,parseCSV,candidates};
+})();
+if(typeof module!=="undefined")module.exports=JB;
+</script>
+<script>
+(()=>{
+const $=id=>document.getElementById(id),valid=Number.isFinite, fmt=n=>valid(n)?n.toLocaleString("zh-TW",{maximumFractionDigits:2}):"—",pct=n=>valid(n)?(n>0?"+":"")+n.toLocaleString("zh-TW",{maximumFractionDigits:2})+"%":"—",change=(a,b)=>valid(a)&&valid(b)&&a>0?(b/a-1)*100:null;
+const builtin={cols:Object.keys(JB_DATA),rows:Array.from({length:7},(_,i)=>({date:String(2019+i),v:Object.fromEntries(Object.entries(JB_DATA).map(([k,a])=>[k,a[i]]))}))};let custom=null,report=null;
+function mode(){return $("dataset").value==="medical"}function selectedData(){return mode()?builtin:custom}
+function elem(tag,txt){let e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;return e}
+function cells(id,rows){let body=$(id);body.replaceChildren();for(const row of rows){let tr=elem("tr");for(const v of row)tr.append(elem("td",String(v)));body.append(tr)}}
+function tiles(id,items){let p=$(id);p.replaceChildren();for(const [name,val,hint] of items){let b=elem("div");b.className="tile";b.append(elem("small",name),elem("strong",val),elem("small",hint));p.append(b)}}
+function download(name,txt,type){const u=URL.createObjectURL(new Blob([txt],{type}));const a=elem("a");a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+function updateData(){let d=selectedData();$("filewrap").hidden=mode();$("target").replaceChildren();$("result").hidden=true;$("save").disabled=true;report=null;$("error").textContent="";if(!d){$("dataInfo").textContent="請先選擇 CSV 檔案。";$("run").disabled=true;return}
+ const ordered=mode()?["總療程",...d.cols.filter(c=>c!=="總療程").sort((a,b)=>(d.rows.at(-1).v[b]??-Infinity)-(d.rows.at(-1).v[a]??-Infinity))]:d.cols;for(const c of ordered){let o=elem("option",c);o.value=c;$("target").append(o)}$("run").disabled=false;$("dataInfo").textContent=d.rows.length+" 期 × "+d.cols.length+" 個數值欄｜"+d.rows[0].date+"～"+d.rows.at(-1).date+(mode()?"；ISAPS 年度調查既有快照。":"；本次資料僅在瀏覽器記憶體。")}
+function svg(tag,attrs={},txt){let el=document.createElementNS("http://www.w3.org/2000/svg",tag);for(let [k,v] of Object.entries(attrs))el.setAttribute(k,String(v));if(txt!==undefined)el.textContent=txt;return el}
+function plot(rows,target,estimate,futureLabel){const p=$("chart");p.replaceChildren();const series=rows.slice(-25),vals=series.map(r=>r.v[target]);let all=vals.filter(valid);if(valid(estimate))all.push(estimate);if(!all.length)return;let min=Math.min(...all),max=Math.max(...all);if(max===min){min-=Math.max(1,Math.abs(min)*.1);max+=Math.max(1,Math.abs(max)*.1)}else{const pad=(max-min)*.1;min-=pad;max+=pad}
+ const N=series.length+(valid(estimate)?1:0),X=i=>82+i*545/Math.max(1,N-1),Y=v=>24+(max-v)/(max-min)*222;
+ for(let i=0;i<=4;i++){let v=min+(max-min)*i/4,y=Y(v);p.append(svg("line",{x1:82,x2:627,y1:y,y2:y,stroke:"#c9deea"}),svg("text",{x:76,y:y+4,"text-anchor":"end","font-size":11,fill:"#45647b"},Intl.NumberFormat("zh-TW",{notation:"compact",maximumFractionDigits:1}).format(v)))}
+ for(let i=0;i<vals.length;i++){if(!valid(vals[i]))continue;if(i&&valid(vals[i-1]))p.append(svg("line",{x1:X(i-1),x2:X(i),y1:Y(vals[i-1]),y2:Y(vals[i]),stroke:"#0871ad","stroke-width":3}));p.append(svg("circle",{cx:X(i),cy:Y(vals[i]),r:3.8,fill:"#0871ad"}))}
+ if(valid(estimate)&&valid(vals.at(-1))){let i=vals.length;p.append(svg("line",{x1:X(i-1),x2:X(i),y1:Y(vals[i-1]),y2:Y(estimate),stroke:"#b66a13","stroke-dasharray":"6 5","stroke-width":3}),svg("circle",{cx:X(i),cy:Y(estimate),r:5,fill:"#b66a13"}))}
+ let indices=[0,Math.floor((series.length-1)/2),series.length-1];for(let i of new Set(indices)){p.append(svg("text",{x:X(i),y:268,"text-anchor":i===0?"start":"middle","font-size":11,fill:"#425d71"},series[i].date))}
+ if(valid(estimate))p.append(svg("text",{x:X(series.length),y:287,"text-anchor":"end","font-size":11,fill:"#a45e12"},futureLabel));}
+function run(){let data=selectedData();if(!data)return;try{
+ const {rows,cols}=data,t=$("target").value,vals=rows.map(r=>r.v[t]),n=vals.filter(valid).length,L=rows.length-1,latest=vals[L],prior=vals[L-1],first=vals.findIndex(valid);
+ if(n<3)throw Error("目標有效數據不足三筆；請選擇其他欄位或匯入較完整資料。");
+ let diffs=[];for(let i=1;i<vals.length;i++){let c=change(vals[i-1],vals[i]);if(valid(c))diffs.push({date:rows[i].date,c})}
+ const m=JB.research(rows,t,cols,mode());
+ tiles("past",[
+ ["有效觀測",n+" / "+rows.length+" 期","缺值 "+(rows.length-n)+" 期"],
+ ["起始至最新變動",pct(change(vals[first],latest)),rows[first].date+" → "+rows[L].date],
+ ["最大單期變動",diffs.length?pct([...diffs].sort((a,b)=>Math.abs(b.c)-Math.abs(a.c))[0].c):"—",diffs.length?[...diffs].sort((a,b)=>Math.abs(b.c)-Math.abs(a.c))[0].date:"缺少有效配對"]]);
+ cells("history",rows.map((r,i)=>[r.date,fmt(vals[i]),pct(change(vals[i-1],vals[i])),i>=2&&vals.slice(i-2,i+1).every(valid)?fmt(vals.slice(i-2,i+1).reduce((s,x)=>s+x,0)/3):"—"]).reverse());
+ const relation=cols.filter(c=>c!==t).map(c=>({c,...JB.pairs(vals,rows.map(r=>r.v[c]))})).filter(r=>r.r!==null).sort((a,b)=>Math.abs(b.r)-Math.abs(a.r));const top=relation.slice(0,5);
+ tiles("current",[["最新觀測",fmt(latest),rows[L].date+(mode()?"（次）":"")],["較前期變動",pct(change(prior,latest)),rows[L-1].date+" → "+rows[L].date],["可比較的相關變數",relation.length+" / "+(cols.length-1),"至少四組有效差值配對"]]);
+ cells("corr",top.length?top.map(r=>[r.c,r.r.toFixed(3),r.n]):[["配對資料不足","—","—"]]);
+ const ranks=mode()?cols.filter(c=>!["總療程","手術","非手術"].includes(c)&&valid(rows[L].v[c])).map(c=>[c,rows[L].v[c]]).sort((a,b)=>b[1]-a[1]).slice(0,5):cols.map(c=>[c,change(rows[L-1].v[c],rows[L].v[c])]).filter(r=>valid(r[1])).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])).slice(0,5);
+ $("rankTitle").textContent=mode()?"最新療程排名 Top 5":"最新單期相對變動 Top 5";$("rankHead").textContent=mode()?"實際次數":"變動率";$("rankNote").textContent=mode()?"依 2025 年療程總次數排序，排除總量分類。":"不同欄位單位可能不同，不比較原始規模；只列前期為正的相對變化。";
+ cells("rank",ranks.length?ranks.map(([c,v])=>[c,mode()?fmt(v):pct(v)]):[["資料不足","—"]]);
+ const label=mode()?"2026（推估）":"下一觀測期";
+ tiles("future",[["驗證區選出",m.selected?.name??"資料不足",m.selected?"依驗證 MAE 排名":"未選定模型"],["實際採用",m.estimate?m.released.name:"無法推估",m.verified?"保留測試優於基準":"未證實模型優勢"],[label,fmt(m.estimate?.prediction),m.estimate?"較最新觀測 "+pct(change(latest,m.estimate.prediction)):"最新目標值缺失"]]);
+ $("quality").className="msg"+(m.verified?" good":"");
+ $("quality").textContent=m.verified?"探索性保留測試優於前值基準；並非未來必然有效。":!m.sufficient?"有效驗證／測試樣本不足，不發布機器學習預測；僅顯示前值基準情境。":"未證實選定模型優於前值基準；僅顯示基準情境。";
+ $("splitInfo").textContent="驗證區："+(m.validationIndices.map(i=>rows[i].date).join("、")||"無")+"｜保留測試區："+(m.testIndices.map(i=>rows[i].date).join("、")||"無")+"。逐期向前、各區最多最近 20 筆回測。";
+ cells("models",m.board.map(r=>[r.name,fmt(r.validation),fmt(r.test),r.id===m.selected?.id?"驗證區入選":r.validation===null?"樣本／特徵不足":"候選"]));
+ $("features").textContent=m.candidateFit?.features?"驗證入選 Ridge 重新訓練所用前期特徵："+m.candidateFit.features.join("、")+"；完整配對 "+m.candidateFit.n+" 筆。":mode()?"Ridge 多元學習至少需要 24 筆完整訓練配對；內建 7 年資料不足。匯入較長時間序列即可訓練。":"Ridge 需要至少兩項有效特徵及 24 筆完整訓練配對；若入選非 Ridge，則不公布 Ridge 特徵為最終模型。";
+ plot(rows,t,m.estimate?.prediction,label);
+ $("provenance").textContent=mode()?"ISAPS Global Survey 2019–2025，沿用原站 2026-12-21 歷史資料；共 40 項療程及三個總量分類。各年分類、調查涵蓋範圍可能改變；缺值不補零。2025 各國、性別與年齡僅有不同口徑的截面資料，未當成跨期模型樣本。":"使用者本地 CSV；資料來源與時點由匯入者負責。沒有外部上傳或自動查核。";
+ report={version:"1.0",dataset:mode()?"ISAPS 原站快照 2019-2025":"local CSV",target:t,rows:rows.length,valid:n,lastDate:rows[L].date,latest,relations:top,rankings:ranks,models:m.board,selected:m.selected?.id??null,released:m.estimate?m.released.id:null,verified:m.verified,prediction:m.estimate?.prediction??null,validationDates:m.validationIndices.map(i=>rows[i].date),testDates:m.testIndices.map(i=>rows[i].date),note:"探索性結果；非因果或保證。"};
+ $("result").hidden=false;$("save").disabled=false;$("error").textContent="";
+ }catch(e){$("result").hidden=true;$("save").disabled=true;report=null;$("error").textContent=e.message}}
+ $("dataset").onchange=()=>{updateData();if(selectedData())run()};$("target").onchange=run;$("run").onclick=run;$("csv").onchange=async()=>{try{let f=$("csv").files[0];if(!f)return;if(f.size>1000000)throw Error("檔案超過 1 MB。");custom=JB.parseCSV(await f.text());updateData();run()}catch(e){custom=null;updateData();$("error").textContent=e.message}};
+ $("template").onclick=()=>download("j-bot-csv-template.csv","date,目標數值,變數A,變數B\n2024-01,,,\n2024-02,,,\n2024-03,,,\n2024-04,,,\n","text/csv;charset=utf-8");
+ $("save").onclick=()=>{if(report)download("j-bot-research-result.json",JSON.stringify(report,null,2),"application/json")};
+ updateData();run();
+})();
+</script></body></html>
