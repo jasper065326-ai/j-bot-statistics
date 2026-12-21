@@ -920,8 +920,10 @@ svg[data-hl="quant"] .sw-node[data-cat="quant"]{opacity:1}
           <div class="hkpi"><div class="v">18.7%</div><div class="k">勝率</div></div>
           <div class="hkpi"><div class="v">41 筆</div><div class="k">五條件訊號</div></div>
           <div class="hkpi"><div class="v">22 縣市</div><div class="k">地區篩選</div></div>
+          <div class="hkpi"><div class="v" style="color:#ad1457">3,520萬</div><div class="k">醫美全球療程 2025</div></div>
         </div>
         <button type="button" class="hrun-open" data-panel="quant">量化統計 →</button>
+        <button type="button" class="hrun-open" data-panel="aesthetic">醫美統計 →</button>
       </div>
 
       <div id="homeNodeView" hidden>
@@ -6147,7 +6149,8 @@ var SWARM_CATS=[
   {id:"edu",name:"育",color:"#00838f",panel:"cat-edu"},
   {id:"fun",name:"樂",color:"#2e7d32",panel:"cat-fun"},
   {id:"civic",name:"天氣・大選",color:"#6a1b9a",panel:"weather"},
-  {id:"quant",name:"量化統計",color:"#111111",panel:"quant"}
+  {id:"quant",name:"量化統計",color:"#111111",panel:"quant"},
+  {id:"aesthetic",name:"醫美統計",color:"#ad1457",panel:"aesthetic"}
 ];
 function jbSwarmSVG(opts){
   var W=opts.w,H=opts.h,cx=W/2,cy=H/2,R=Math.min(W,H)/2-(opts.modules?30:14);
@@ -6158,7 +6161,8 @@ function jbSwarmSVG(opts){
     a=rnd()*Math.PI*2;
     r=R*(0.37+0.63*Math.pow(rnd(),0.75))+(rnd()-0.5)*R*0.05;
     var rel=((a+Math.PI/2)%(Math.PI*2)+Math.PI*2)%(Math.PI*2);
-    var cat=SWARM_CATS[Math.floor((rel+Math.PI/8)/(Math.PI/4))%8];
+    var step=Math.PI*2/SWARM_CATS.length;
+    var cat=SWARM_CATS[Math.floor((rel+step/2)/step)%SWARM_CATS.length];
     pts.push({x:cx+Math.cos(a)*r,y:cy+Math.sin(a)*r,a:a,cat:cat,
       s:0.8+Math.pow(rnd(),2.6)*3.4,
       o:(0.4+rnd()*0.6).toFixed(2)});
@@ -6184,10 +6188,10 @@ function jbSwarmSVG(opts){
   out+='</g>';
   if(opts.modules){
     SWARM_CATS.forEach(function(c,j){
-      var ma=-Math.PI/2+j*Math.PI/4;
+      var ma=-Math.PI/2+j*Math.PI*2/SWARM_CATS.length;
       var lx=cx+Math.cos(ma)*(R+4),ly=cy+Math.sin(ma)*(R+4);
       lx=Math.max(34,Math.min(W-34,lx)); ly=Math.max(14,Math.min(H-6,ly));
-      var label=c.id==="quant"?"量化":c.name;
+      var label=c.id==="quant"?"量化":(c.id==="aesthetic"?"醫美":c.name);
       out+='<text x="'+lx.toFixed(0)+'" y="'+ly.toFixed(0)+'" text-anchor="middle" font-size="13" font-weight="900" paint-order="stroke" stroke="#ffffff" stroke-width="5" fill="'+c.color+'">'+label+'</text>';
     });
   }
