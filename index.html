@@ -1618,7 +1618,7 @@ svg[data-hl="ae-botox"] .sw-node[data-cat="ae-botox"],svg[data-hl="ae-ha"] .sw-n
     <div class="ae-leg">手術<i style="background:#0f766e"></i>非手術<i style="background:#d97706"></i>單位：百萬人次</div>
     <div class="ae-donuts" id="aeDonuts" aria-label="醫美甜甜圈數據"></div>
     <div class="ae-tabs" id="aeTabs" role="tablist" aria-label="醫美統計子分頁">
-      <button class="on" data-ae="years">歷年</button><button data-ae="items">品項</button><button data-ae="age">年齡層</button><button data-ae="country">國家／台灣</button><button data-ae="clinic">診所供給</button><button data-ae="gender">男女歷年</button><button data-ae="trend">趨勢品項</button><button data-ae="tech">新技術</button><button data-ae="research">研究查證</button><button data-ae="market">市場規模</button><button data-ae="device">設備卡</button>
+      <button class="on" data-ae="years">歷年</button><button data-ae="items">品項</button><button data-ae="age">年齡層</button><button data-ae="country">國家／台灣</button><button data-ae="clinic">診所供給</button><button data-ae="gender">男女歷年</button><button data-ae="trend">趨勢品項</button><button data-ae="tech">新技術</button><button data-ae="research">研究查證</button><button data-ae="market">市場規模</button><button data-ae="tourism">醫療觀光</button><button data-ae="device">設備卡</button>
     </div>
     <div class="ae-body" id="aeView"></div>
     <p class="ae-note" style="margin:0 18px 10px"><b>判定：</b>這是抽樣推估統計，不是普查；只算整形外科醫師，不含皮膚科、護理師與醫美 SPA，非手術會低估。2012 年 ISAPS 無報告，留空不補數；2013 年方法調整、2025 年市場由 32 擴大到 51 個，跨年比較要看斷點，不能只看總量漲跌。</p>
@@ -7554,21 +7554,32 @@ var homeReplay=null;
       +aeDonut("行業外貌壓力",ind.concat([["整體平均",16,"#94a3b8"]]),"29%","%")
       +'</div>'+aeNums(ind.map(function(a){return [a[0],a[1]+"%"]}))+'<div class="ae-note">整體職場平均 16%；年薪 15 萬美元以上族群 23%；千禧世代與 Z 世代各 27%，X 世代 14%。RealSelf 2023 Culture Report（YouGov 抽樣），美國職場調查，不可推論全球。來源：<a href="https://www.realself.com/news/culture-report" target="_blank" rel="noopener">RealSelf 官方</a></div>'
       +'<div class="ae-sec">高外貌敏感職業（美國勞工統計局 BLS）</div><div class="ae-k" style="grid-template-columns:repeat(2,1fr);margin:6px 0"><div><b>約 4,200</b><span>2025 年全美模特兒職位數</span></div><div><b>約 700</b><span>未來十年平均每年職缺數，競爭極激烈</span></div></div><div class="ae-note">來源：<a href="https://www.bls.gov/ooh/Sales/Models.htm" target="_blank" rel="noopener">BLS Occupational Outlook Handbook</a></div>'
-      +'<div class="ae-sec">外貌與薪資（學術研究）</div><div class="ae-k" style="grid-template-columns:repeat(2,1fr);margin:6px 0"><div><b>5%–10%</b><span>Hamermesh &amp; Biddle (AER 1994) 外貌低於平均的薪資懲罰</span></div><div><b>約 20%</b><span>Wong &amp; Penner (RSSM 2016) 整體顏值薪資溢價</span></div><div><b>約 100%</b><span>女性顏值溢價由後天儀容打理（grooming）解釋</span></div><div><b>約 50%</b><span>男性顏值溢價由後天儀容打理解釋</span></div></div><div class="ae-note">判定：影響薪資的是後天儀容打理，不是天生顏值；研究結果不是醫美療程的報酬保證。</div>';},
+      +'<div class="ae-sec">外貌與薪資（學術研究）</div><div class="ae-k" style="grid-template-columns:repeat(2,1fr);margin:6px 0"><div><b>5%–10%</b><span>Hamermesh &amp; Biddle (AER 1994) 外貌低於平均的薪資懲罰</span></div><div><b>約 20%</b><span>Wong &amp; Penner (RSSM 2016) 整體顏值薪資溢價</span></div><div><b>約 100%</b><span>女性顏值溢價由後天儀容打理（grooming）解釋</span></div><div><b>約 50%</b><span>男性顏值溢價由後天儀容打理解釋</span></div></div><div class="ae-sec">顏值溢價三大傳導機制（Mobius &amp; Rosenblat, AER 2006）</div><div class="ae-dwrap">'
+      +aeDonut("溢價傳導路徑",[["口語溝通表現",40,"#0f766e"],["雇主視覺預期",40,"#d97706"],["自信心提升",17.5,"#ad1457"]],"80%","%")
+      +'</div><div class="ae-note">控制真實工作能力後拆解：自信 15–20%、口語溝通 40%、雇主預期 40%。自信＋第一印象合計約八成。</div>'
+      +'<div class="ae-sec">療程成本基準（ASPS 2025 平均醫師費，美國）</div>'
+      +aeNums([["肉毒桿菌素（維持 3–4 個月）","USD $435・約台幣 1.4 萬"],["玻尿酸填充（維持 6–12 個月）","USD $715・約台幣 2.3 萬"],["上眼瞼手術（一次性）","USD $3,359・約台幣 10.7 萬"]])
+      +'<div class="ae-note">風險提醒：漂亮懲罰（Heilman 1979；Johnson et al. 2010）——外貌亮麗女性應徵男性化高階管理職可能被扣分；醫療沉沒成本與邊際報酬遞減，過度施作反損信任。維護費是經常性支出，不是買斷。</div>'
+      +'<div class="ae-note">判定：影響薪資的是後天儀容打理，不是天生顏值；研究結果不是醫美療程的報酬保證。</div>';},
     market:function(){
       view.innerHTML='<div class="ae-sec">市場規模金額趨勢圖（十億美元，商業機構預測）</div>'
       +aeLine([2025,2028,2031,2033,2034],[
         {name:"Grand View 全市場",color:"#0f766e",data:[98.8,null,null,240.0,null]},
         {name:"Fortune 全市場",color:"#d97706",data:[101.76,null,null,null,280.08]},
-        {name:"Fortune 設備產品",color:"#7c3aed",data:[28.49,null,null,null,89.59]}
+        {name:"Fortune 設備產品",color:"#7c3aed",data:[28.49,null,null,null,89.59]},
+        {name:"Precedence 設備醫材",color:"#65a30d",data:[29.24,null,null,null,null]}
       ],"B")
       +'<div class="ae-sec">數字（十億美元）</div>'
-      +aeNums([["Grand View：醫美醫療全市場","2025 年 98.8 → 2033 年 240.0・年複合成長率 11.9%"],["Fortune：醫美醫療全市場","2025 年 101.76 → 2034 年 280.08・年複合成長率 11.91%"],["Fortune：醫療美容設備產品","2025 年 28.49 → 2034 年 89.59・年複合成長率 13.75%"]])
+      +aeNums([["Grand View：醫美醫療全市場","2025 年 98.8 → 2033 年 240.0・年複合成長率 11.9%"],["Fortune：醫美醫療全市場","2025 年 101.76 → 2034 年 280.08・年複合成長率 11.91%"],["Fortune：醫療美容設備產品","2025 年 28.49 → 2034 年 89.59・年複合成長率 13.75%"],["Precedence：上游儀器醫材","2025 年 29.24 → 2035 年 97.17・年複合成長率 12.76%"]])
       +'<div class="ae-note">判定：三家數字差很多，是因為統計範圍不同（全市場含療程收入 vs 只算設備產品），不是誰算錯。金額預測跟 ISAPS 療程人次是兩種統計，不能相加或直接換算。趨勢線只連 2025 與預測終點，中間年份是預測路徑不是實績。來源：<a href="https://www.giiresearch.com/report/grvi2040484-aesthetic-medicine-market-size-share-trends.html" target="_blank" rel="noopener">Grand View Research</a> · <a href="https://www.fortunebusinessinsights.com/aesthetic-medicine-market-116387" target="_blank" rel="noopener">Fortune Business Insights（全市場）</a> · <a href="https://www.fortunebusinessinsights.com/industry-reports/medical-aesthetics-market-100631" target="_blank" rel="noopener">Fortune Business Insights（設備產品）</a></div>';},
     device:function(){var cards=[["Ultherapy PRIME（即時影像音波）","透打看皮下分層，可精準選 1.5／3.0／4.5 mm 三個深度；2026/08 經美國 FDA 核准用於膝蓋鬆弛，是首台獲准此部位的能量儀器；適應部位由臉頸擴及腹部、手臂與膝蓋。"],["Ellacor（微孔取皮 Micro-Coring）","用極細中空針取出微小皮膚組織，靠肌膚自然收緊；訴求免開刀改善臉部中度皺紋與鬆弛；2025/10/30 取得新版 FDA 510(k) 許可（K252752）。"],["家用醫療級光電","FDA 已許可多款家用 LED 光療、雷射／LED 生髮帽等居家器材；走向「診所做主療程、在家用許可器材維持效果」，診所與居家兩端的設備需求同步擴大。"],["外泌體（Exosomes）尚未獲准","截至 2026 年，美國 FDA 尚未核准任何外泌體醫美產品（含注射型），已發出安全警示與警告信；目前多用於微針後外用，須留意合規風險。"],["AI 3D 膚質檢測","診所導入 AI 影像，量化下垂、斑點、皺紋等老化指標，再依結果搭配「光電＋再生注射」的個人化複合療程，取代過去單一項目的制式做法。"]];
       view.innerHTML='<div class="ae-sec">新設備與新技術卡（產品與法規資訊，非 ISAPS 統計）</div>'+cards.map(function(c){
         return '<div style="border:1px solid #e5e7eb;padding:10px 12px;margin:8px 0;background:#fff"><b>'+c[0]+'</b><div class="ae-note" style="margin-top:4px">'+c[1]+'</div></div>';
       }).join("")+'<div class="ae-note">判定：設備卡是產品資訊，療程次數看「新技術」分頁的 ISAPS 統計；外泌體未獲准，不要當成已核准療程。</div>';},
+    tourism:function(){view.innerHTML='<div class="ae-sec">醫療觀光：跨境就醫甜甜圈（ISAPS 2025 海外客佔比）</div><div class="ae-dwrap">'
+      +aeDonut("海外客佔比",[["墨西哥 33.3%",33.3,"#0f766e"],["土耳其 32.4%",32.4,"#d97706"],["全球平均 15.3%",15.3,"#7c3aed"],["台灣 5.8%",5.8,"#ad1457"]],"33.3%","%")
+      +'</div>'+aeNums([["墨西哥","海外客佔比 33.3%，全球第 1，北美跨境重鎮"],["土耳其","海外客佔比 32.4%；2025 年 139.9 萬醫療觀光客、產值 30.2 億美元、人均 $2,161"],["南韓","外籍病患破 201 萬；台灣客佔 9.2% 居第 3；皮膚＋整形佔 74%"],["台灣","跨境就醫佔 5.8%，低於全球平均 15.3%，觀光外匯空間大"],["全球醫療觀光市場","2033 年看 1,262 億美元，年複合成長率 14.1%（Grand View）"]])
+      +'<div class="ae-note">來源：ISAPS Global Survey 2025、Grand View Research、韓國保健福祉部／KHIDI、土耳其 USHAŞ／TurkStat。海外客佔比是各國統計，不是同一市場的份額，甜甜圈只比高低。</div>';},
     clinic:function(){view.innerHTML='<div class="ae-sec">診所供給：不假造全球診所家數</div><div class="ae-k" style="grid-template-columns:repeat(2,1fr);margin:6px 0"><div><b>60,400</b><span>全球整形外科醫師估計（2025）</span></div><div><b>833</b><span>台灣整形外科醫師估計（全球第 16）</span></div></div>'
       +'<div class="ae-sec">療程場所甜甜圈（2025，%）</div><div class="ae-dwrap">'
       +aeDonut("台灣療程場所",[["診所／辦公室",72.3,"#ad1457"],["醫院",27.5,"#0f766e"],["獨立手術中心",0.1,"#94a3b8"]],"台灣","%")
