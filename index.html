@@ -1013,6 +1013,11 @@ body.v2{
 @media(max-width:480px){.v2 .v2-group .v2-tiles{grid-template-columns:1fr}.v2 .v2-group .v2-tile{min-height:0;flex-direction:row;align-items:baseline;gap:10px;padding:12px 34px 12px 12px}.v2 .v2-group .v2-tile:after{top:12px}}
 .v2 .v2-tile span em{font-style:normal;white-space:nowrap}
 .v2 .v2-ghead em.v2-gcount{font:700 .72rem "IBM Plex Mono",monospace;font-style:normal;color:var(--muted);background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:1px 8px}
+.v2 .v2-tile .v2-n{margin-top:auto;padding-top:6px;font:700 .74rem "IBM Plex Mono",monospace;color:var(--accent)}
+.v2 .v2-tile .v2-n.live{color:#b45309;font-family:inherit}
+.v2 .v2-tile .v2-n.none{color:#94a3b8;font-family:inherit;font-weight:500}
+.v2 .v2-ghead em.v2-gcount{color:var(--accent);background:var(--accent-soft);border-color:transparent}
+@media(max-width:480px){.v2 .v2-group .v2-tile .v2-n{margin:0 0 0 auto;padding:0;white-space:nowrap}.v2 .v2-group .v2-tile>span{flex:1 1 auto;min-width:0}}
 /* panel mode: hide homepage blocks */
 .v2.in-panel .hero>*:not(.searchbox):not(#jbStage){display:none!important}
 .v2.in-panel .hero{padding-top:20px}
@@ -7884,16 +7889,36 @@ document.getElementById("catSelect").addEventListener("change",function(){
 })();
 </script>
 <script>
-/* 首頁分組：自動計算每組分類數與總數 */
+/* 首頁分組：每組資料筆數（只算頁面內嵌的真實資料列，不估算） */
 (function(){
-  var total=0;
+  var SNAP_KEY={"cat-food":"food","cat-home":"home","cat-cloth":"cloth","cat-move":"move","cat-edu":"edu","cat-fun":"fun"};
+  /* 醫美：ISAPS 歷年全球療程 2010–2025，2012 年缺資料，共 15 筆有值 */
+  var FIXED={"aesthetic":15};
+  var LIVE={"weather":1,"election":1};
+  function count(id){
+    if(SNAP_KEY[id]&&typeof SNAPSHOTS!=="undefined"&&SNAPSHOTS[SNAP_KEY[id]]) return SNAPSHOTS[SNAP_KEY[id]].rows.length;
+    if(FIXED[id]!=null) return FIXED[id];
+    return null;
+  }
+  function fmt(n){ return n.toLocaleString("zh-TW"); }
+  var total=0, groups=0, pending=0, live=0;
   document.querySelectorAll("#homeTiles .v2-group").forEach(function(g){
-    var n=g.querySelectorAll(".v2-tile").length; total+=n;
-    var c=g.querySelector(".v2-gcount"); if(c) c.textContent=n+" 類";
+    groups++; var sum=0, none=0, lv=0;
+    g.querySelectorAll(".v2-tile").forEach(function(t){
+      var id=t.getAttribute("data-panel"), n=count(id), tag=t.querySelector(".v2-n");
+      if(!tag){ tag=document.createElement("small"); tag.className="v2-n"; t.appendChild(tag); }
+      if(n!=null){ sum+=n; tag.textContent=fmt(n)+" 筆"; }
+      else if(LIVE[id]){ lv++; tag.textContent="即時抓取"; tag.classList.add("live"); }
+      else { none++; tag.textContent="尚未接資料"; tag.classList.add("none"); }
+    });
+    total+=sum; pending+=none; live+=lv;
+    var c=g.querySelector(".v2-gcount");
+    if(c){ c.textContent=fmt(sum)+" 筆";
+      var extra=[]; if(lv) extra.push(lv+" 類即時抓取未計入"); if(none) extra.push(none+" 類尚未接資料");
+      c.title=extra.length?extra.join("，"):"全部為內嵌官方快照"; }
   });
-  var groups=document.querySelectorAll("#homeTiles .v2-group").length;
   var h=document.querySelector(".v2-sec span");
-  if(h) h.textContent="依主題分 "+groups+" 組・共 "+total+" 類・點選直達圖表分析";
+  if(h) h.textContent="依主題分 "+groups+" 組・內嵌資料共 "+fmt(total)+" 筆"+(live?"・"+live+" 類即時抓取未計入":"")+(pending?"・"+pending+" 類尚未接資料":"");
 })();
 </script>
 </body>
