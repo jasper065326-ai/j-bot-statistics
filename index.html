@@ -934,7 +934,6 @@ svg[data-hl="ae-botox"] .sw-node[data-cat="ae-botox"],svg[data-hl="ae-ha"] .sw-n
       <div class="hrun-head">
         <div class="hrun-tabs" role="tablist" aria-label="首頁面板切換">
           <button type="button" class="on" id="hrunTabRing" role="tab" aria-selected="true"><b>圓環</b><span>RING</span></button>
-          <button type="button" id="hrunTabNode" role="tab" aria-selected="false"><b>節點</b><span>NODES</span></button>
         </div>
         <span class="hrun-note" id="hrunNote">示意・非真實代理</span>
       </div>
@@ -7329,18 +7328,18 @@ var homeReplay=null;
     });
   }
 
-  function setTab(node){
+  function setTab(node){ node=false;
     $("hrunTabRing").classList.toggle("on",!node);
-    $("hrunTabNode").classList.toggle("on",node);
+    var _tn=$("hrunTabNode"); if(_tn) _tn.classList.toggle("on",node);
     $("hrunTabRing").setAttribute("aria-selected",node?"false":"true");
-    $("hrunTabNode").setAttribute("aria-selected",node?"true":"false");
+    if(_tn) _tn.setAttribute("aria-selected",node?"true":"false");
     $("homeRingView").hidden=node;
     $("homeNodeView").hidden=!node;
     $("hrunNote").textContent=node?"彰化機車・官方快照":"示意・非真實代理";
     if(node) nodeRun(); else ringRun();
   }
   $("hrunTabRing").addEventListener("click",function(){ setTab(false); });
-  $("hrunTabNode").addEventListener("click",function(){ setTab(true); });
+  
   $("hnRun").addEventListener("click",function(ev){
     ev.stopPropagation();
     if(!nodeRunning) nodeRun();
