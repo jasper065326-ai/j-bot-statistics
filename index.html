@@ -864,6 +864,7 @@ svg[data-hl="fun"] .sw-node[data-cat="fun"],
 svg[data-hl="civic"] .sw-node[data-cat="civic"],
 svg[data-hl="quant"] .sw-node[data-cat="quant"],
 svg[data-hl="aesthetic"] .sw-node[data-cat="aesthetic"]{opacity:1}
+svg[data-hl="ae-botox"] .sw-node[data-cat="ae-botox"],svg[data-hl="ae-ha"] .sw-node[data-cat="ae-ha"],svg[data-hl="ae-eyelid"] .sw-node[data-cat="ae-eyelid"],svg[data-hl="ae-lipo"] .sw-node[data-cat="ae-lipo"],svg[data-hl="ae-breast"] .sw-node[data-cat="ae-breast"],svg[data-hl="ae-tight"] .sw-node[data-cat="ae-tight"],svg[data-hl="ae-hair"] .sw-node[data-cat="ae-hair"],svg[data-hl="ae-lift"] .sw-node[data-cat="ae-lift"],svg[data-hl="ae-other"] .sw-node[data-cat="ae-other"]{opacity:1}
 /* 骰子實驗室：次數選擇、跑動計數、髮絲線表格 */
 .dice-lab{color:#888;font-size:.85rem;align-self:center}
 .dice-sep{width:1px;background:var(--line);align-self:stretch;margin:2px 0}
@@ -921,7 +922,7 @@ svg[data-hl="aesthetic"] .sw-node[data-cat="aesthetic"]{opacity:1}
       <div id="homeStage"></div>
 
       <div id="homeRingView">
-        <div class="swarm-head"><span>● SWARM SCAN ● 全市場掃描示意圖</span><span class="grey">示意・非真實代理</span></div><div id="homeRing" aria-label="蜂群掃描示意圓環，中央 6,057 筆回測"></div><div class="swarm-cats" id="homeSwarmLegend" role="group" aria-label="圓環分類圖例"></div><p class="swarm-cats-note">節點依分類著色（示意）・點圖例高亮該類、再點取消・長按直達模組</p><button type="button" id="ringSpinBtn" hidden>▶ 讓甜甜圈轉</button>
+        <div class="swarm-head"><span>● SWARM SCAN ● 全市場掃描示意圖</span><span class="grey">示意・非真實代理</span></div><div id="homeRing" aria-label="蜂群掃描示意圓環，中央 6,057 筆回測"></div><div class="swarm-cats" id="homeSwarmLegend" role="group" aria-label="圓環分類圖例"></div><p class="swarm-cats-note">節點依分類著色（示意）・點圖例高亮該類、再點取消・長按直達模組</p><button type="button" id="ringSpinBtn" hidden>▶ 讓甜甜圈轉</button><div id="homeAeTrend" hidden></div>
         <div class="hkpis">
           <div class="hkpi"><div class="v green">−1.08%</div><div class="k">波段期望值</div></div>
           <div class="hkpi"><div class="v">18.7%</div><div class="k">勝率</div></div>
@@ -6170,6 +6171,7 @@ var SWARM_CATS=[
   {id:"aesthetic",name:"醫美統計",color:"#ad1457",panel:"aesthetic"}
 ];
 function jbSwarmSVG(opts){
+  var CATS=opts.cats||SWARM_CATS;
   var W=opts.w,H=opts.h,cx=W/2,cy=H/2,R=Math.min(W,H)/2-(opts.modules?30:14);
   var seed=20261219;
   function rnd(){seed=(seed*1103515245+12345)%2147483648;return seed/2147483648;}
@@ -6178,8 +6180,15 @@ function jbSwarmSVG(opts){
     a=rnd()*Math.PI*2;
     r=R*(0.37+0.63*Math.pow(rnd(),0.75))+(rnd()-0.5)*R*0.05;
     var rel=((a+Math.PI/2)%(Math.PI*2)+Math.PI*2)%(Math.PI*2);
-    var step=Math.PI*2/SWARM_CATS.length;
-    var cat=SWARM_CATS[Math.floor((rel+step/2)/step)%SWARM_CATS.length];
+    var cat;
+    if(opts.weighted){
+      var tot=CATS.reduce(function(x,c){return x+(c.value||0)},0),acc=0,frac=rel/(Math.PI*2);
+      cat=CATS[CATS.length-1];
+      for(var ci=0;ci<CATS.length;ci++){acc+=(CATS[ci].value||0)/tot;if(frac<=acc){cat=CATS[ci];break;}}
+    }else{
+      var step=Math.PI*2/CATS.length;
+      cat=CATS[Math.floor((rel+step/2)/step)%CATS.length];
+    }
     pts.push({x:cx+Math.cos(a)*r,y:cy+Math.sin(a)*r,a:a,cat:cat,
       s:0.8+Math.pow(rnd(),2.6)*3.4,
       o:(0.4+rnd()*0.6).toFixed(2)});
@@ -6204,17 +6213,25 @@ function jbSwarmSVG(opts){
   }
   out+='</g>';
   if(opts.modules){
-    SWARM_CATS.forEach(function(c,j){
-      var ma=-Math.PI/2+j*Math.PI*2/SWARM_CATS.length;
+    var totV=CATS.reduce(function(x,c){return x+(c.value||0)},0),accV=0;
+    CATS.forEach(function(c,j){
+      var ma;
+      if(opts.weighted){var mid=(accV+(c.value||0)/2)/totV;accV+=c.value||0;ma=-Math.PI/2+mid*Math.PI*2;}
+      else ma=-Math.PI/2+j*Math.PI*2/CATS.length;
       var lx=cx+Math.cos(ma)*(R+4),ly=cy+Math.sin(ma)*(R+4);
       lx=Math.max(34,Math.min(W-34,lx)); ly=Math.max(14,Math.min(H-6,ly));
-      var label=c.id==="quant"?"量化":(c.id==="aesthetic"?"醫美":c.name);
+      var label=c.label||(c.id==="quant"?"量化":(c.id==="aesthetic"?"醫美":c.name));
       out+='<text x="'+lx.toFixed(0)+'" y="'+ly.toFixed(0)+'" text-anchor="middle" font-size="13" font-weight="900" paint-order="stroke" stroke="#ffffff" stroke-width="5" fill="'+c.color+'">'+label+'</text>';
     });
   }
   /* 中央白孔 */
   out+='<circle cx="'+cx+'" cy="'+cy+'" r="'+(R*0.34).toFixed(0)+'" fill="#ffffff"/>';
-  if(opts.center==="6057"){
+  if(opts.centerCustom){
+    out+='<rect x="'+(cx-92)+'" y="'+(cy-44)+'" width="184" height="94" rx="47" fill="#ffffff"/>'+
+      '<text x="'+cx+'" y="'+(cy-4)+'" text-anchor="middle" font-size="34" font-weight="900" fill="#ad1457" font-family="IBM Plex Mono,monospace">'+opts.centerCustom[0]+'</text>'+
+      '<text x="'+cx+'" y="'+(cy+20)+'" text-anchor="middle" font-size="13" font-weight="700" fill="#555555">'+opts.centerCustom[1]+'</text>'+
+      '<text x="'+cx+'" y="'+(cy+40)+'" text-anchor="middle" font-size="11" letter-spacing="2" fill="#999999">'+opts.centerCustom[2]+'</text>';
+  }else if(opts.center==="6057"){
     out+='<rect x="'+(cx-92)+'" y="'+(cy-44)+'" width="184" height="94" rx="47" fill="#ffffff"/>'+
       '<text x="'+cx+'" y="'+(cy-4)+'" text-anchor="middle" font-size="40" font-weight="900" fill="#111111" font-family="IBM Plex Mono,monospace">6,057</text>'+
       '<text x="'+cx+'" y="'+(cy+20)+'" text-anchor="middle" font-size="13" font-weight="700" fill="#555555">筆回測・−1.08%/次</text>'+
@@ -6225,10 +6242,10 @@ function jbSwarmSVG(opts){
   return out+'</svg>';
 }
 /* 圖例：點選高亮該類節點（其他變淡）、再點取消；長按 600ms 直達該類模組 */
-function jbSwarmLegend(elId,wrapId){
+function jbSwarmLegend(elId,wrapId,cats,onCatClick){
   var el=$(elId),wrap=$(wrapId);
   if(!el||!wrap) return;
-  el.innerHTML=SWARM_CATS.map(function(c){
+  el.innerHTML=(cats||SWARM_CATS).map(function(c){
     return '<button type="button" data-cat="'+c.id+'" data-panel-go="'+c.panel+'" aria-pressed="false">'+
       '<i style="background:'+c.color+'"></i>'+c.name+'</button>';
   }).join("");
@@ -6247,6 +6264,7 @@ function jbSwarmLegend(elId,wrapId){
     btn.addEventListener("contextmenu",function(e){e.preventDefault();});
     btn.addEventListener("click",function(){
       if(longFired){longFired=false;return;}
+      if(onCatClick&&onCatClick(btn.getAttribute("data-cat"))) return;
       var svg=wrap.querySelector("svg"); if(!svg) return;
       var cat=btn.getAttribute("data-cat");
       var on=svg.getAttribute("data-hl")===cat;
@@ -6438,7 +6456,8 @@ function jbGo(e){
   if(e.place&&typeof jbSetSelection==="function"){
     jbPlace.region=e.place.region; jbPlace.county=e.place.county; jbSyncBars();
   }
-  showPanel(e.p,true);
+  if(e.p==="aesthetic"&&window.jbShowAestheticRing) window.jbShowAestheticRing();
+  else showPanel(e.p,true);
   jbStage(st,2);
   setTimeout(function(){ jbStage(st,4); setTimeout(function(){ st.hidden=true; },450); },160);
 }
@@ -7171,8 +7190,69 @@ var homeReplay=null;
     return jbSwarmSVG({w:460,h:430,nodes:950,links:760,center:"6057",modules:true,
       label:"蜂群掃描示意圓環，中央 6,057 筆回測（示意，非真實代理）"});
   }
-  $("homeRing").innerHTML=homeRingSVG();
-  jbSwarmLegend("homeSwarmLegend","homeRing");
+  var AE_CATS=[
+    {id:"ae-botox",name:"肉毒 733萬・20.8%",label:"肉毒",color:"#ad1457",value:733.4,panel:"aesthetic"},
+    {id:"ae-ha",name:"玻尿酸 474萬・13.5%",label:"玻尿酸",color:"#7c3aed",value:473.8,panel:"aesthetic"},
+    {id:"ae-eyelid",name:"眼瞼 246萬・7.0%",label:"眼瞼",color:"#0f766e",value:245.8,panel:"aesthetic"},
+    {id:"ae-lipo",name:"抽脂 185萬・5.3%",label:"抽脂",color:"#d97706",value:185.0,panel:"aesthetic"},
+    {id:"ae-breast",name:"隆乳 162萬・4.6%",label:"隆乳",color:"#2563eb",value:162.3,panel:"aesthetic"},
+    {id:"ae-tight",name:"緊膚 153萬・4.3%",label:"緊膚",color:"#65a30d",value:152.9,panel:"aesthetic"},
+    {id:"ae-hair",name:"除毛 115萬・3.3%",label:"除毛",color:"#0891b2",value:115.0,panel:"aesthetic"},
+    {id:"ae-lift",name:"提乳 114萬・3.3%",label:"提乳",color:"#c026d3",value:114.4,panel:"aesthetic"},
+    {id:"ae-other",name:"其他品項 1,338萬・38.0%",label:"其他",color:"#94a3b8",value:1337.8,panel:"aesthetic"}
+  ];
+  function aeTrendSVG(){
+    var yrs=[2010,2011,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025];
+    var tot=[14.1,14.7,23.5,20.2,21.7,23.6,23.4,23.3,25.0,24.5,30.4,33.9,35.0,38.0,35.2];
+    var surg=[6.7,6.4,11.6,9.7,9.6,10.4,10.8,10.6,11.4,10.1,12.8,15.0,15.8,17.4,17.9];
+    var non=[7.4,8.3,11.9,10.6,12.1,13.2,12.6,12.7,13.6,14.4,17.6,18.9,19.2,20.5,17.3];
+    var W=640,H=220,P=36,max=42;
+    function line(data,color,name){
+      var pts=data.map(function(v,i){return (P+i*(W-2*P)/(data.length-1)).toFixed(0)+","+(H-28-v/max*(H-56)).toFixed(0)}).join(" ");
+      var dots=data.map(function(v,i){return '<circle cx="'+(P+i*(W-2*P)/(data.length-1)).toFixed(0)+'" cy="'+(H-28-v/max*(H-56)).toFixed(0)+'" r="3" fill="'+color+'"/>'}).join("");
+      return '<polyline points="'+pts+'" fill="none" stroke="'+color+'" stroke-width="2.5"/>'+dots;
+    }
+    var labels=yrs.map(function(y,i){return i%2===0||i===yrs.length-1?'<text x="'+(P+i*(W-2*P)/(yrs.length-1)).toFixed(0)+'" y="'+(H-8)+'" text-anchor="middle" font-size="10" fill="#888">'+y+'</text>':""}).join("");
+    return '<div class="swarm-head" style="margin-top:10px"><span>醫美全球趨勢圖 2010–2025（百萬人次，ISAPS）</span></div>'
+      +'<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto" role="img" aria-label="醫美全球歷年趨勢圖">'
+      +line(tot,"#111111")+line(surg,"#0f766e")+line(non,"#d97706")+labels+'</svg>'
+      +'<p class="swarm-cats-note">黑=總量 35.2M・綠=手術 17.9M（50.8%）・橘=非手術 17.3M（49.2%）。2012 年無報告不補數；2025 年市場由 32 擴大到 51 個。</p>'
+      +'<button type="button" class="hrun-open" id="aeFullBtn">看全部醫美數據（品項／年齡／國家）→</button>'
+      +'<button type="button" class="hrun-open" id="aeBackBtn">← 回全市場甜甜圈</button>';
+  }
+  var aeMode=false;
+  function setRingMode(ae){
+    aeMode=ae;
+    var head=document.querySelector("#homeRingView .swarm-head span");
+    if(ae){
+      $("homeRing").innerHTML=jbSwarmSVG({w:460,h:430,nodes:950,links:760,modules:true,weighted:true,cats:AE_CATS,
+        centerCustom:["3,520萬","全球療程・手術 50.8%","ISAPS 2025"],
+        label:"醫美甜甜圈，各品項占比，中央 3,520 萬全球療程"});
+      jbSwarmLegend("homeSwarmLegend","homeRing",AE_CATS);
+      if(head) head.textContent="● 醫美甜甜圈 ● 各品項占比（2025，ISAPS）";
+      var tr=$("homeAeTrend"); tr.hidden=false; tr.innerHTML=aeTrendSVG();
+      $("aeFullBtn").addEventListener("click",function(){ showPanel("aesthetic",true); });
+      $("aeBackBtn").addEventListener("click",function(){ setRingMode(false); });
+    }else{
+      $("homeRing").innerHTML=homeRingSVG();
+      jbSwarmLegend("homeSwarmLegend","homeRing",null,function(cat){
+        if(cat==="aesthetic"){ setRingMode(true); return true; }
+        return false;
+      });
+      if(head) head.textContent="● SWARM SCAN ● 全市場掃描示意圖";
+      $("homeAeTrend").hidden=true;
+    }
+  }
+  window.jbShowAestheticRing=function(){
+    document.querySelectorAll("section.panel").forEach(function(sec){ sec.hidden=true; });
+    setTab(false);
+    setRingMode(true);
+    panel.scrollIntoView({behavior:"smooth",block:"start"});
+  };
+  setRingMode(false);
+  document.querySelectorAll('[data-panel="aesthetic"]').forEach(function(b){
+    b.addEventListener("click",function(ev){ ev.stopImmediatePropagation(); ev.preventDefault(); window.jbShowAestheticRing(); },true);
+  });
   /* 手機開「減少動態效果」時甜甜圈會停：給使用者親自按的播放鈕，不用改手機設定 */
   if(reduced){
     var spinBtn=$("ringSpinBtn");
