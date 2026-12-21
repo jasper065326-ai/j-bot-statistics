@@ -1002,6 +1002,15 @@ body.v2{
 .v2 .v2-back{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;margin-bottom:14px;
   background:var(--surface2);border:1px solid var(--line);color:var(--ink);font-size:.86rem;font-weight:700;cursor:pointer}
 .v2 footer{margin-top:36px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:.84rem}
+.v2 .v2-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px}
+.v2 .v2-group{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:var(--shadow)}
+.v2 .v2-ghead{display:flex;align-items:baseline;gap:8px;margin:0 2px 10px}
+.v2 .v2-ghead i{font:700 .7rem "IBM Plex Mono",monospace;font-style:normal;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:2px 7px}
+.v2 .v2-ghead b{font-size:1rem;font-weight:900}
+.v2 .v2-ghead span{margin-left:auto;font-size:.78rem;color:var(--muted)}
+.v2 .v2-group .v2-tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.v2 .v2-group .v2-tile{box-shadow:none;background:var(--surface2);min-height:88px;padding:13px 12px 12px}
+@media(max-width:480px){.v2 .v2-group .v2-tiles{grid-template-columns:1fr}.v2 .v2-group .v2-tile{min-height:0;flex-direction:row;align-items:baseline;gap:10px;padding:12px 34px 12px 12px}.v2 .v2-group .v2-tile:after{top:12px}}
 /* panel mode: hide homepage blocks */
 .v2.in-panel .hero>*:not(.searchbox):not(#jbStage){display:none!important}
 .v2.in-panel .hero{padding-top:20px}
@@ -1093,20 +1102,36 @@ body.v2{
       </select>
     </div>
 
-    <div class="v2-sec"><h2>統計分類</h2><span>點選分類直達圖表分析</span></div>
-    <div class="v2-tiles" id="homeTiles">
-      <button type="button" class="v2-tile" data-panel="population"><i>01</i><b>人口</b><span>人口結構與變化</span></button>
-      <button type="button" class="v2-tile" data-panel="cat-food"><i>02</i><b>物價</b><span>食品物價・主計總處</span></button>
-      <button type="button" class="v2-tile" data-panel="cat-home"><i>03</i><b>房價</b><span>住宅價格指數・內政部</span></button>
-      <button type="button" class="v2-tile" data-panel="cat-move"><i>04</i><b>交通</b><span>臺鐵客運量・機車汽車</span></button>
-      <button type="button" class="v2-tile" data-panel="cat-edu"><i>05</i><b>教育</b><span>學校與學生數・教育部</span></button>
-      <button type="button" class="v2-tile" data-panel="cat-fun"><i>06</i><b>觀光</b><span>來臺旅客・觀光署</span></button>
-      <button type="button" class="v2-tile" data-panel="cat-cloth"><i>07</i><b>零售</b><span>服飾零售・經濟部</span></button>
-      <button type="button" class="v2-tile" data-panel="work"><i>08</i><b>工作・薪資</b><span>就業與薪資</span></button>
-      <button type="button" class="v2-tile" data-panel="industry"><i>09</i><b>產業・經濟</b><span>產業與總體經濟</span></button>
-      <button type="button" class="v2-tile" data-panel="aesthetic"><i>10</i><b>健康・醫美</b><span>全球療程・ISAPS</span></button>
-      <button type="button" class="v2-tile" data-panel="weather"><i>11</i><b>環境・天氣</b><span>溫度降雨・空氣品質</span></button>
-      <button type="button" class="v2-tile" data-panel="election"><i>12</i><b>社會・大選</b><span>中選會得票</span></button>
+    <div class="v2-sec"><h2>統計分類</h2><span>依主題分 4 組・點選直達圖表分析</span></div>
+    <div class="v2-groups" id="homeTiles">
+      <div class="v2-group"><div class="v2-ghead"><i>01</i><b>民生消費</b><span>每天花的錢</span></div>
+        <div class="v2-tiles">
+          <button type="button" class="v2-tile" data-panel="cat-food"><b>物價</b><span>食品物價・主計總處</span></button>
+          <button type="button" class="v2-tile" data-panel="cat-home"><b>房價</b><span>內政部房價指數</span></button>
+          <button type="button" class="v2-tile" data-panel="cat-cloth"><b>零售</b><span>服飾零售・經濟部</span></button>
+        </div>
+      </div>
+      <div class="v2-group"><div class="v2-ghead"><i>02</i><b>人口與工作</b><span>人、學校與薪資</span></div>
+        <div class="v2-tiles">
+          <button type="button" class="v2-tile" data-panel="population"><b>人口</b><span>人口結構與變化</span></button>
+          <button type="button" class="v2-tile" data-panel="cat-edu"><b>教育</b><span>學生數・教育部</span></button>
+          <button type="button" class="v2-tile" data-panel="work"><b>工作・薪資</b><span>就業與薪資</span></button>
+        </div>
+      </div>
+      <div class="v2-group"><div class="v2-ghead"><i>03</i><b>經濟與移動</b><span>產業、交通與旅遊</span></div>
+        <div class="v2-tiles">
+          <button type="button" class="v2-tile" data-panel="industry"><b>產業・經濟</b><span>產業與總體經濟</span></button>
+          <button type="button" class="v2-tile" data-panel="cat-move"><b>交通</b><span>臺鐵運量・車輛</span></button>
+          <button type="button" class="v2-tile" data-panel="cat-fun"><b>觀光</b><span>來臺旅客・觀光署</span></button>
+        </div>
+      </div>
+      <div class="v2-group"><div class="v2-ghead"><i>04</i><b>健康、環境與社會</b><span>身體、天氣與選舉</span></div>
+        <div class="v2-tiles">
+          <button type="button" class="v2-tile" data-panel="aesthetic"><b>健康・醫美</b><span>全球療程・ISAPS</span></button>
+          <button type="button" class="v2-tile" data-panel="weather"><b>環境・天氣</b><span>溫度降雨・空氣品質</span></button>
+          <button type="button" class="v2-tile" data-panel="election"><b>社會・大選</b><span>中選會得票</span></button>
+        </div>
+      </div>
     </div>
     <div class="v2-sec"><h2>全市場掃描</h2><span>分類色扇區・點圖例高亮</span></div>
     <!-- 首頁跑動面板：圓環預設直接顯示，不用搜尋、不用打「節點」 -->
