@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:,">
-<title>J Bot 原型 — 量化研究與查證引擎</title>
+<title>J Bot 統計 — 台灣統計查證引擎</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -898,14 +898,174 @@ svg[data-hl="ae-botox"] .sw-node[data-cat="ae-botox"],svg[data-hl="ae-ha"] .sw-n
 .hrun-head{display:none!important}.swarm-head{margin-top:14px}
 .hdata{margin-top:14px;text-align:left}.hdata h4{margin:14px 0 8px;font-size:.95rem}.hbar{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:.9rem}.hbar span{min-width:52px}.hbar i{display:block;height:18px;background:#ad1457}.hpoint{color:#444;font-size:.92rem;line-height:1.6;margin:12px 0 0}
 .hcores{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.hcores div{border:1.5px solid #bbb;padding:10px 12px}.hcores b{display:block;font-size:1.05rem}.hcores span{color:#666;font-size:.88rem}
+
+/* ===================== V2 全新改版（2026-12-21） ===================== */
+body.v2{
+  --bg:#f4f5f7;--surface:#fff;--surface2:#f8f9fb;--ink:#0f172a;--muted:#64748b;--line:#e3e7ee;
+  --accent:#1d4ed8;--accent-soft:#eaf0ff;--teal:#1d4ed8;--teal-soft:#eaf0ff;
+  --up:#d32f2f;--down:#15803d;--radius:14px;
+  --shadow:0 1px 2px rgba(15,23,42,.05),0 4px 16px rgba(15,23,42,.05);
+  background:var(--bg);color:var(--ink);line-height:1.6;
+}
+.v2 .app{display:block}
+.v2 .wrap{max-width:1040px;margin:0 auto;padding:0 20px 64px}
+@media(min-width:1024px){
+  .v2 .app{display:block;padding-left:264px}
+  .v2 .side{position:fixed!important;left:0;top:0;bottom:0;width:264px;height:auto!important;z-index:30}
+  .v2 .wrap{width:100%;padding:0 36px 72px}
+}
+/* sidebar */
+.v2 .side{position:sticky;top:0;height:100vh;overflow-y:auto;background:#0f172a;color:#cbd5e1;
+  padding:20px 14px 24px;display:none;flex-direction:column;gap:10px;scrollbar-width:thin}
+@media(min-width:1024px){.v2 .side{display:flex}.v2 #jbMenuBtn{display:none}.v2 #jbSearch{padding-right:16px}}
+.v2 .side-brand{display:flex;align-items:center;gap:10px;background:none!important;border:none!important;
+  color:#fff;padding:4px 6px 14px;cursor:pointer;text-align:left;border-bottom:1px solid #1e293b!important;width:100%}
+.v2 .side-brand>b{width:36px;height:36px;border-radius:10px!important;background:var(--accent);display:grid;place-items:center;
+  font-size:1.1rem;font-weight:900;flex:none;border-radius:10px}
+.v2 .side-brand span{display:flex;flex-direction:column;font-weight:900;font-size:1rem;line-height:1.25}
+.v2 .side-brand em{font-style:normal;font-weight:500;font-size:.74rem;color:#94a3b8}
+.v2 #allMenu{display:block!important;position:static;max-width:none;margin:0;background:none;border:none;box-shadow:none;padding:0}
+.v2 #allMenu h3{color:#64748b;font-size:.7rem;letter-spacing:.14em;margin:16px 8px 4px;text-decoration:none}
+.v2 #allMenu .mgrid{display:flex;flex-direction:column;gap:1px}
+.v2 #allMenu button{display:flex;align-items:baseline;gap:8px;width:100%;background:none;border:none;
+  border-radius:8px!important;padding:8px 10px;color:#e2e8f0;cursor:pointer;min-height:38px}
+.v2 #allMenu button b{font-size:.9rem;font-weight:600;color:inherit;text-decoration:none!important}
+.v2 #allMenu button span{margin-left:auto;font-size:.72rem;color:#64748b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46%}
+.v2 #allMenu button:hover{background:#1e293b}
+.v2 #allMenu button.active{background:var(--accent);color:#fff}
+.v2 #allMenu button.active span{color:#c7d2fe}
+.v2 .side-foot{margin-top:auto;padding:16px 8px 0;font-size:.72rem;color:#64748b;border-top:1px solid #1e293b}
+.v2 .side-scrim{display:none}
+/* mobile drawer */
+@media(max-width:1023px){
+  .v2 .side:has(#allMenu:not([hidden])){display:flex;position:fixed;left:0;top:0;bottom:0;width:min(86vw,320px);z-index:60;
+    box-shadow:0 0 40px rgba(0,0,0,.35)}
+  .v2:has(#allMenu:not([hidden])) .side-scrim{display:block;position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:55}
+}
+/* hero */
+.v2 .hero{text-align:left;padding:34px 0 6px}
+.v2 .v2-kicker{margin:0 0 6px;font:700 .72rem/1 "IBM Plex Mono",monospace;letter-spacing:.2em;color:var(--accent)}
+.v2 .hero h1{font-size:clamp(2.1rem,6vw,3.2rem);font-weight:900;letter-spacing:-.01em;margin:0;color:var(--ink)}
+.v2 .hero h1 .hl{color:var(--accent)}
+.v2 .hero .dice{margin:8px 0 0;color:var(--muted);font-size:1rem;max-width:40em}
+.v2 .v2-cores{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.v2 .v2-cores span{display:inline-flex;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--line);
+  border-radius:999px;padding:5px 12px 5px 6px;font-size:.84rem;font-weight:700}
+.v2 .v2-cores b{font:700 .7rem "IBM Plex Mono",monospace;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:2px 7px}
+/* search */
+.v2 .searchbox{margin:22px 0 0;max-width:none}
+.v2 #jbSearch{height:54px;border:1px solid var(--line);border-radius:var(--radius);background:#fff;
+  box-shadow:var(--shadow);font-size:1.02rem;padding-left:50px}
+.v2 #jbSearch:focus{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.v2 .searchbox .sicon{top:27px;stroke:#94a3b8}
+.v2 #jbMenuBtn{top:7px;right:7px;width:40px;height:40px;border-radius:10px!important;background:var(--ink);color:#fff}
+.v2 #jbResults{top:60px;border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 12px 32px rgba(15,23,42,.14);overflow:hidden}
+.v2 .catselect{display:none}
+/* section heads + tiles */
+.v2 .v2-sec{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:30px 0 12px;flex-wrap:wrap}
+.v2 .v2-sec h2{margin:0;font-size:1.12rem;font-weight:900}
+.v2 .v2-sec span{color:var(--muted);font-size:.84rem}
+.v2 .v2-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.v2 .v2-tile{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;
+  background:var(--surface);border:1px solid var(--line)!important;border-radius:var(--radius)!important;
+  padding:16px 16px 14px;min-height:104px;cursor:pointer;box-shadow:var(--shadow);transition:transform .15s,border-color .15s}
+.v2 .v2-tile i{font:700 .7rem "IBM Plex Mono",monospace;font-style:normal;color:#94a3b8}
+.v2 .v2-tile b{font-size:1.02rem;font-weight:900;color:var(--ink)}
+.v2 .v2-tile span{font-size:.8rem;color:var(--muted)}
+.v2 .v2-tile:after{content:"→";position:absolute;right:14px;top:14px;color:#cbd5e1;font-weight:900;transition:color .15s,transform .15s}
+.v2 .v2-tile:hover{transform:translateY(-2px);border-color:var(--accent)!important}
+.v2 .v2-tile:hover:after{color:var(--accent);transform:translateX(2px)}
+@media(prefers-reduced-motion:reduce){.v2 .v2-tile,.v2 .v2-tile:after{transition:none}.v2 .v2-tile:hover{transform:none}}
+@media(max-width:480px){.v2 .v2-tiles{grid-template-columns:1fr 1fr}.v2 .v2-tile{min-height:92px;padding:13px}}
+/* home ring panel */
+.v2 .home-run{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:16px 18px 18px;margin-top:0}
+.v2 .hkpis,.v2 .metrics,.v2 .gauges,.v2 .cores{border:none;gap:10px}
+.v2 .hkpi,.v2 .metric,.v2 .gauge,.v2 .core{border:1px solid var(--line);border-radius:12px;background:var(--surface2)}
+.v2 .hkpi .v,.v2 .metric .v,.v2 .gauge .v{font-family:"IBM Plex Mono",monospace;font-weight:700}
+.v2 .metric .v.up{color:var(--up)}.v2 .metric .v.down{color:var(--down)}
+.v2 .hrun-open{border-radius:10px!important;border:1px solid var(--ink)}
+/* panels */
+.v2 section.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);
+  padding:22px 24px 26px;margin-top:24px;scroll-margin-top:16px}
+@media(max-width:600px){.v2 section.card{padding:18px 16px 22px;border-radius:14px}}
+.v2 section.card h2{font-size:1.45rem;font-weight:900;letter-spacing:-.01em}
+.v2 section.card .sub{color:var(--muted)}
+.v2 .chartbox{border:1px solid var(--line);border-radius:12px;padding:12px 14px 8px;background:#fff}
+.v2 .verdict{border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px}
+.v2 .verdict.warn{border-left-color:#b45309}.v2 .verdict.bad{border-left-color:var(--up)}
+.v2 details.fold,.v2 .datasummary,.v2 .rules,.v2 .statusline,.v2 .err{border-radius:12px}
+.v2 button{border-radius:10px!important}
+.v2 button.primary{background:var(--ink);border-color:var(--ink)}
+.v2 textarea,.v2 input[type=text],.v2 input[type=number],.v2 input[type=date],.v2 input[type=password],.v2 select{border-radius:10px;border-color:#d5dbe4}
+.v2 textarea:focus,.v2 input:focus,.v2 select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.v2 a{color:var(--accent)}
+.v2 .v2-back{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;margin-bottom:14px;
+  background:var(--surface2);border:1px solid var(--line);color:var(--ink);font-size:.86rem;font-weight:700;cursor:pointer}
+.v2 footer{margin-top:36px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:.84rem}
+/* panel mode: hide homepage blocks */
+.v2.in-panel .hero>*:not(.searchbox):not(#jbStage){display:none!important}
+.v2.in-panel .hero{padding-top:20px}
+.v2.in-panel .hero .searchbox{margin-top:0}
 </style>
 </head>
-<body>
+<body class="v2">
+<div class="app">
+<aside class="side" id="jbSide" aria-label="側邊導覽">
+  <button type="button" class="side-brand" id="sideBrand"><b>J</b><span>J Bot 統計<em>量化研究與查證引擎</em></span></button>
+    <nav id="allMenu" hidden aria-label="全部統計選單">
+      <h3>衣食住行育樂</h3>
+      <div class="mgrid">
+        <button data-panel="cat-cloth"><b>衣・服飾零售</b><span>經濟部</span></button>
+        <button data-panel="cat-food"><b>食・食品物價</b><span>主計總處</span></button>
+        <button data-panel="agri"><b>台灣農業</b><span>高麗菜價格</span></button>
+        <button data-panel="cat-home"><b>住・房價</b><span>內政部指數</span></button>
+        <button data-panel="air"><b>空氣污染</b><span>PM2.5・AQI</span></button>
+        <button data-panel="noise"><b>噪音</b><span>夜間標準</span></button>
+        <button data-panel="cat-move"><b>行・交通運量</b><span>臺鐵客運量</span></button>
+        <button data-panel="vehicles"><b>機車汽車登記</b><span>公路局</span></button>
+        <button data-panel="ev"><b>電動車</b><span>登記趨勢</span></button>
+        <button data-panel="cat-edu"><b>育・學校學生</b><span>教育部</span></button>
+        <button data-panel="cat-fun"><b>樂・觀光</b><span>來臺旅客</span></button>
+        <button data-panel="dice"><b>骰子實驗室</b><span>機率分布</span></button>
+      </div>
+      <h3>其他</h3>
+      <div class="mgrid">
+        <button data-panel="weather"><b>台灣天氣</b><span>溫度降雨</span></button>
+        <button data-panel="election"><b>大選</b><span>中選會得票</span></button>
+      </div>
+      <h3>量化統計</h3>
+      <div class="mgrid">
+        <button data-panel="quant"><b>量化統計</b><span>波段回測・五條件・蒙地卡羅</span></button>
+        <button data-panel="verifier"><b>策略查證器</b><span>真實數據查證</span></button>
+      </div>
+      <h3>醫美統計</h3>
+      <div class="mgrid">
+        <button data-panel="aesthetic"><b>醫美統計</b><span>全球 2010–2025・ISAPS</span></button>
+      </div>
+      <h3>圖表庫・節點工作流</h3>
+      <div class="mgrid">
+        <button data-panel="chartlib"><b>圖表庫</b><span>10 類 58 種</span></button>
+        <button data-panel="workflow"><b>節點工作流</b><span>資料→四核心→判定</span></button>
+      </div>
+      <h3>工具</h3>
+      <div class="mgrid">
+        <button data-panel="aimodel"><b>AI 解讀・免費模型</b><span>免金鑰＋BYOK</span></button>
+        <button data-panel="numbers"><b>數字分析</b><span>分布統計</span></button>
+        <button data-panel="trades"><b>交易紀錄分析</b><span>勝率期望值</span></button>
+        <button data-panel="beta"><b>相關係數與 Beta</b><span>散布迴歸</span></button>
+        <button data-panel="roadmap"><b>下一步路線</b><span>規劃</span></button>
+      </div>
+    </nav>
+  <p class="side-foot">資料 → 統計 → 判定 → 淘汰 → 再放大<br>僅供研究，非投資建議</p>
+</aside>
+<div class="side-scrim" id="sideScrim" aria-hidden="true"></div>
 <div class="wrap">
 
   <header class="hero">
+    <p class="v2-kicker">TAIWAN STATISTICS ENGINE</p>
     <h1>J Bot <span class="hl">統計</span></h1>
-    <p class="dice">搜尋台灣統計，直達圖表分析</p>
+    <p class="dice">機率・分布・抽樣・推論，用真實官方資料查證台灣各類統計。</p>
+    <div class="v2-cores"><span><b>01</b>機率</span><span><b>02</b>分布</span><span><b>03</b>抽樣</span><span><b>04</b>推論</span></div>
     <div class="searchbox">
       <svg class="sicon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
       <input type="text" id="jbSearch" autocomplete="off" enterkeyhint="search"
@@ -932,6 +1092,23 @@ svg[data-hl="ae-botox"] .sw-node[data-cat="ae-botox"],svg[data-hl="ae-ha"] .sw-n
         <option value="election">社會・大選</option>
       </select>
     </div>
+
+    <div class="v2-sec"><h2>統計分類</h2><span>點選分類直達圖表分析</span></div>
+    <div class="v2-tiles" id="homeTiles">
+      <button type="button" class="v2-tile" data-panel="population"><i>01</i><b>人口</b><span>人口結構與變化</span></button>
+      <button type="button" class="v2-tile" data-panel="cat-food"><i>02</i><b>物價</b><span>食品物價・主計總處</span></button>
+      <button type="button" class="v2-tile" data-panel="cat-home"><i>03</i><b>房價</b><span>住宅價格指數・內政部</span></button>
+      <button type="button" class="v2-tile" data-panel="cat-move"><i>04</i><b>交通</b><span>臺鐵客運量・機車汽車</span></button>
+      <button type="button" class="v2-tile" data-panel="cat-edu"><i>05</i><b>教育</b><span>學校與學生數・教育部</span></button>
+      <button type="button" class="v2-tile" data-panel="cat-fun"><i>06</i><b>觀光</b><span>來臺旅客・觀光署</span></button>
+      <button type="button" class="v2-tile" data-panel="cat-cloth"><i>07</i><b>零售</b><span>服飾零售・經濟部</span></button>
+      <button type="button" class="v2-tile" data-panel="work"><i>08</i><b>工作・薪資</b><span>就業與薪資</span></button>
+      <button type="button" class="v2-tile" data-panel="industry"><i>09</i><b>產業・經濟</b><span>產業與總體經濟</span></button>
+      <button type="button" class="v2-tile" data-panel="aesthetic"><i>10</i><b>健康・醫美</b><span>全球療程・ISAPS</span></button>
+      <button type="button" class="v2-tile" data-panel="weather"><i>11</i><b>環境・天氣</b><span>溫度降雨・空氣品質</span></button>
+      <button type="button" class="v2-tile" data-panel="election"><i>12</i><b>社會・大選</b><span>中選會得票</span></button>
+    </div>
+    <div class="v2-sec"><h2>全市場掃描</h2><span>分類色扇區・點圖例高亮</span></div>
     <!-- 首頁跑動面板：圓環預設直接顯示，不用搜尋、不用打「節點」 -->
     <section class="home-run" id="homeRun" aria-label="首頁跑動面板">
       <div class="hrun-head">
@@ -1027,50 +1204,6 @@ svg[data-hl="ae-botox"] .sw-node[data-cat="ae-botox"],svg[data-hl="ae-ha"] .sw-n
       </div>
     </section>
 
-    <nav id="allMenu" hidden aria-label="全部統計選單">
-      <h3>衣食住行育樂</h3>
-      <div class="mgrid">
-        <button data-panel="cat-cloth"><b>衣・服飾零售</b><span>經濟部</span></button>
-        <button data-panel="cat-food"><b>食・食品物價</b><span>主計總處</span></button>
-        <button data-panel="agri"><b>台灣農業</b><span>高麗菜價格</span></button>
-        <button data-panel="cat-home"><b>住・房價</b><span>內政部指數</span></button>
-        <button data-panel="air"><b>空氣污染</b><span>PM2.5・AQI</span></button>
-        <button data-panel="noise"><b>噪音</b><span>夜間標準</span></button>
-        <button data-panel="cat-move"><b>行・交通運量</b><span>臺鐵客運量</span></button>
-        <button data-panel="vehicles"><b>機車汽車登記</b><span>公路局</span></button>
-        <button data-panel="ev"><b>電動車</b><span>登記趨勢</span></button>
-        <button data-panel="cat-edu"><b>育・學校學生</b><span>教育部</span></button>
-        <button data-panel="cat-fun"><b>樂・觀光</b><span>來臺旅客</span></button>
-        <button data-panel="dice"><b>骰子實驗室</b><span>機率分布</span></button>
-      </div>
-      <h3>其他</h3>
-      <div class="mgrid">
-        <button data-panel="weather"><b>台灣天氣</b><span>溫度降雨</span></button>
-        <button data-panel="election"><b>大選</b><span>中選會得票</span></button>
-      </div>
-      <h3>量化統計</h3>
-      <div class="mgrid">
-        <button data-panel="quant"><b>量化統計</b><span>波段回測・五條件・蒙地卡羅</span></button>
-        <button data-panel="verifier"><b>策略查證器</b><span>真實數據查證</span></button>
-      </div>
-      <h3>醫美統計</h3>
-      <div class="mgrid">
-        <button data-panel="aesthetic"><b>醫美統計</b><span>全球 2010–2025・ISAPS</span></button>
-      </div>
-      <h3>圖表庫・節點工作流</h3>
-      <div class="mgrid">
-        <button data-panel="chartlib"><b>圖表庫</b><span>10 類 58 種</span></button>
-        <button data-panel="workflow"><b>節點工作流</b><span>資料→四核心→判定</span></button>
-      </div>
-      <h3>工具</h3>
-      <div class="mgrid">
-        <button data-panel="aimodel"><b>AI 解讀・免費模型</b><span>免金鑰＋BYOK</span></button>
-        <button data-panel="numbers"><b>數字分析</b><span>分布統計</span></button>
-        <button data-panel="trades"><b>交易紀錄分析</b><span>勝率期望值</span></button>
-        <button data-panel="beta"><b>相關係數與 Beta</b><span>散布迴歸</span></button>
-        <button data-panel="roadmap"><b>下一步路線</b><span>規劃</span></button>
-      </div>
-    </nav>
   </header>
 
   <!-- ============ 0. Strategy verifier ============ -->
@@ -1987,6 +2120,7 @@ svg[data-hl="ae-botox"] .sw-node[data-cat="ae-botox"],svg[data-hl="ae-ha"] .sw-n
   </section>
 
   <footer><b>僅供參考、非投資建議。</b>範例與模擬不是實際績效；CSV 只在你的瀏覽器計算。</footer>
+</div><!-- /.app -->
 </div>
 
 <script>
@@ -7692,6 +7826,35 @@ document.getElementById("catSelect").addEventListener("change",function(){
   if(typeof showPanel==="function") showPanel(v,true);
   this.value="";
 });
+</script>
+<script>
+/* V2 版面：首頁／模組切換、側欄品牌回首頁 */
+(function(){
+  var body=document.body;
+  function sync(){ var any=false;
+    document.querySelectorAll("section.panel").forEach(function(s){ if(!s.hidden) any=true; });
+    body.classList.toggle("in-panel",any); }
+  if(typeof window.showPanel==="function"){ var sp=window.showPanel;
+    window.showPanel=function(id,scroll){ var r=sp.apply(this,arguments); sync();
+      if(scroll){ var el=document.getElementById(id); if(el) el.scrollIntoView({block:"start"}); }
+      var m=document.getElementById("allMenu"); if(m&&window.innerWidth<1024){ m.hidden=true; var b=document.getElementById("jbMenuBtn"); if(b){b.setAttribute("aria-expanded","false");b.textContent="▾";} }
+      return r; }; }
+  if(typeof window.goHome==="function"){ var gh=window.goHome;
+    window.goHome=function(){ var r=gh.apply(this,arguments); sync(); return r; }; }
+  if(typeof window.jbShowAestheticRing==="function"){ var ar=window.jbShowAestheticRing;
+    window.jbShowAestheticRing=function(){ var r=ar.apply(this,arguments); sync(); return r; }; }
+  /* 回首頁按鈕：換成新樣式並接到新的 goHome */
+  document.querySelectorAll("section.panel > button:first-child").forEach(function(b){
+    if(b.textContent.indexOf("首頁")<0) return;
+    var n=b.cloneNode(true); n.removeAttribute("style"); n.className="v2-back"; n.textContent="← 返回首頁";
+    n.addEventListener("click",function(){ window.goHome(); }); b.replaceWith(n); });
+  var brand=document.getElementById("sideBrand");
+  if(brand) brand.addEventListener("click",function(){ window.goHome(); });
+  var scrim=document.getElementById("sideScrim");
+  if(scrim) scrim.addEventListener("click",function(){ var m=document.getElementById("allMenu"); if(m) m.hidden=true;
+    var b=document.getElementById("jbMenuBtn"); if(b){b.setAttribute("aria-expanded","false");b.textContent="▾";} });
+  sync();
+})();
 </script>
 </body>
 </html>
