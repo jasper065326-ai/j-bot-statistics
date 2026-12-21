@@ -7553,16 +7553,24 @@ var homeReplay=null;
       view.innerHTML='<div class="ae-sec">美國各年齡層美容手術年增率直方圖（ASPS 2025，單年統計，%）</div>'
       +aeBar(asps.map(function(a){return [a[0],a[1],a[1]>=0?"#0f766e":"#b45309"]}),"%")
       +aeNums(asps.map(function(a){return [a[0],(a[1]>0?"+":"")+a[1]+"%"]}))+'<div class="ae-note">美國 36–55 歲佔美容手術量約 49%，是消費中堅；熟齡與男性同步成長。這是美國 ASPS 統計，不是全球 ISAPS 統計。</div>'
+      +'<div class="ae-sec">瘦瘦針（GLP-1）修復諮詢直方圖（ASPS 2025，單年調查，%）</div>'
+      +aeBar([["收到 GLP-1 修復諮詢",82,"#0f766e"],["諮詢腹部拉皮",88,"#ad1457"],["諮詢手臂拉提",84,"#d97706"],["諮詢大腿拉提",80,"#7c3aed"]],"%")
       +'<div class="ae-sec">瘦瘦針（GLP-1）帶動修復諮詢（ASPS 2025）</div><div class="ae-k" style="grid-template-columns:repeat(2,1fr);margin:6px 0"><div><b>82%</b><span>美國整形醫師收到 GLP-1 減重後皮膚鬆弛修復諮詢</span></div><div><b>88%</b><span>其中諮詢腹部拉皮的醫師比例（手臂拉提 84%、大腿拉提 80%）</span></div></div><div class="ae-note">快速減重後皮膚鬆弛，推升拉提手術與臉部脂肪移植（美國臉部脂肪移植年增 39%）。來源：<a href="https://www.plasticsurgery.org/news/articles/the-glp-1-effect-from-body-to-face-and-what-happens-next" target="_blank" rel="noopener">ASPS 官方</a></div>'
       +'<div class="ae-sec">行業「職場年輕外貌壓力」直方圖（RealSelf × YouGov，美國 n=2,002，單次調查）</div>'
       +aeBar(ind.concat([["整體平均",16]]).map(function(a){return [a[0],a[1],"#d97706"]}),"%")+aeNums(ind.map(function(a){return [a[0],a[1]+"%"]}))+'<div class="ae-note">整體職場平均 16%；年薪 15 萬美元以上族群 23%；千禧世代與 Z 世代各 27%，X 世代 14%。RealSelf 2023 Culture Report（YouGov 抽樣），美國職場調查，不可推論全球。來源：<a href="https://www.realself.com/news/culture-report" target="_blank" rel="noopener">RealSelf 官方</a></div>'
       +'<div class="ae-sec">高外貌敏感職業（美國勞工統計局 BLS）</div><div class="ae-k" style="grid-template-columns:repeat(2,1fr);margin:6px 0"><div><b>約 4,200</b><span>2025 年全美模特兒職位數</span></div><div><b>約 700</b><span>未來十年平均每年職缺數，競爭極激烈</span></div></div><div class="ae-note">來源：<a href="https://www.bls.gov/ooh/Sales/Models.htm" target="_blank" rel="noopener">BLS Occupational Outlook Handbook</a></div>'
+      +'<div class="ae-sec">外貌與薪資直方圖（學術研究，單一研究結果，%）</div>'
+      +aeBar([["平庸懲罰（下限）",5,"#94a3b8"],["平庸懲罰（上限）",10,"#94a3b8"],["整體顏值溢價",20,"#0f766e"],["女性溢價由儀容解釋",100,"#ad1457"],["男性溢價由儀容解釋",50,"#d97706"]],"%")
       +'<div class="ae-sec">外貌與薪資（學術研究）</div><div class="ae-k" style="grid-template-columns:repeat(2,1fr);margin:6px 0"><div><b>5%–10%</b><span>Hamermesh &amp; Biddle (AER 1994) 外貌低於平均的薪資懲罰</span></div><div><b>約 20%</b><span>Wong &amp; Penner (RSSM 2016) 整體顏值薪資溢價</span></div><div><b>約 100%</b><span>女性顏值溢價由後天儀容打理（grooming）解釋</span></div><div><b>約 50%</b><span>男性顏值溢價由後天儀容打理解釋</span></div></div><div class="ae-sec">顏值溢價三大傳導機制（Mobius &amp; Rosenblat, AER 2006）</div>'
       +aeBar([["口語溝通表現",40,"#0f766e"],["雇主視覺預期",40,"#d97706"],["自信心提升（中值）",17.5,"#ad1457"]],"%")
       +aeNums([["口語溝通表現","40%"],["雇主視覺預期","40%"],["自信心提升","15–20%"]])+'<div class="ae-note">控制真實工作能力後拆解：自信 15–20%、口語溝通 40%、雇主預期 40%。自信＋第一印象合計約八成。</div>'
+      +'<div class="ae-sec">療程成本直方圖（ASPS 2025 平均醫師費，美國，美元）</div>'
+      +aeBar([["肉毒桿菌素",435,"#0f766e"],["玻尿酸填充",715,"#7c3aed"],["上眼瞼手術",3359,"#ad1457"]],"美元")
       +'<div class="ae-sec">療程成本基準（ASPS 2025 平均醫師費，美國）</div>'
       +aeNums([["肉毒桿菌素（維持 3–4 個月）","USD $435・約台幣 1.4 萬"],["玻尿酸填充（維持 6–12 個月）","USD $715・約台幣 2.3 萬"],["上眼瞼手術（一次性）","USD $3,359・約台幣 10.7 萬"]])
       +'<div class="ae-note">風險提醒：漂亮懲罰（Heilman 1979；Johnson et al. 2010）——外貌亮麗女性應徵男性化高階管理職可能被扣分；醫療沉沒成本與邊際報酬遞減，過度施作反損信任。維護費是經常性支出，不是買斷。</div>'
+      +'<div class="ae-sec">安全統計直方圖（學術研究，單一研究，重大併發症 %）</div>'
+      +aeBar([["美容手術整體",1.9,"#b45309"],["腹部整形",4.0,"#ad1457"],["隆鼻",0.7,"#0f766e"],["血腫",0.91,"#d97706"],["感染",0.46,"#94a3b8"]],"%")
       +'<div class="ae-sec">安全統計（學術研究，非 ISAPS）</div>'
       +aeNums([["玻尿酸血管栓塞（針頭注射）","約 1/6,410 支（Alam et al., JAMA Dermatology 2021，約 170 萬支問卷）"],["玻尿酸血管栓塞（鈍針）","約 1/40,882 支（同上）"],["美容手術重大併發症","約 1.9%（CosmetAssure 129,007 人，30 天內急診／住院／再手術）"],["腹部整形重大併發症","約 4.0%；隆鼻約 0.7%（同上）"]])
       +'<div class="ae-note">沒有全球統一併發症率，ISAPS 不公布併發症統計；以上是單一研究、單一樣本的數字，不能寫成全球發生率。</div>'
